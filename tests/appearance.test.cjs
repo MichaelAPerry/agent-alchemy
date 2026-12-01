@@ -1,3 +1,4 @@
+const { seedOakFinish } = require("./oak-finish.cjs");
 const { fetchSettings } = require("./settings-helper.cjs");
 /* Real observer and canvas evidence for appearance settings and reward furniture. */
 const { test } = require("node:test");
@@ -126,6 +127,7 @@ async function withOffice(run, options = {}) {
         (route) => route.abort(),
       );
     }
+    await seedOakFinish(p);
     await p.goto(baseURL);
     await p.waitForFunction(() => initialized && agents.length === 3);
     await p.waitForFunction(

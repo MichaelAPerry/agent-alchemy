@@ -59,7 +59,7 @@ async function settlePoll(page) {
 test("attention keyboard and existing needs-input button cycle real requests without work accounting writes", async () => {
   await observerFixture({ events }, async ({ page, state }) => {
     const before = accounting(await state());
-    assert.equal(await page.title(), "(2 need input) Agent Office");
+    assert.equal(await page.title(), "(2 need input) Agent Alchemy");
     await page.keyboard.press("p");
     assert.equal(await selected(page), approval);
     assert.equal(await currentPanel(page), "sheet-inspector");
@@ -151,7 +151,7 @@ test("attention shortcuts preserve input drafts, Customize, task textarea and na
 
 test("title contains only a live count and clears it on resolution or disconnection before reconnecting", async () => {
   await observerFixture({ events }, async ({ page, publish }) => {
-    assert.equal(await page.title(), "(2 need input) Agent Office");
+    assert.equal(await page.title(), "(2 need input) Agent Alchemy");
     await page.keyboard.press("p");
     publish([
       {
@@ -163,11 +163,11 @@ test("title contains only a live count and clears it on resolution or disconnect
       },
     ]);
     await refresh(page);
-    assert.equal(await page.title(), "(1 needs input) Agent Office");
+    assert.equal(await page.title(), "(1 needs input) Agent Alchemy");
     await settlePoll(page);
     await page.route("**/state", (route) => route.abort());
     await refresh(page);
-    assert.equal(await page.title(), "Disconnected · Agent Office");
+    assert.equal(await page.title(), "Disconnected · Agent Alchemy");
     assert.equal(
       await page.evaluate(() =>
         agents.some((agent) => agent.status === "waiting"),
@@ -193,7 +193,7 @@ test("title contains only a live count and clears it on resolution or disconnect
     ]);
     await page.unroute("**/state");
     await refresh(page);
-    assert.equal(await page.title(), "(2 need input) Agent Office");
+    assert.equal(await page.title(), "(2 need input) Agent Alchemy");
     publish([
       {
         event: "approval_response",
@@ -211,7 +211,7 @@ test("title contains only a live count and clears it on resolution or disconnect
       },
     ]);
     await refresh(page);
-    assert.equal(await page.title(), "Agent Office");
+    assert.equal(await page.title(), "Agent Alchemy");
     for (const text of [
       approval,
       question,
@@ -239,9 +239,9 @@ test("preview document marker keeps synthetic attention counts labeled as Demo",
     });
     await page.reload();
     await page.waitForFunction(() => initialized && settingsReady);
-    assert.equal(await page.title(), "(2 need input) Agent Office · Demo");
+    assert.equal(await page.title(), "(2 need input) Agent Alchemy · Demo");
     await page.keyboard.press("p");
     assert.equal(await selected(page), approval);
-    assert.equal(await page.title(), "(2 need input) Agent Office · Demo");
+    assert.equal(await page.title(), "(2 need input) Agent Alchemy · Demo");
   });
 });

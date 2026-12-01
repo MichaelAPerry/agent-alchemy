@@ -414,6 +414,7 @@ const OfficeAlchemy = (() => {
     { platform: "codex", name: "Codex", role: "The Brass Golem" },
     { platform: "opencode", name: "OpenCode", role: "The Spore Brewer" },
     { platform: "gemini", name: "Gemini", role: "The Twin Astronomer" },
+    { platform: "hermes", name: "Hermes", role: "The Winged Herald" },
   ];
   const avatarWidth = 28,
     avatarHeight = 32;
@@ -422,6 +423,30 @@ const OfficeAlchemy = (() => {
     window.dispatchEvent(new Event("officealchemycharactersready"));
   spriteSheet.src = "assets/ritual/chamber-characters.png";
   const spriteIndex = { claude: 0, codex: 1, opencode: 2, gemini: 3 };
+  // A second sheet: more adepts above, and below them an apprentice for each
+  // of the four masters, worn by their sub-agents.
+  const adeptSheet = new Image();
+  adeptSheet.onload = () =>
+    window.dispatchEvent(new Event("officealchemycharactersready"));
+  adeptSheet.src = "assets/ritual/chamber-adepts.png";
+  const adeptIndex = { hermes: 0, deepseek: 2, local: 3 };
+  const adeptsReady = () => adeptSheet.complete && !!adeptSheet.naturalWidth;
+  function figure(agent) {
+    const master = Object.hasOwn(spriteIndex, agent.platform)
+      ? spriteIndex[agent.platform]
+      : undefined;
+    if (adeptsReady()) {
+      if (agent.kind === "subagent" && master !== undefined)
+        return { sheet: adeptSheet, column: master, row: 1 };
+      if (Object.hasOwn(adeptIndex, agent.platform))
+        return {
+          sheet: adeptSheet,
+          column: adeptIndex[agent.platform],
+          row: 0,
+        };
+    }
+    return { sheet: spriteSheet, column: master ?? 3, row: 0 };
+  }
 
   function avatar(
     ctx,
@@ -433,9 +458,9 @@ const OfficeAlchemy = (() => {
     pose = "idle",
   ) {
     if (spriteSheet.complete && spriteSheet.naturalWidth) {
-      const cellW = spriteSheet.naturalWidth / 4;
-      const cellH = spriteSheet.naturalHeight / 2;
-      const index = spriteIndex[agent.platform] ?? 3;
+      const { sheet, column, row } = figure(agent);
+      const cellW = sheet.naturalWidth / 4;
+      const cellH = sheet.naturalHeight / 2;
       const bob = motion ? (motion % 2 ? -1 : 1) : 0;
       ctx.save();
       ctx.imageSmoothingEnabled = false;
@@ -443,9 +468,9 @@ const OfficeAlchemy = (() => {
         ctx.translate(Math.round(x) + avatarWidth, Math.round(y) + bob);
         ctx.scale(-1, 1);
         ctx.drawImage(
-          spriteSheet,
-          index * cellW,
-          0,
+          sheet,
+          column * cellW,
+          row * cellH,
           cellW,
           cellH,
           -5,
@@ -455,9 +480,9 @@ const OfficeAlchemy = (() => {
         );
       } else {
         ctx.drawImage(
-          spriteSheet,
-          index * cellW,
-          0,
+          sheet,
+          column * cellW,
+          row * cellH,
           cellW,
           cellH,
           Math.round(x) - 5,
@@ -612,6 +637,10 @@ const OfficeAlchemy = (() => {
     prop,
     roomArt,
     avatarReady: () => !!spriteSheet.naturalWidth,
+    portraitKey: (agent) =>
+      [agent.platform, agent.kind === "subagent", adeptsReady()].join(":"),
+    figure,
+    adeptsReady,
     avatar,
     avatarWidth,
     avatarHeight,

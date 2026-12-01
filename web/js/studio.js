@@ -904,7 +904,7 @@
   function paintPortrait(a, card) {
     const canvas = card.querySelector(".portrait");
     if (prefs.finish === "alchemy" && canvas) {
-      const key = `alchemy:${a.platform}:${OfficeAlchemy.avatarReady()}`;
+      const key = `alchemy:${OfficeAlchemy.portraitKey(a)}:${OfficeAlchemy.avatarReady()}`;
       const w = 38,
         h = 40;
       if (
@@ -1028,10 +1028,8 @@
       OfficeAlchemy.avatar(ctx, character, 5, 3);
     };
     paint();
-    if (!OfficeAlchemy.avatarReady())
-      window.addEventListener("officealchemycharactersready", paint, {
-        once: true,
-      });
+    if (!OfficeAlchemy.avatarReady() || !OfficeAlchemy.adeptsReady())
+      window.addEventListener("officealchemycharactersready", paint);
     const role = document.createElement("strong");
     role.textContent = character.role;
     const name = document.createElement("span");

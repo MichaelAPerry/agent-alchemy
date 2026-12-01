@@ -1,3 +1,4 @@
+const { seedOakFinish } = require("./oak-finish.cjs");
 const { postSettings } = require("./settings-helper.cjs");
 /* Native preference saves against the real observer; fixture actors never expire. */
 const { test, before, after } = require("node:test");
@@ -88,6 +89,7 @@ async function withPage(run) {
       ).ok(),
       true,
     );
+    await seedOakFinish(p);
     await p.goto(base);
     await p.waitForFunction(
       () => initialized && officeScene.grid?.seats.length === 5,

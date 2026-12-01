@@ -200,7 +200,7 @@ test("preview mode gives local-only guidance without requesting or dispatching",
       await page.evaluate(() => window.officeTaskRunner.open());
       assert.match(
         await page.locator("#task-run-capability").innerText(),
-        /local Agent Office browser/i,
+        /local Agent Alchemy browser/i,
       );
       assert.equal(requests, 0);
       assert.equal(await page.locator("#task-run-submit").isDisabled(), true);

@@ -321,11 +321,11 @@ test("a null layout export gives a readable error without changing settings", as
     await page.waitForFunction(() =>
       document
         .getElementById("toast")
-        .textContent.includes("Choose an Agent Office layout export"),
+        .textContent.includes("Choose an Agent Alchemy layout export"),
     );
     assert.match(
       await page.textContent("#toast"),
-      /Choose an Agent Office layout export/,
+      /Choose an Agent Alchemy layout export/,
     );
     assert.deepEqual((await state()).settings, before.settings);
   });

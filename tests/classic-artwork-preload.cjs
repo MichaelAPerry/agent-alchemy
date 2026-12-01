@@ -2,13 +2,15 @@
  * integration suite runs separately, without this test-only browser setup.
  */
 const { chromium } = require("playwright");
-function preferClassic() {
+const { OAK_PREFERENCES, STUDIO_KEY_PREFIX } = require("./oak-finish.cjs");
+const preferences = {
+  prefix: STUDIO_KEY_PREFIX,
+  value: JSON.stringify({ ...JSON.parse(OAK_PREFERENCES), art: "classic" }),
+};
+function preferClassic({ prefix, value }) {
   try {
     for (const surface of ["observer", "preview"])
-      localStorage.setItem(
-        "agent-office:studio:v1:" + surface,
-        JSON.stringify({ art: "classic" }),
-      );
+      localStorage.setItem(prefix + surface, value);
   } catch {
     // Some tests deliberately deny browser storage. Do not mask that behavior.
   }
@@ -20,12 +22,12 @@ chromium.launch = async (...args) => {
   const newPage = browser.newPage.bind(browser);
   browser.newContext = async (...options) => {
     const context = await newContext(...options);
-    await context.addInitScript(preferClassic);
+    await context.addInitScript(preferClassic, preferences);
     return context;
   };
   browser.newPage = async (...options) => {
     const page = await newPage(...options);
-    await page.addInitScript(preferClassic);
+    await page.addInitScript(preferClassic, preferences);
     return page;
   };
   return browser;

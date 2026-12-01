@@ -11,6 +11,7 @@
     script?.src || document.baseURI,
   );
   const artURL = new URL("descent-art.png", script?.src || document.baseURI);
+  const iconURL = new URL("ability-icons.png", script?.src || document.baseURI);
   const ART = {
     south: 12,
     north: 13,
@@ -120,20 +121,21 @@
     };
     art.src = artURL.href;
 
-    function mark(cell) {
-      const icon = document.createElement("span");
-      icon.setAttribute("aria-hidden", "true");
-      Object.assign(icon.style, {
+    function icon(ability) {
+      const element = document.createElement("span");
+      const index = Object.keys(Model.LABELS).indexOf(ability);
+      element.setAttribute("aria-hidden", "true");
+      element.dataset.ability = ability;
+      Object.assign(element.style, {
         display: "inline-block",
-        width: "14px",
-        height: "14px",
-        verticalAlign: "text-bottom",
-        backgroundImage: `url("${artURL.href}")`,
-        backgroundSize: "98px 56px",
-        backgroundPosition: `${-(cell % 7) * 14}px ${-Math.floor(cell / 7) * 14}px`,
-        imageRendering: "pixelated",
+        width: "24px",
+        height: "24px",
+        verticalAlign: "middle",
+        backgroundImage: `url("${iconURL.href}")`,
+        backgroundSize: "336px 24px",
+        backgroundPosition: `${-index * 24}px 0`,
       });
-      return icon;
+      return element;
     }
 
     function save() {
@@ -614,9 +616,7 @@
           ? `Release ${spirit.name}`
           : `${index + 1} ${spirit.name} · ${spirit.label}${spirit.cooldown ? ` (${spirit.cooldown})` : ""}`;
         if (artReady) {
-          button.prepend(mark(ART.ring), " ");
-          if (["ward", "veil", "still"].includes(spirit.ability))
-            button.append(" ", mark(ART[spirit.ability]));
+          button.prepend(icon(spirit.ability), " ");
         }
         button.disabled =
           paused ||
