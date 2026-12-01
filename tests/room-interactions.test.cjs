@@ -635,8 +635,7 @@ test("four reward props unlock from recorded sessions, tools and subagent work",
     assert.ok(
       notices.batches.every(
         (batch) =>
-          batch.filter((text) => /workings? completed/i.test(text)).length <=
-          1,
+          batch.filter((text) => /workings? completed/i.test(text)).length <= 1,
       ),
       "one grouped achievement notice per poll",
     );

@@ -59,7 +59,9 @@
 [data-room-finish="alchemy"] #hdr {
   background: linear-gradient(110deg, #302631, var(--panel) 50%, #1b292b);
   border-bottom: 1px solid #806344;
-  box-shadow: inset 0 -1px #d3ad6b22, 0 4px 18px #100c14;
+  box-shadow:
+    inset 0 -1px #d3ad6b22,
+    0 4px 18px #100c14;
 }
 [data-room-finish="alchemy"] .brand .edition {
   font-family: "Geist", ui-sans-serif, system-ui, sans-serif;
@@ -87,7 +89,9 @@
 [data-room-finish="alchemy"] textarea {
   border-color: #66513c;
   background-color: #29232d;
-  box-shadow: inset 0 1px #ffffff0a, 0 2px #110e15;
+  box-shadow:
+    inset 0 1px #ffffff0a,
+    0 2px #110e15;
 }
 [data-room-finish="alchemy"] .btn:hover,
 [data-room-finish="alchemy"] .btn[aria-pressed="true"] {
@@ -98,7 +102,9 @@
 [data-room-finish="alchemy"] .connection-notice {
   border-color: #806344;
   background-color: #211d27;
-  box-shadow: inset 0 0 0 1px #d5b27612, 0 14px 44px #08060bbb;
+  box-shadow:
+    inset 0 0 0 1px #d5b27612,
+    0 14px 44px #08060bbb;
 }
 [data-room-finish="alchemy"] .sheet {
   background-image: linear-gradient(135deg, #30253355, transparent 46%);
@@ -117,10 +123,16 @@
   border-bottom-color: #574636;
 }
 [data-room-finish="alchemy"] #stage {
-  background:
-    radial-gradient(ellipse at 50% 48%, #312735 0, #211d28 58%, #191720 100%);
+  background: radial-gradient(
+    ellipse at 50% 48%,
+    #312735 0,
+    #211d28 58%,
+    #191720 100%
+  );
   border: 1px solid #574535;
-  box-shadow: inset 0 0 0 1px #d2ad7114, 0 10px 28px #09070d88;
+  box-shadow:
+    inset 0 0 0 1px #d2ad7114,
+    0 10px 28px #09070d88;
 }
 [data-room-finish="alchemy"] #stage canvas {
   image-rendering: pixelated;
@@ -2286,8 +2298,16 @@ button:disabled {
   min-height: 44px;
 }
 
-#spirit-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); padding: 0; }
-#spirit-list li { display: flex; align-items: center; gap: .5rem; }
+#spirit-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  padding: 0;
+}
+#spirit-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
 .spirit-portrait {
   flex: 0 0 48px;
   height: 48px;

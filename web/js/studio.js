@@ -624,8 +624,15 @@
       ih = Math.max(1, Math.round(im.height * scale));
     scene.ctx.save();
     if (prefs.finish === "alchemy")
-      scene.ctx.filter = "sepia(.72) saturate(.72) hue-rotate(342deg) brightness(.9) contrast(1.08)";
-    scene.ctx.drawImage(im, Math.round(x + (w - iw) / 2), Math.round(y + h - ih), iw, ih);
+      scene.ctx.filter =
+        "sepia(.72) saturate(.72) hue-rotate(342deg) brightness(.9) contrast(1.08)";
+    scene.ctx.drawImage(
+      im,
+      Math.round(x + (w - iw) / 2),
+      Math.round(y + h - ih),
+      iw,
+      ih,
+    );
     scene.ctx.restore();
     return true;
   }
@@ -652,18 +659,31 @@
     );
   };
   scene.previewSprite = function (key) {
-    return (prefs.finish === "alchemy" && OfficeAlchemy.prop(key)) ||
-      sprite(key) || original.previewSprite.call(this, key);
+    return (
+      (prefs.finish === "alchemy" && OfficeAlchemy.prop(key)) ||
+      sprite(key) ||
+      original.previewSprite.call(this, key)
+    );
   };
   scene.character = function (a, x, y, c) {
     const state = pose(a, c, this.time, this.paused);
     if (prefs.finish === "alchemy") {
       const { avatarWidth: w, avatarHeight: h } = OfficeAlchemy;
-      const left = Math.round(x + (16 - w) / 2), top = Math.round(y);
+      const left = Math.round(x + (16 - w) / 2),
+        top = Math.round(y);
       this.ctx.save();
       this.ctx.globalAlpha = this.characterOpacity(a);
-      const step = c.moving && !this.paused ? 1 + Math.floor(c.distance / 3) % 2 : 0;
-      OfficeAlchemy.avatar(this.ctx, a, left, top, c.dir || "down", step, state);
+      const step =
+        c.moving && !this.paused ? 1 + (Math.floor(c.distance / 3) % 2) : 0;
+      OfficeAlchemy.avatar(
+        this.ctx,
+        a,
+        left,
+        top,
+        c.dir || "down",
+        step,
+        state,
+      );
       this.ctx.restore();
       this.actorHits?.push({ id: a.id, x: left, y: top, w, h });
       return;
@@ -885,8 +905,13 @@
     const canvas = card.querySelector(".portrait");
     if (prefs.finish === "alchemy" && canvas) {
       const key = `alchemy:${a.platform}:${OfficeAlchemy.avatarReady()}`;
-      const w = 38, h = 40;
-      if (portraits.get(canvas) === key && canvas.width === w && canvas.height === h)
+      const w = 38,
+        h = 40;
+      if (
+        portraits.get(canvas) === key &&
+        canvas.width === w &&
+        canvas.height === h
+      )
         return;
       canvas.width = w;
       canvas.height = h;
@@ -948,7 +973,8 @@
         delete node.dataset.officeText;
       }
     }
-    if (typeof window !== "undefined") window.dispatchEvent?.(new Event("officefinish"));
+    if (typeof window !== "undefined")
+      window.dispatchEvent?.(new Event("officefinish"));
     if (mark) mark.src = lab ? "assets/alchemy.svg" : "assets/office.svg";
     gallery.hidden = !lab;
     document.documentElement.dataset.officeArt = enabled()
@@ -1003,7 +1029,9 @@
     };
     paint();
     if (!OfficeAlchemy.avatarReady())
-      window.addEventListener("officealchemycharactersready", paint, { once: true });
+      window.addEventListener("officealchemycharactersready", paint, {
+        once: true,
+      });
     const role = document.createElement("strong");
     role.textContent = character.role;
     const name = document.createElement("span");

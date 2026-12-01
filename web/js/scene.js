@@ -538,8 +538,10 @@ class OfficeScene {
       assigned = this.assignedSeats(),
       max = narrow ? 2 : this.settings.max_chars || DEFAULT_SETTINGS.max_chars;
     if (this.roomFinish === "alchemy")
-      return OfficeRitual.layout(assigned, narrow, (a) =>
-        this.filter === "every" || platOf(a) === this.filter,
+      return OfficeRitual.layout(
+        assigned,
+        narrow,
+        (a) => this.filter === "every" || platOf(a) === this.filter,
       );
     const capacity = Math.max(
       this.agents.length,
@@ -578,7 +580,9 @@ class OfficeScene {
     if (!this.settings.decorations) return [];
     const props = defaultDecor(room, this.cosmetics);
     if (!room.circle) return props;
-    return props.filter((prop) => ["coffee", "server", "FISH_TANK", "jukebox"].includes(prop.kind));
+    return props.filter((prop) =>
+      ["coffee", "server", "FISH_TANK", "jukebox"].includes(prop.kind),
+    );
   }
   tick(t) {
     if (document.hidden) this.resetFrameTiming();
@@ -629,14 +633,18 @@ class OfficeScene {
       // Keep the established sprite silhouettes, but bring their materials
       // into the same candlelit brass, plum, and verdigris room palette.
       this.ctx.save();
-      this.ctx.filter = "sepia(.72) saturate(.72) hue-rotate(342deg) brightness(.9) contrast(1.08)";
+      this.ctx.filter =
+        "sepia(.72) saturate(.72) hue-rotate(342deg) brightness(.9) contrast(1.08)";
       this.ctx.drawImage(im, Math.round(x), Math.round(y), w, h);
       this.ctx.restore();
     } else this.ctx.drawImage(im, Math.round(x), Math.round(y), w, h);
     return true;
   }
   previewSprite(key) {
-    return (this.roomFinish === "alchemy" && OfficeAlchemy.prop(key)) || this.sprites[key];
+    return (
+      (this.roomFinish === "alchemy" && OfficeAlchemy.prop(key)) ||
+      this.sprites[key]
+    );
   }
   setTaskRunnerState(detail) {
     this.taskRunner =
@@ -892,7 +900,9 @@ class OfficeScene {
         rug: "#283d3d",
         accent: "#c39863",
       };
-    return THEMES.find((theme) => theme.id === this.settings.theme) || THEMES[0];
+    return (
+      THEMES.find((theme) => theme.id === this.settings.theme) || THEMES[0]
+    );
   }
   potion(x, y, liquid) {
     this.rect(x + 2, y, 3, 3, "#b78d5a");
@@ -922,8 +932,12 @@ class OfficeScene {
       this.surfacePatterns = {
         floorSource: floorSurface,
         wallSource: wallSurface,
-        floor: floorSurface ? this.ctx.createPattern(floorSurface, "repeat") : null,
-        wall: wallSurface ? this.ctx.createPattern(wallSurface, "repeat") : null,
+        floor: floorSurface
+          ? this.ctx.createPattern(floorSurface, "repeat")
+          : null,
+        wall: wallSurface
+          ? this.ctx.createPattern(wallSurface, "repeat")
+          : null,
       };
     }
     if (this.surfacePatterns.floor) {
@@ -968,8 +982,12 @@ class OfficeScene {
       3,
       4,
       this.settings.room_lights === false
-        ? lab ? "#5c4d48" : "#73828c"
-        : lab ? "#f0c477" : "#f4d295",
+        ? lab
+          ? "#5c4d48"
+          : "#73828c"
+        : lab
+          ? "#f0c477"
+          : "#f4d295",
     );
     if (lab) this.image("switch", w - 19, 8, 11, 15);
     this.propHits.push({ kind: "light_switch", x: w - 19, y: 9, w: 11, h: 14 });
@@ -1313,7 +1331,7 @@ class OfficeScene {
       this.potion(x + 28, y - 5, col);
       if (active) {
         const bubble = this.paused ? 0 : Math.floor(this.time * 5) % 5;
-        r(x + 30 + bubble % 2, y - 6 - bubble, 1, 1, col);
+        r(x + 30 + (bubble % 2), y - 6 - bubble, 1, 1, col);
       }
     } else {
       r(x + 25, y + 10, 3, 3, "#ded6bb");
@@ -1322,7 +1340,13 @@ class OfficeScene {
       r(x + 29, y + 7, 5, 2, "#34414a");
       r(x + 27, y - 3, 7, 1, col);
       r(x + 27, y, 5, 1, active ? "#9dcab7" : "#506566");
-      r(x + 27, y + 2, active ? (Math.floor(this.time * 3) % 3) + 3 : 3, 1, "#6c9d94");
+      r(
+        x + 27,
+        y + 2,
+        active ? (Math.floor(this.time * 3) % 3) + 3 : 3,
+        1,
+        "#6c9d94",
+      );
       if (this.cosmetics.includes("gold_monitor"))
         r(x + 25, y - 6, 13, 1, "#d8b56d");
     }
@@ -1462,16 +1486,21 @@ class OfficeScene {
         w: 64,
         h: 72,
       })),
-      ritualBounds = room.circle ? [{
-        x: room.circle.x - room.circle.radius - 10,
-        y: room.circle.y - room.circle.radius - 10,
-        w: (room.circle.radius + 10) * 2,
-        h: (room.circle.radius + 10) * 2,
-      },
-      // Keep saved furniture clear of the two pillars and the four dancers.
-      ...OfficeRitual.fixtures(room)] : [],
+      ritualBounds = room.circle
+        ? [
+            {
+              x: room.circle.x - room.circle.radius - 10,
+              y: room.circle.y - room.circle.radius - 10,
+              w: (room.circle.radius + 10) * 2,
+              h: (room.circle.radius + 10) * 2,
+            },
+            // Keep saved furniture clear of the two pillars and the four dancers.
+            ...OfficeRitual.fixtures(room),
+          ]
+        : [],
       resolutionKey =
-        geometry + JSON.stringify([desks, ritualBounds, decorations, furniture]);
+        geometry +
+        JSON.stringify([desks, ritualBounds, decorations, furniture]);
     this.furnitureObstacles = [...desks, ...ritualBounds];
     if (this.furnitureResolutionKey !== resolutionKey) {
       this.furnitureResolutionKey = resolutionKey;
@@ -1517,7 +1546,10 @@ class OfficeScene {
     if (room.circle) {
       OfficeRitual.floor(this, room);
       for (const s of [...room.seats].sort((a, b) => a.y - b.y))
-        this.character(s.a, s.x + 12, s.y - 14, { dir: s.facing, moving: false });
+        this.character(s.a, s.x + 12, s.y - 14, {
+          dir: s.facing,
+          moving: false,
+        });
     } else {
       // Per-row rugs establish workstation groups without covering footpaths.
       const theme = this.roomPalette();
@@ -1580,7 +1612,9 @@ class OfficeScene {
         g.textAlign = "center";
         g.textBaseline = "alphabetic";
         g.font = '600 13px "Geist", sans-serif';
-        const genericSubagent = room.circle && s.a.kind === "subagent" &&
+        const genericSubagent =
+          room.circle &&
+          s.a.kind === "subagent" &&
           (!s.a.label || s.a.label === "default");
         let name = genericSubagent
           ? `Subagent · ${s.slot + 1}`
@@ -1662,7 +1696,11 @@ class OfficeScene {
           String(agent.label || agent.id).replace(/[_-]+/g, " ") +
           " · " +
           (STATUS_NAMES[agent.status] || agent.status);
-      else if (prop) text = (this.roomFinish === "alchemy" && OfficeAlchemy.hints[prop.kind]) || PROP_HINTS[prop.kind] || "";
+      else if (prop)
+        text =
+          (this.roomFinish === "alchemy" && OfficeAlchemy.hints[prop.kind]) ||
+          PROP_HINTS[prop.kind] ||
+          "";
     }
     this.canvas.style.cursor = text ? "pointer" : "default";
     if (this.canvas.title !== text) this.canvas.title = text;
@@ -1683,9 +1721,7 @@ class OfficeScene {
     if (!kind) return null;
     const occupied = [
       ...(this.furnitureObstacles || this.hitBoxes),
-      ...(this.settings.decorations
-        ? this.decorations(this.grid)
-        : []),
+      ...(this.settings.decorations ? this.decorations(this.grid) : []),
       ...(this.resolvedFurniture || [])
         .filter((p) => p.index !== this.movingIndex && p.bounds)
         .map((p) => p.bounds),

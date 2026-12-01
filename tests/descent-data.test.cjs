@@ -8,24 +8,36 @@ const data = require("../web/arcade/descent/descent-data.js");
 const { ANSWERS, LABELS } = require("../web/arcade/descent/descent-model.js");
 
 test("the data matches all 164 lab spirits and uses the fixed ability set", async () => {
-  const { stdout } = await run("python3", ["-B", "-c",
-    "import json,progress as p; print(json.dumps(dict(names=[s['name'] for s in p.SPIRITS],pairs=p.SPIRIT_PAIRS,goetia=p.GOETIA)))",
-  ], { cwd: path.resolve(__dirname, ".."), encoding: "utf8" });
+  const { stdout } = await run(
+    "python3",
+    [
+      "-B",
+      "-c",
+      "import json,progress as p; print(json.dumps(dict(names=[s['name'] for s in p.SPIRITS],pairs=p.SPIRIT_PAIRS,goetia=p.GOETIA)))",
+    ],
+    { cwd: path.resolve(__dirname, ".."), encoding: "utf8" },
+  );
   const { names, pairs, goetia } = JSON.parse(stdout);
   assert.equal(names.length, 164);
   assert.equal(goetia.length, 72);
   assert.deepEqual(Object.keys(data).sort(), names.sort());
   assert.equal(Object.keys(LABELS).length, 14);
-  assert.deepEqual([...new Set(Object.values(data).map(({ ability }) => ability))].sort(), Object.keys(LABELS).sort());
+  assert.deepEqual(
+    [...new Set(Object.values(data).map(({ ability }) => ability))].sort(),
+    Object.keys(LABELS).sort(),
+  );
   for (const [name, spirit] of Object.entries(data)) {
     assert.ok(spirit.office.length > 0 && spirit.office.length <= 60, name);
     assert.ok(Object.hasOwn(ANSWERS, spirit.element), name);
     assert.ok(Object.hasOwn(LABELS, spirit.ability), name);
   }
-  for (const [base, form] of pairs) assert.equal(data[base].office, data[form].office);
+  for (const [base, form] of pairs)
+    assert.equal(data[base].office, data[form].office);
   for (const name of goetia) assert.ok(data[name].office);
 
-  const families = names.filter((name) => /^(Pearl|Cinder|Tide|Thorn|Frost|Amber|Dusk|Star) /.test(name));
+  const families = names.filter((name) =>
+    /^(Pearl|Cinder|Tide|Thorn|Frost|Amber|Dusk|Star) /.test(name),
+  );
   const orders = new Map();
   const mantles = new Map();
   for (const name of families) {

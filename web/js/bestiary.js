@@ -221,7 +221,9 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
         const last = finite(spirit?.last)
           ? ` · Last ${timeText(spirit.last)}`
           : "";
-        detail.textContent = found ? `Bound ×${count} · First ${first}${last}` : "Not yet bound";
+        detail.textContent = found
+          ? `Bound ×${count} · First ${first}${last}`
+          : "Not yet bound";
         card.append(name, meta, detail);
         cards.append(card);
       }

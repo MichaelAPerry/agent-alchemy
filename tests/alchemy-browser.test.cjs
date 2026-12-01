@@ -67,9 +67,7 @@ test("the alchemy grid seats agents around its summoning circle", async () => {
   await observerFixture(
     { events, settings, oakFinish: false },
     async ({ page }) => {
-      await page.waitForFunction(
-        () => initialized && officeScene.grid?.circle,
-      );
+      await page.waitForFunction(() => initialized && officeScene.grid?.circle);
       const geometry = await page.evaluate(() => {
         const { circle, seats } = officeScene.grid;
         return {
@@ -118,9 +116,7 @@ test("resolved furniture stays clear of the alchemy fixtures", async () => {
   await observerFixture(
     { events, settings, oakFinish: false },
     async ({ page }) => {
-      await page.waitForFunction(
-        () => initialized && officeScene.grid?.circle,
-      );
+      await page.waitForFunction(() => initialized && officeScene.grid?.circle);
       const count = await page.evaluate(async () => {
         const room = officeScene.grid,
           fixtures = OfficeRitual.fixtures(room),

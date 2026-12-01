@@ -39,7 +39,8 @@ const OfficeRitual = (() => {
   const atlas = new Image();
   atlas.src = "assets/ritual/chamber-characters.png";
   const summonAtlas = new Image();
-  summonAtlas.onload = () => window.dispatchEvent(new Event("officealchemyassetsready"));
+  summonAtlas.onload = () =>
+    window.dispatchEvent(new Event("officealchemyassetsready"));
   summonAtlas.src = "assets/ritual/chamber-bestiary.png";
   function asset(name) {
     if (!images.has(name)) {
@@ -133,26 +134,56 @@ const OfficeRitual = (() => {
     ctx.save();
     ctx.globalAlpha = opacity;
     ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(atlas, column * cellW, row * cellH, cellW, cellH,
-      x - width / 2, y - width, width, width);
+    ctx.drawImage(
+      atlas,
+      column * cellW,
+      row * cellH,
+      cellW,
+      cellH,
+      x - width / 2,
+      y - width,
+      width,
+      width,
+    );
     ctx.restore();
   }
 
   const pillarOffset = (room) => Math.min(138, room.w / 2 - 82);
   function fixtures(room) {
     const { x } = room.circle;
-    const left = 44 - 24, right = room.w - 44 - 24;
+    const left = 44 - 24,
+      right = room.w - 44 - 24;
     return [
-      ...[-1, 1].map((side) => ({ x: x + side * pillarOffset(room) - 12, y: 22, w: 24, h: 70 })),
-      ...[left, right].flatMap((dx) => [99, room.h - 74].map((ground) =>
-        ({ x: dx, y: ground - 46, w: 48, h: 54 }))),
+      ...[-1, 1].map((side) => ({
+        x: x + side * pillarOffset(room) - 12,
+        y: 22,
+        w: 24,
+        h: 70,
+      })),
+      ...[left, right].flatMap((dx) =>
+        [99, room.h - 74].map((ground) => ({
+          x: dx,
+          y: ground - 46,
+          w: 48,
+          h: 54,
+        })),
+      ),
     ];
   }
 
   function spiritArt(ctx, spirit, x, y, size) {
     if (!summonAtlas.naturalWidth) return;
-    ctx.drawImage(summonAtlas, (spirit.sprite % 16) * 64, Math.floor(spirit.sprite / 16) * 64,
-      64, 64, Math.round(x - size / 2), Math.round(y - size / 2), size, size);
+    ctx.drawImage(
+      summonAtlas,
+      (spirit.sprite % 16) * 64,
+      Math.floor(spirit.sprite / 16) * 64,
+      64,
+      64,
+      Math.round(x - size / 2),
+      Math.round(y - size / 2),
+      size,
+      size,
+    );
   }
 
   // The latest binding holds the center. While agents work, bound spirits from
@@ -160,10 +191,15 @@ const OfficeRitual = (() => {
   const CONCLAVE_SECONDS = 30;
   function conclave(active, time) {
     const spirits = progress?.spirits || [];
-    const bound = spirits.filter((s, i) => s.count && i !== progress.last_spirit);
+    const bound = spirits.filter(
+      (s, i) => s.count && i !== progress.last_spirit,
+    );
     const count = Math.min(6, bound.length, active * 2);
     const start = Math.floor(time / CONCLAVE_SECONDS) * count;
-    return Array.from({ length: count }, (_, i) => bound[(start + i) % bound.length]);
+    return Array.from(
+      { length: count },
+      (_, i) => bound[(start + i) % bound.length],
+    );
   }
 
   function summon(ctx, scene, room, active, binding) {
@@ -172,23 +208,40 @@ const OfficeRitual = (() => {
     const time = scene.time;
     ctx.save();
     ctx.imageSmoothingEnabled = false;
-    const fade = Math.min(1, (time % CONCLAVE_SECONDS) / 1.5,
-      (CONCLAVE_SECONDS - (time % CONCLAVE_SECONDS)) / 1.5);
+    const fade = Math.min(
+      1,
+      (time % CONCLAVE_SECONDS) / 1.5,
+      (CONCLAVE_SECONDS - (time % CONCLAVE_SECONDS)) / 1.5,
+    );
     for (const [i, spirit] of conclave(active, time).entries()) {
       // Fill opposite points first so a small group still looks balanced.
       const point = [0, 3, 1, 4, 2, 5][i];
-      const angle = -Math.PI / 2 + point * Math.PI / 3;
+      const angle = -Math.PI / 2 + (point * Math.PI) / 3;
       ctx.globalAlpha = 0.9 * Math.max(0, fade);
       if (spirit === binding?.spirit) continue;
-      spiritArt(ctx, spirit, x + Math.cos(angle) * radius * 0.6,
-        y + Math.sin(angle) * radius * 0.6 + Math.round(Math.sin(time * 1.6 + i) * 1.5), 25);
+      spiritArt(
+        ctx,
+        spirit,
+        x + Math.cos(angle) * radius * 0.6,
+        y +
+          Math.sin(angle) * radius * 0.6 +
+          Math.round(Math.sin(time * 1.6 + i) * 1.5),
+        25,
+      );
     }
     ctx.globalAlpha = 1;
     const spirit = progress?.spirits?.[progress.last_spirit];
     if (spirit && !binding) {
       spiritArt(ctx, spirit, x, y + Math.round(Math.sin(time * 2) * 2), 46);
       if (!active)
-        scene.text(spirit.name, x, y + 32, spirit.rare ? "#dac7ff" : "#efd59b", 5, "center");
+        scene.text(
+          spirit.name,
+          x,
+          y + 32,
+          spirit.rare ? "#dac7ff" : "#efd59b",
+          5,
+          "center",
+        );
     }
     ctx.restore();
   }
@@ -200,12 +253,19 @@ const OfficeRitual = (() => {
     if (ceremonyLayer?.room === room) {
       const { scene, binding, active } = ceremonyLayer;
       OfficeCeremony.draw(
-        ctx, scene, room, quarters[binding.quarter], binding, active, spiritArt,
+        ctx,
+        scene,
+        room,
+        quarters[binding.quarter],
+        binding,
+        active,
+        spiritArt,
       );
     }
     for (const { a, x, y } of room.seats) {
       if (a.status !== "waiting") continue;
-      const px = ox + (x + 35) * scale, py = oy + (y - 8) * scale;
+      const px = ox + (x + 35) * scale,
+        py = oy + (y - 8) * scale;
       ctx.beginPath();
       ctx.arc(px, py, 9, 0, Math.PI * 2);
       ctx.fillStyle = "#ffd28c";
@@ -229,7 +289,9 @@ const OfficeRitual = (() => {
         .map(({ a }) => a.id),
     );
     const binding = OfficeCeremony.update(scene, progress);
-    ceremonyLayer = binding ? { scene, room, binding, active: active.size } : null;
+    ceremonyLayer = binding
+      ? { scene, room, binding, active: active.size }
+      : null;
     ctx.save();
     const darkPillar = OfficeAlchemy.roomArt("column-dark");
     const lightPillar = OfficeAlchemy.roomArt("column-light");
@@ -277,7 +339,8 @@ const OfficeRitual = (() => {
     ctx.save();
     ctx.translate(x, y);
     // Planetary and zodiac glyphs travel between the two outer rings.
-    const glyphs = "\u2644\u2643\u2642\u2609\u2640\u263f\u263d\u2648\u2649\u264a\u264b\u264c\u264d\u264e\u264f\u2650\u2651\u2652\u2653";
+    const glyphs =
+      "\u2644\u2643\u2642\u2609\u2640\u263f\u263d\u2648\u2649\u264a\u264b\u264c\u264d\u264e\u264f\u2650\u2651\u2652\u2653";
     ctx.font = "7px ui-monospace, monospace";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
@@ -294,7 +357,10 @@ const OfficeRitual = (() => {
       ctx.beginPath();
       for (let i = 0; i < 3; i++) {
         const angle = rotation + (i * Math.PI * 2) / 3 - Math.PI / 2;
-        ctx.lineTo(Math.cos(angle) * (radius - 1), Math.sin(angle) * (radius - 1));
+        ctx.lineTo(
+          Math.cos(angle) * (radius - 1),
+          Math.sin(angle) * (radius - 1),
+        );
       }
       ctx.closePath();
       ctx.strokeStyle = "#e0b466";
@@ -320,7 +386,6 @@ const OfficeRitual = (() => {
         "center",
       );
     }
-
 
     for (const { a, x: sx, y: sy } of room.seats) {
       const px = sx + 20,
@@ -368,9 +433,11 @@ const OfficeRitual = (() => {
       const side = i === 1 || i === 2 ? room.w - 44 : 44;
       const low = i === 2 || i === 3;
       const ground = low ? room.h - 74 : 99;
-      const phase = time * 1.8 + i * Math.PI / 2;
+      const phase = time * 1.8 + (i * Math.PI) / 2;
       const inward = i === 1 || i === 2 ? -1 : 1;
-      const sway = Math.round(Math.sin(phase) * 3 * (1 - turn) + inward * 8 * turn);
+      const sway = Math.round(
+        Math.sin(phase) * 3 * (1 - turn) + inward * 8 * turn,
+      );
       const hop = Math.round((1 + Math.cos(phase)) * 2 * (1 - turn));
       ctx.save();
       ctx.translate(side + sway, ground - hop);
@@ -380,7 +447,11 @@ const OfficeRitual = (() => {
         const facing = mirror ? 1 - 2 * turn : 1;
         ctx.transform(
           Math.sign(facing || 1) * Math.max(0.16, Math.abs(facing)),
-          0, -inward * 0.13 * turn, 1, 0, 0,
+          0,
+          -inward * 0.13 * turn,
+          1,
+          0,
+          0,
         );
       }
       if (atlas.complete && atlas.naturalWidth) {

@@ -2,3 +2,5 @@ node_modules/
 reports/
 web/assets/
 docs/audit/
+web/arcade/atlas/
+web/arcade/descent/rot.min.js

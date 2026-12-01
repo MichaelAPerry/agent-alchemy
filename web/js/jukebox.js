@@ -242,13 +242,23 @@
     player = new OfficeJukebox({ onChange: render });
   function getBeat() {
     const track = TRACKS.find(({ id }) => id === player.trackId);
-    if (!player.playing || player.context?.state !== "running" || !player.volume)
+    if (
+      !player.playing ||
+      player.context?.state !== "running" ||
+      !player.volume
+    )
       return { source: "jukebox", active: false, phase: 0, pulse: 0 };
     const period = 60 / track.bpm;
-    const start = player.nextAt - player.beat * period / 2;
+    const start = player.nextAt - (player.beat * period) / 2;
     const beat = Math.max(0, (player.context.currentTime - start) / period);
     const phase = beat % 1;
-    return { source: "jukebox", active: true, phase, pulse: (1 - phase) ** 3, bpm: track.bpm };
+    return {
+      source: "jukebox",
+      active: true,
+      phase,
+      pulse: (1 - phase) ** 3,
+      bpm: track.bpm,
+    };
   }
   const trackList = byId("jukebox-tracks"),
     volumeInput = byId("jukebox-volume");

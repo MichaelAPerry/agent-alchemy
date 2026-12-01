@@ -342,7 +342,8 @@ function applyTheme() {
   );
   $("room-name").textContent =
     settings.room_name ||
-    (document.documentElement.dataset.roomFinish === "alchemy" && "The Summoning Chamber") ||
+    (document.documentElement.dataset.roomFinish === "alchemy" &&
+      "The Summoning Chamber") ||
     LAYOUTS.find((l) => l.id === settings.layout)?.name ||
     "The studio";
   labelButton(
@@ -2297,23 +2298,28 @@ function fillBadges() {
   const catalog = progress?.catalog || [],
     earned = catalog.filter((c) => c.have).length;
   const spirits = progress?.spirits || [];
-  const found = spirits.filter(spirit => spirit.count);
-  $("spirit-summary").textContent = `Spirit collection · ${found.length}/${spirits.length}`;
-  $("spirit-list").replaceChildren(...found.map(spirit => {
-    const row = document.createElement("li");
-    row.textContent = `${spirit.name} · ${spirit.house}${spirit.rare ? " · Rare" : ""} ×${spirit.count}`;
-    const portrait = document.createElement("span");
-    portrait.className = "spirit-portrait";
-    portrait.style.backgroundPosition = `-${(spirit.sprite % 16) * 48}px -${Math.floor(spirit.sprite / 16) * 48}px`;
-    portrait.setAttribute("aria-hidden", "true");
-    row.prepend(portrait);
-    return row;
-  }));
+  const found = spirits.filter((spirit) => spirit.count);
+  $("spirit-summary").textContent =
+    `Spirit collection · ${found.length}/${spirits.length}`;
+  $("spirit-list").replaceChildren(
+    ...found.map((spirit) => {
+      const row = document.createElement("li");
+      row.textContent = `${spirit.name} · ${spirit.house}${spirit.rare ? " · Rare" : ""} ×${spirit.count}`;
+      const portrait = document.createElement("span");
+      portrait.className = "spirit-portrait";
+      portrait.style.backgroundPosition = `-${(spirit.sprite % 16) * 48}px -${Math.floor(spirit.sprite / 16) * 48}px`;
+      portrait.setAttribute("aria-hidden", "true");
+      row.prepend(portrait);
+      return row;
+    }),
+  );
   $("badge-summary").textContent =
     earned +
     " of " +
     catalog.length +
-    " earned. Every five achievements forge a seal for a guaranteed rare summon. Seals ready: " + (progress?.seals || 0) + ".";
+    " earned. Every five achievements forge a seal for a guaranteed rare summon. Seals ready: " +
+    (progress?.seals || 0) +
+    ".";
   const list = catalog
     .filter(
       (c) =>
@@ -2516,13 +2522,14 @@ function applyState(state, pollRevision = settingsRevision) {
   syncHealth();
   const xp = progress?.xp || 0,
     rank = progress?.rank || "intern";
-  const ritualRank = {
-    intern: "Apprentice",
-    junior: "Adept",
-    staff: "Magister",
-    principal: "Hierophant",
-    distinguished: "Ipsissimus",
-  }[rank] || rank;
+  const ritualRank =
+    {
+      intern: "Apprentice",
+      junior: "Adept",
+      staff: "Magister",
+      principal: "Hierophant",
+      distinguished: "Ipsissimus",
+    }[rank] || rank;
   $("rank").textContent = ritualRank + " · " + xp + " XP";
   const prev = RANKS.find((r) => r[0] === rank)?.[1] || 0;
   const pct = progress?.next
@@ -2573,7 +2580,8 @@ function applyState(state, pollRevision = settingsRevision) {
   } else if (opened === "sheet-inspector") fillInspector();
   else if (opened === "sheet-tasks") fillTasks();
   else if (opened === "sheet-unlocks") fillBadges();
-  else if (opened === "sheet-bestiary") window.officeBestiary?.refresh(progress);
+  else if (opened === "sheet-bestiary")
+    window.officeBestiary?.refresh(progress);
   else if (opened === "sheet-arcade")
     window.OfficeArcadePanels?.setSpirits(progress?.spirits);
   const signature =

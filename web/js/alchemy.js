@@ -37,20 +37,37 @@ const OfficeAlchemy = (() => {
     recordplayer: "Inspect the spirit collection",
   };
   const paints = {
-    D: "#23202c", W: "#594039", A: "#ad7950", G: "#d5aa69",
-    T: "#6eb69c", M: "#335c59", L: "#bdd9c4", V: "#a386bc",
-    R: "#c97966", P: "#68506d", S: "#9bb783",
+    D: "#23202c",
+    W: "#594039",
+    A: "#ad7950",
+    G: "#d5aa69",
+    T: "#6eb69c",
+    M: "#335c59",
+    L: "#bdd9c4",
+    V: "#a386bc",
+    R: "#c97966",
+    P: "#68506d",
+    S: "#9bb783",
   };
   function loadSprite(name) {
     const image = new Image();
-    image.onload = () => window.dispatchEvent(new Event("officealchemyassetsready"));
+    image.onload = () =>
+      window.dispatchEvent(new Event("officealchemyassetsready"));
     image.src = "assets/ritual/chamber-" + name + ".png";
     return image;
   }
-  const surfaces = {floor: loadSprite("floor"), wall: loadSprite("wall")};
+  const surfaces = { floor: loadSprite("floor"), wall: loadSprite("wall") };
   const furnishings = loadSprite("furnishings");
-  const cells = [...Object.keys(names), "familiar", "column-dark", "column-light",
-    "cabinet", "plaque", "switch", "medallion"];
+  const cells = [
+    ...Object.keys(names),
+    "familiar",
+    "column-dark",
+    "column-light",
+    "cabinet",
+    "plaque",
+    "switch",
+    "medallion",
+  ];
   const atlasProps = new Map();
   function atlasProp(kind) {
     if (!furnishings.naturalWidth) return null;
@@ -59,8 +76,19 @@ const OfficeAlchemy = (() => {
     if (i < 0) return null;
     const canvas = document.createElement("canvas");
     canvas.width = canvas.height = 64;
-    canvas.getContext("2d").drawImage(furnishings, i % 6 * 64, Math.floor(i / 6) * 64,
-      64, 64, 0, 0, 64, 64);
+    canvas
+      .getContext("2d")
+      .drawImage(
+        furnishings,
+        (i % 6) * 64,
+        Math.floor(i / 6) * 64,
+        64,
+        64,
+        0,
+        0,
+        64,
+        64,
+      );
     atlasProps.set(kind, canvas);
     return canvas;
   }
@@ -71,106 +99,291 @@ const OfficeAlchemy = (() => {
   // Shape grids are scaled to the original furniture footprints.
   const furniture = {
     succulent: [
-      "...T.T..", "..STST..", "...MT...", ".AGGGGA.", "..APPA..", "...AA...",
+      "...T.T..",
+      "..STST..",
+      "...MT...",
+      ".AGGGGA.",
+      "..APPA..",
+      "...AA...",
     ],
     planter: [
-      "..S...T...S.", ".STS.STS.TST", "..M...M...M.", "AGGGGGGGGGGA", ".AWWWWWWWWA.", "..AAAAAAAA..",
+      "..S...T...S.",
+      ".STS.STS.TST",
+      "..M...M...M.",
+      "AGGGGGGGGGGA",
+      ".AWWWWWWWWA.",
+      "..AAAAAAAA..",
     ],
     whiteboard: [
-      ".AAAAAAAAAA.", "AGPPPPPPPPGA", "APPGPPPGLPPA", "APGPLPPGPPPA", "APPPGPPPPPPA", ".AAAAAAAAAA.", "..W......W..",
+      ".AAAAAAAAAA.",
+      "AGPPPPPPPPGA",
+      "APPGPPPGLPPA",
+      "APGPLPPGPPPA",
+      "APPPGPPPPPPA",
+      ".AAAAAAAAAA.",
+      "..W......W..",
     ],
     printer: [
-      "..AGGGGA..", "....AA....", ".AAAAAAA..", ".A..GG..A.", ".A..AA..A.", ".AGLLLLGA.", "WWWWWWWWWW",
+      "..AGGGGA..",
+      "....AA....",
+      ".AAAAAAA..",
+      ".A..GG..A.",
+      ".A..AA..A.",
+      ".AGLLLLGA.",
+      "WWWWWWWWWW",
     ],
     cart: [
-      "...V...G..", "..PV..LT..", ".AGGGGGGA.", ".W......W.", ".AGGGGGGA.", "..D....D..",
+      "...V...G..",
+      "..PV..LT..",
+      ".AGGGGGGA.",
+      ".W......W.",
+      ".AGGGGGGA.",
+      "..D....D..",
     ],
     coatrack: [
-      "....GG....", "..A.AA.A..", "...AAAA...", "..PPWP.V..", ".PPPWVVV..", ".PPPW.VV..", "....W.....", "..AWWWA...",
+      "....GG....",
+      "..A.AA.A..",
+      "...AAAA...",
+      "..PPWP.V..",
+      ".PPPWVVV..",
+      ".PPPW.VV..",
+      "....W.....",
+      "..AWWWA...",
     ],
     arcade: [
-      "...TTT...", "..LTTMT..", ".LTTMMMT.", "..TMMMT..", "...TMT...", "..AGGGA..", ".AWPPWGA.", "AAWWWWWAA",
+      "...TTT...",
+      "..LTTMT..",
+      ".LTTMMMT.",
+      "..TMMMT..",
+      "...TMT...",
+      "..AGGGA..",
+      ".AWPPWGA.",
+      "AAWWWWWAA",
     ],
     recordplayer: [
-      ".....GGGG.", "....AGGG..", "....AGG...", ".....A....", "..GGGA....", ".APVVPPPA.", "AAWWWWWWAA",
+      ".....GGGG.",
+      "....AGGG..",
+      "....AGG...",
+      ".....A....",
+      "..GGGA....",
+      ".APVVPPPA.",
+      "AAWWWWWWAA",
     ],
     robot: [
-      "...GG...", "..ALLA..", ".ADTTDA.", "..AGGA..", ".APGGPA.", "A.APPA.A", "..W..W..",
+      "...GG...",
+      "..ALLA..",
+      ".ADTTDA.",
+      "..AGGA..",
+      ".APGGPA.",
+      "A.APPA.A",
+      "..W..W..",
     ],
     terrarium: [
-      "...GGG...", "..ALLLA..", ".LMTTMTL.", ".LTSSMTL.", ".LSSSTTL.", "..AGGGA..", ".AWWWWWA.",
+      "...GGG...",
+      "..ALLLA..",
+      ".LMTTMTL.",
+      ".LTSSMTL.",
+      ".LSSSTTL.",
+      "..AGGGA..",
+      ".AWWWWWA.",
     ],
     focusbooth: [
-      "...GG...", "..APPA..", ".APVVPA.", "APVDDVPA", "APVDDVPA", "APVDDVPA", "AGGWWGGA",
+      "...GG...",
+      "..APPA..",
+      ".APVVPA.",
+      "APVDDVPA",
+      "APVDDVPA",
+      "APVDDVPA",
+      "AGGWWGGA",
     ],
     filingcabinet: [
-      ".AGGGGGA.", "APVVAVVPA", "AGGGGGGGA", "APPPGPPPA", "AGGGGGGGA", "APPPGPPPA", ".WWWWWWW.",
+      ".AGGGGGA.",
+      "APVVAVVPA",
+      "AGGGGGGGA",
+      "APPPGPPPA",
+      "AGGGGGGGA",
+      "APPPGPPPA",
+      ".WWWWWWW.",
     ],
     taskterminal: [
-      "....VL....", "...VLLV...", "..VLPVPV..", "...VPPV...", "....VV....", "..AGGGGA..", ".AWWGGWWA.", "AAWWWWWWAA",
+      "....VL....",
+      "...VLLV...",
+      "..VLPVPV..",
+      "...VPPV...",
+      "....VV....",
+      "..AGGGGA..",
+      ".AWWGGWWA.",
+      "AAWWWWWWAA",
     ],
     statusbeacon: [
-      "....R....", "...RGR...", "..RGGGR..", "..AGGGA..", "...AAA...", "...APA...", "..AWWWA..",
+      "....R....",
+      "...RGR...",
+      "..RGGGR..",
+      "..AGGGA..",
+      "...AAA...",
+      "...APA...",
+      "..AWWWA..",
     ],
     petbed: [
-      "..........", "..PPVVPP..", ".PVVVVVVP.", "APVPPPPVPA", ".AWWWWWWA.",
+      "..........",
+      "..PPVVPP..",
+      ".PVVVVVVP.",
+      "APVPPPPVPA",
+      ".AWWWWWWA.",
     ],
     fern: [
-      "...S..T...", ".S.STST.T.", "..STTTST..", ".T.MMM.T..", "....MM....", "..AGGGGA..", "...APPA...",
+      "...S..T...",
+      ".S.STST.T.",
+      "..STTTST..",
+      ".T.MMM.T..",
+      "....MM....",
+      "..AGGGGA..",
+      "...APPA...",
     ],
     DOOR: [
-      "...GGGG...", "..APPPPA..", ".APVVVVPA.", ".APVPPVPA.", ".APPPPGPA.", ".APPPPPPA.", ".AGGGGGGA.",
+      "...GGGG...",
+      "..APPPPA..",
+      ".APVVVVPA.",
+      ".APVPPVPA.",
+      ".APPPPGPA.",
+      ".APPPPPPA.",
+      ".AGGGGGGA.",
     ],
     FISH_TANK: [
-      "...AGGA...", "..ALLLLA..", ".LTTTTTML.", "LTTMSTTTML", "LTTSSTMMML", ".LMMMMMML.", "..AGGGGA..", ".AWWWWWWA.",
+      "...AGGA...",
+      "..ALLLLA..",
+      ".LTTTTTML.",
+      "LTTMSTTTML",
+      "LTTSSTMMML",
+      ".LMMMMMML.",
+      "..AGGGGA..",
+      ".AWWWWWWA.",
     ],
     clock: [
-      "...GGG...", ".AGPPPGA.", "AGPLPVPGA", "AGPPLPPGA", ".AGPPPGA.", "...GGG...",
+      "...GGG...",
+      ".AGPPPGA.",
+      "AGPLPVPGA",
+      "AGPPLPPGA",
+      ".AGPPPGA.",
+      "...GGG...",
     ],
 
     sofa: [
-      "................", ".AAAAAAAAAAAAAA.", ".APPPPPPPPPPPPA.",
-      ".APVVPPVVPPVVPA.", ".APPPPPPPPPPPPA.", "AAWWWWWWWWWWWWAA",
-      "AWPPPPPPPPPPPPWA", "AWVVVVVPPVVVVVWA", "AAAAAAAAAAAAAAAA",
-      ".WWWWWWWWWWWWWW.", ".WD..........DW.",
+      "................",
+      ".AAAAAAAAAAAAAA.",
+      ".APPPPPPPPPPPPA.",
+      ".APVVPPVVPPVVPA.",
+      ".APPPPPPPPPPPPA.",
+      "AAWWWWWWWWWWWWAA",
+      "AWPPPPPPPPPPPPWA",
+      "AWVVVVVPPVVVVVWA",
+      "AAAAAAAAAAAAAAAA",
+      ".WWWWWWWWWWWWWW.",
+      ".WD..........DW.",
     ],
     server: [
-      "....AAAA....", "....WGGA....", "...AAAAAA...", "..WWWWWWWW..",
-      "..WADDDDAW..", "..WADRRDAW..", "..WARRGRAW..", "..WARGGRAW..",
-      "..WADRRDAW..", "..AAAAAAAA..", "..WWWWWWWW..", "...GWWWWG...",
+      "....AAAA....",
+      "....WGGA....",
+      "...AAAAAA...",
+      "..WWWWWWWW..",
+      "..WADDDDAW..",
+      "..WADRRDAW..",
+      "..WARRGRAW..",
+      "..WARGGRAW..",
+      "..WADRRDAW..",
+      "..AAAAAAAA..",
+      "..WWWWWWWW..",
+      "...GWWWWG...",
     ],
     shelf: [
-      "AAAAAAAAAAAAAA", "ADDDDDDDDDDDDA", "ADLDDGDVDDLDDA",
-      "ADTDDADPDDLDA", "ADTTDRDVDDTTDA", "AAAAAAAAAAAAAA",
-      "ADDVDDTDDDGDDA", "ADPVDDTLDDADDA", "ADPVDDTTDDRRDA",
-      "AAAAAAAAAAAAAA", "AWWGWWWWWWGWWA", "AAAAAAAAAAAAAA",
+      "AAAAAAAAAAAAAA",
+      "ADDDDDDDDDDDDA",
+      "ADLDDGDVDDLDDA",
+      "ADTDDADPDDLDA",
+      "ADTTDRDVDDTTDA",
+      "AAAAAAAAAAAAAA",
+      "ADDVDDTDDDGDDA",
+      "ADPVDDTLDDADDA",
+      "ADPVDDTTDDRRDA",
+      "AAAAAAAAAAAAAA",
+      "AWWGWWWWWWGWWA",
+      "AAAAAAAAAAAAAA",
     ],
     monstera: [
-      "....T.......", "..TTLS..S...", ".TTTTS.SSS..", "...MM.SLS...",
-      "...MMSSS...T", "...MMS....TT", "....MM...TTT", "....MM..TTM.",
-      "....MMMMMM..", "...AAAAAAAA.", "...WAAAAAAW.", "....WWWWWW..",
+      "....T.......",
+      "..TTLS..S...",
+      ".TTTTS.SSS..",
+      "...MM.SLS...",
+      "...MMSSS...T",
+      "...MMS....TT",
+      "....MM...TTT",
+      "....MM..TTM.",
+      "....MMMMMM..",
+      "...AAAAAAAA.",
+      "...WAAAAAAW.",
+      "....WWWWWW..",
     ],
     coffee: [
-      "....GG......", "....AGGGG...", "...AG...AG..", "..AG.....A..",
-      ".AAAAA...A..", ".AGGGA..LLL.", ".AGARA..LTL.", ".ARRRA..TTT.",
-      ".AAAAA..LLL.", "WWWWWWWWWWWW", ".AWWWWWWWWA.", ".W........W.",
+      "....GG......",
+      "....AGGGG...",
+      "...AG...AG..",
+      "..AG.....A..",
+      ".AAAAA...A..",
+      ".AGGGA..LLL.",
+      ".AGARA..LTL.",
+      ".ARRRA..TTT.",
+      ".AAAAA..LLL.",
+      "WWWWWWWWWWWW",
+      ".AWWWWWWWWA.",
+      ".W........W.",
     ],
     cooler: [
-      "..GG..", ".LLLL.", ".LVVL.", ".LPVL.", ".LPPL.", ".LLLL.",
-      ".AAAA.", "..GA..", "..T...", ".WWWW.", ".W..W.",
+      "..GG..",
+      ".LLLL.",
+      ".LVVL.",
+      ".LPVL.",
+      ".LPPL.",
+      ".LLLL.",
+      ".AAAA.",
+      "..GA..",
+      "..T...",
+      ".WWWW.",
+      ".W..W.",
     ],
     lamp: [
-      "...GG...", "..AAAA..", "..GLLG..", "..GLTG..", "..GTTG..",
-      "..AAAA..", "...AA...", "...AA...", "...AA...", "..AAAA..", ".AWWWWA.",
+      "...GG...",
+      "..AAAA..",
+      "..GLLG..",
+      "..GLTG..",
+      "..GTTG..",
+      "..AAAA..",
+      "...AA...",
+      "...AA...",
+      "...AA...",
+      "..AAAA..",
+      ".AWWWWA.",
     ],
     roundtable: [
-      "..............", "...AAAAAAAA...", "..AWWWWWWWWA..",
-      ".AWGWWWWWWGWA.", ".AWWGGGGGGWWA.", ".AWWGWTTWGWWA.",
-      ".AWGWWWWWWGWA.", "..AAAAAAAAAA..", "...W......W...", "...W......W...",
+      "..............",
+      "...AAAAAAAA...",
+      "..AWWWWWWWWA..",
+      ".AWGWWWWWWGWA.",
+      ".AWWGGGGGGWWA.",
+      ".AWWGWTTWGWWA.",
+      ".AWGWWWWWWGWA.",
+      "..AAAAAAAAAA..",
+      "...W......W...",
+      "...W......W...",
     ],
     stool: [
-      "..........", "..AAAAAA..", ".AWWWWWWA.", ".AGGGGGGA.",
-      "..AAAAAA..", "..W....W..", "..WAAAAW..", "..W....W..",
+      "..........",
+      "..AAAAAA..",
+      ".AWWWWWWA.",
+      ".AGGGGGGA.",
+      "..AAAAAA..",
+      "..W....W..",
+      "..WAAAAW..",
+      "..W....W..",
     ],
   };
   const props = new Map();
@@ -185,11 +398,13 @@ const OfficeAlchemy = (() => {
     canvas.width = Math.max(...rows.map((row) => row.length));
     canvas.height = rows.length;
     const ctx = canvas.getContext("2d");
-    rows.forEach((row, y) => [...row].forEach((pixel, x) => {
-      if (pixel === ".") return;
-      ctx.fillStyle = paints[pixel];
-      ctx.fillRect(x, y, 1, 1);
-    }));
+    rows.forEach((row, y) =>
+      [...row].forEach((pixel, x) => {
+        if (pixel === ".") return;
+        ctx.fillStyle = paints[pixel];
+        ctx.fillRect(x, y, 1, 1);
+      }),
+    );
     props.set(kind, canvas);
     return canvas;
   }
@@ -200,13 +415,23 @@ const OfficeAlchemy = (() => {
     { platform: "opencode", name: "OpenCode", role: "The Spore Brewer" },
     { platform: "gemini", name: "Gemini", role: "The Twin Astronomer" },
   ];
-  const avatarWidth = 28, avatarHeight = 32;
+  const avatarWidth = 28,
+    avatarHeight = 32;
   const spriteSheet = new Image();
-  spriteSheet.onload = () => window.dispatchEvent(new Event("officealchemycharactersready"));
+  spriteSheet.onload = () =>
+    window.dispatchEvent(new Event("officealchemycharactersready"));
   spriteSheet.src = "assets/ritual/chamber-characters.png";
   const spriteIndex = { claude: 0, codex: 1, opencode: 2, gemini: 3 };
 
-  function avatar(ctx, agent, x, y, direction = "down", motion = 0, pose = "idle") {
+  function avatar(
+    ctx,
+    agent,
+    x,
+    y,
+    direction = "down",
+    motion = 0,
+    pose = "idle",
+  ) {
     if (spriteSheet.complete && spriteSheet.naturalWidth) {
       const cellW = spriteSheet.naturalWidth / 4;
       const cellH = spriteSheet.naturalHeight / 2;
@@ -217,10 +442,29 @@ const OfficeAlchemy = (() => {
       if (direction === "left") {
         ctx.translate(Math.round(x) + avatarWidth, Math.round(y) + bob);
         ctx.scale(-1, 1);
-        ctx.drawImage(spriteSheet, index * cellW, 0, cellW, cellH, -5, -3, 38, 38);
+        ctx.drawImage(
+          spriteSheet,
+          index * cellW,
+          0,
+          cellW,
+          cellH,
+          -5,
+          -3,
+          38,
+          38,
+        );
       } else {
-        ctx.drawImage(spriteSheet, index * cellW, 0, cellW, cellH,
-          Math.round(x) - 5, Math.round(y) + bob - 3, 38, 38);
+        ctx.drawImage(
+          spriteSheet,
+          index * cellW,
+          0,
+          cellW,
+          cellH,
+          Math.round(x) - 5,
+          Math.round(y) + bob - 3,
+          38,
+          38,
+        );
       }
       if (pose === "attention") {
         ctx.fillStyle = "#ffd58c";
@@ -230,7 +474,8 @@ const OfficeAlchemy = (() => {
       ctx.restore();
       return;
     }
-    const front = direction === "down", back = direction === "up";
+    const front = direction === "down",
+      back = direction === "up";
     const step = motion ? (motion % 2 ? 1 : -1) : 0;
     const reach = pose === "type" || pose === "cheer" ? -2 : 0;
     const r = (px, py, w, h, color) => {
@@ -239,7 +484,10 @@ const OfficeAlchemy = (() => {
     };
     const outline = "#201a29";
     ctx.save();
-    ctx.translate(Math.round(x) + (direction === "left" ? avatarWidth : 0), Math.round(y));
+    ctx.translate(
+      Math.round(x) + (direction === "left" ? avatarWidth : 0),
+      Math.round(y),
+    );
     if (direction === "left") ctx.scale(-1, 1);
     r(7, 28 + step, 5, 3, outline);
     r(15, 28 - step, 5, 3, outline);
@@ -358,5 +606,15 @@ const OfficeAlchemy = (() => {
     }
     ctx.restore();
   }
-  return { names, hints, prop, roomArt, avatarReady: () => !!spriteSheet.naturalWidth, avatar, avatarWidth, avatarHeight, roster };
+  return {
+    names,
+    hints,
+    prop,
+    roomArt,
+    avatarReady: () => !!spriteSheet.naturalWidth,
+    avatar,
+    avatarWidth,
+    avatarHeight,
+    roster,
+  };
 })();

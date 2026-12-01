@@ -308,7 +308,8 @@
     const frames = new Map(),
       all = new Map();
     api.frames = frames;
-    const enabled = () => art.ready && art.prefs.art === "studio" && art.prefs.finish !== "alchemy";
+    const enabled = () =>
+      art.ready && art.prefs.art === "studio" && art.prefs.finish !== "alchemy";
     const originalPropDetails = scene.propUsesSpriteDetails;
     scene.propUsesSpriteDetails = function (kind) {
       const terminalKey =

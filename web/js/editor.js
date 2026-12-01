@@ -72,7 +72,10 @@ function renderFurniturePreviews() {
   }
 }
 function furnitureName(kind) {
-  return (scene.roomFinish === "alchemy" && OfficeAlchemy.names[kind]) || PROP_NAMES[kind];
+  return (
+    (scene.roomFinish === "alchemy" && OfficeAlchemy.names[kind]) ||
+    PROP_NAMES[kind]
+  );
 }
 $("c").addEventListener("spritesready", renderFurniturePreviews);
 renderFurniturePreviews();
@@ -108,8 +111,9 @@ function filterFurnitureCatalog() {
     const kind = button.dataset.kind,
       reward = PROP_REWARDS[kind];
     const hidden =
-      !`${furnitureName(kind)} ${PROP_NAMES[kind]} ${kind}`.toLowerCase().includes(query) ||
-      !!(available && reward && !haveUnlock(reward));
+      !`${furnitureName(kind)} ${PROP_NAMES[kind]} ${kind}`
+        .toLowerCase()
+        .includes(query) || !!(available && reward && !haveUnlock(reward));
     if (button.hidden !== hidden) button.hidden = hidden;
     if (!hidden) count++;
   }

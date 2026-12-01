@@ -30,23 +30,32 @@ test("the Bestiary opens, tracks a live binding and keeps the viewer's place", a
       await page.click('[data-bestiary-filter="all"]');
       await page.evaluate(() => {
         document.getElementById("sheet-bestiary").scrollTop = 600;
-        document.getElementById("bestiary-search").focus({ preventScroll: true });
+        document
+          .getElementById("bestiary-search")
+          .focus({ preventScroll: true });
       });
       // The log above may grow, so compare what the viewer sees, not scrollTop.
       const anchor = await page.evaluate(() => {
-        const top = document.getElementById("sheet-bestiary").getBoundingClientRect().top;
+        const top = document
+          .getElementById("sheet-bestiary")
+          .getBoundingClientRect().top;
         const card = [...document.querySelectorAll(".bestiary-card")].find(
           (item) => item.getBoundingClientRect().top >= Math.max(top, 0),
         );
         return card.dataset.spirit;
       });
       const seen = () =>
-        page.evaluate((id) => [
-          Math.round(
-            document.querySelector(`[data-spirit="${id}"]`).getBoundingClientRect().top,
-          ),
-          document.activeElement.id,
-        ], anchor);
+        page.evaluate(
+          (id) => [
+            Math.round(
+              document
+                .querySelector(`[data-spirit="${id}"]`)
+                .getBoundingClientRect().top,
+            ),
+            document.activeElement.id,
+          ],
+          anchor,
+        );
       const placeBefore = await seen();
       publish([tool(4)]);
       await page.waitForFunction(
@@ -55,15 +64,23 @@ test("the Bestiary opens, tracks a live binding and keeps the viewer's place", a
       assert.equal(await page.locator(".bestiary-new").count(), 1);
       assert.deepEqual(await seen(), placeBefore);
       if (process.env.SHOT) {
-        await page.evaluate(() => (document.getElementById("sheet-bestiary").scrollTop = 0));
+        await page.evaluate(
+          () => (document.getElementById("sheet-bestiary").scrollTop = 0),
+        );
         await page.screenshot({ path: process.env.SHOT + "/desk.png" });
         await page.setViewportSize({ width: 390, height: 844 });
         await page.screenshot({ path: process.env.SHOT + "/phone.png" });
-        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+        assert.ok(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth,
+          ),
+        );
         await page.setViewportSize({ width: 1440, height: 1000 });
       }
       await page.reload();
-      await page.waitForFunction(() => initialized && opened === "sheet-bestiary");
+      await page.waitForFunction(
+        () => initialized && opened === "sheet-bestiary",
+      );
     },
   );
 });
