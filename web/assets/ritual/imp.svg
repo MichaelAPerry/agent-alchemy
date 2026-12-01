@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 120" role="img" aria-labelledby="title">
+  <title id="title">Improbable red demon bearing a tiny lantern</title>
+  <defs>
+    <linearGradient id="wing" x2="1" y2="1">
+      <stop stop-color="#8e546e"/><stop offset="1" stop-color="#4e354b"/>
+    </linearGradient>
+    <linearGradient id="coat" x2="1" y2="1">
+      <stop stop-color="#d48771"/><stop offset=".53" stop-color="#a85165"/><stop offset="1" stop-color="#753a57"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#ffd483" stop-opacity=".8"/><stop offset="1" stop-color="#ffbf70" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path d="M53 82c16 11 28 6 28-3 0-4-3-7-7-6" fill="none" stroke="#432e44" stroke-width="5" stroke-linecap="round"/>
+  <path d="M53 82c16 11 28 6 28-3 0-4-3-7-7-6" fill="none" stroke="#b16570" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="m68 74 9-6 2 8Z" fill="#c37a76" stroke="#4a324a" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M32 63C20 58 15 47 7 42l4 14-3 12c8-6 17-4 22 2m28-10c12-6 12-14 25-18l-3 14 3 9c-7-3-15-3-22 5" fill="url(#wing)" stroke="#3d2b40" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M11 55c7 1 14 6 19 12m49-13c-7 4-12 8-17 13" fill="none" stroke="#be8394" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="m36 81-9 13 5 13-9 3 13 3 4-5-4-12 10-10m3-6 10 14 11-6 4 2-3 7-14 4-12-13" fill="#784453" stroke="#342938" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M37 52c-6 8-7 15-5 24l-7 14c8 1 16-2 21-7 5 5 11 6 17 5l-5-11 2-23Z" fill="url(#coat)" stroke="#443044" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="m37 61 7 8 8-8m-9 8-7 15m7-12 12 10m-23-7c9 4 18 3 27-1" fill="none" stroke="#edb27f" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="m35 59-10 3-13-8-3 4 14 12 12-1m23-9 10 2 10-14 5 3-9 19-16 3" fill="#ba7480" stroke="#523348" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M35 35c1-5 5-9 15-9 10 0 14 6 16 12l-1 9-12 10-11-4-8-9Z" fill="#c98679" stroke="#56364a" stroke-width="2"/>
+  <path d="M40 32c-7-1-12-7-12-16 3 5 7 6 12 9l4 5m10 0c7-3 11-8 13-15 3 9 1 16-7 20" fill="#e0b281" stroke="#644250" stroke-width="1.7" stroke-linejoin="round"/>
+  <path d="M34 38c-4-6-10-6-12-3 3 5 7 8 12 8m31-5c3-4 7-4 9-2-2 4-5 6-9 7" fill="#b86a77" stroke="#57374c" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M37 33c6-7 15-8 22-4l4 5-10 2-9-4-7 4Z" fill="#733f5a"/>
+  <path d="m42 41 4-2m8 2 5-3" fill="none" stroke="#3e2a42" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M44 46c5 4 10 2 15-2-1 7-9 9-15 2Z" fill="#462b42"/>
+  <path d="m49 48 1 3 2-3m3-1 1 2 2-3" fill="#f7d5ad"/>
+  <circle cx="82" cy="41" r="15" fill="url(#glow)"/>
+  <path d="M79 38c-3-4 1-8 4-6 3 1 3 4 1 6m-8 2h11l-2 11h-7Z" fill="#58394c" stroke="#d7a472" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M79 42h5l-1 7h-3Z" fill="#f5ce8b"/><path d="m81 42 1 2 2 1-1 3h-3l-1-2Z" fill="#fff0b3"/>
+  <g fill="#f6c086"><circle cx="88" cy="27" r="1.1"/><circle cx="73" cy="31" r="1"/><path d="m13 34 2-4 2 4-2 4Z"/></g>
+</svg>

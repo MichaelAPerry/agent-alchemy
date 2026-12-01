@@ -1,0 +1,5979 @@
+{
+  "base_time": 1791374400.0,
+  "description": "Fictional public sample generated in an isolated temporary EventStore. No real agents, token usage, or charges.",
+  "empty_state": {
+    "agents": [],
+    "events": [],
+    "mode": "demo",
+    "progress": {
+      "catalog": [
+        {
+          "have": false,
+          "hint": "observe a session begin",
+          "id": "first_shift",
+          "name": "First Conjuration",
+          "progress": 0,
+          "reward": null,
+          "xp": 10
+        },
+        {
+          "have": false,
+          "hint": "observe an OpenCode session",
+          "id": "open_floor",
+          "name": "The Spore Brewer",
+          "progress": 0,
+          "reward": null,
+          "xp": 25
+        },
+        {
+          "have": false,
+          "hint": "observe a Telegram session",
+          "id": "telegram_desk",
+          "name": "Messenger Familiar",
+          "progress": 0,
+          "reward": null,
+          "xp": 15
+        },
+        {
+          "have": false,
+          "hint": "observe a Claude Code session",
+          "id": "claude_desk",
+          "name": "The Ink Warden",
+          "progress": 0,
+          "reward": null,
+          "xp": 25
+        },
+        {
+          "have": false,
+          "hint": "observe Hermes and OpenCode activity",
+          "id": "two_houses",
+          "name": "Twin Paths",
+          "progress": 0,
+          "reward": null,
+          "xp": 40
+        },
+        {
+          "have": false,
+          "hint": "observe Hermes, OpenCode and Claude Code activity",
+          "id": "three_houses",
+          "name": "Threefold Working",
+          "progress": 0,
+          "reward": null,
+          "xp": 60
+        },
+        {
+          "have": false,
+          "hint": "observe 3 distinct runtimes",
+          "id": "polyglot",
+          "name": "Many Tongues",
+          "progress": 0,
+          "reward": null,
+          "xp": 35
+        },
+        {
+          "have": false,
+          "hint": "2 agents active at once",
+          "id": "pair_programming",
+          "name": "Paired Adepts",
+          "progress": 0,
+          "reward": null,
+          "xp": 15
+        },
+        {
+          "have": false,
+          "hint": "5 agents active at once",
+          "id": "full_floor",
+          "name": "Full Conclave",
+          "progress": 0,
+          "reward": null,
+          "xp": 30
+        },
+        {
+          "have": false,
+          "hint": "observe a subagent start",
+          "id": "gold_collar",
+          "name": "Familiar Summoned",
+          "progress": 0,
+          "reward": null,
+          "xp": 20
+        },
+        {
+          "have": false,
+          "hint": "10 subagents over a lifetime",
+          "id": "swarm",
+          "name": "Circle of Ten",
+          "progress": 0,
+          "reward": null,
+          "xp": 40
+        },
+        {
+          "have": false,
+          "hint": "50 observed tool calls",
+          "id": "coffee_break",
+          "name": "First Fifty Sigils",
+          "progress": 0,
+          "reward": "Warmth from the athanor",
+          "xp": 20
+        },
+        {
+          "have": false,
+          "hint": "100 tool calls",
+          "id": "centurion",
+          "name": "Hundredfold Invocation",
+          "progress": 0,
+          "reward": null,
+          "xp": 30
+        },
+        {
+          "have": false,
+          "hint": "1000 tool calls",
+          "id": "thousand_cuts",
+          "name": "A Thousand Runes",
+          "progress": 0,
+          "reward": null,
+          "xp": 80
+        },
+        {
+          "have": false,
+          "hint": "5000 tool calls",
+          "id": "five_k",
+          "name": "Five Thousand Runes",
+          "progress": 0,
+          "reward": null,
+          "xp": 120
+        },
+        {
+          "have": false,
+          "hint": "25 read or search tools",
+          "id": "reader",
+          "name": "The Scribe's Eye",
+          "progress": 0,
+          "reward": null,
+          "xp": 15
+        },
+        {
+          "have": false,
+          "hint": "25 write or edit tools",
+          "id": "typer",
+          "name": "Runes Inscribed",
+          "progress": 0,
+          "reward": null,
+          "xp": 15
+        },
+        {
+          "have": false,
+          "hint": "15 browse tools",
+          "id": "browser_tab",
+          "name": "Far-Seeking Mirror",
+          "progress": 0,
+          "reward": null,
+          "xp": 15
+        },
+        {
+          "have": false,
+          "hint": "25 terminal or bash tools",
+          "id": "shell_jockey",
+          "name": "The Brazen Vessel",
+          "progress": 0,
+          "reward": null,
+          "xp": 15
+        },
+        {
+          "have": false,
+          "hint": "use 10 distinct tools",
+          "id": "toolkit",
+          "name": "Ten Instruments",
+          "progress": 0,
+          "reward": "A cabinet of instruments and saved history",
+          "xp": 25
+        },
+        {
+          "have": false,
+          "hint": "use one tool 50 times",
+          "id": "specialist",
+          "name": "Master of One",
+          "progress": 0,
+          "reward": null,
+          "xp": 25
+        },
+        {
+          "have": false,
+          "hint": "observe an approval request",
+          "id": "red_alert",
+          "name": "Ward at the Threshold",
+          "progress": 0,
+          "reward": null,
+          "xp": 10
+        },
+        {
+          "have": false,
+          "hint": "reach Magister rank",
+          "id": "fashion",
+          "name": "Gilded Regalia",
+          "progress": 0,
+          "reward": "Gilded ritual vessels",
+          "xp": 0
+        },
+        {
+          "have": false,
+          "hint": "reach Hierophant rank",
+          "id": "corner_office",
+          "name": "Inner Sanctum",
+          "progress": 0,
+          "reward": "Gold leaf sanctuary trim",
+          "xp": 0
+        },
+        {
+          "have": false,
+          "hint": "observe 10 sessions",
+          "id": "layout_bullpen",
+          "name": "Ten Gatherings",
+          "progress": 0,
+          "reward": "Expanded summoning chamber",
+          "xp": 25
+        },
+        {
+          "have": false,
+          "hint": "observe 50 sessions",
+          "id": "pet_cat",
+          "name": "The Familiar's Trust",
+          "progress": 0,
+          "reward": "A familiar asleep by the hearth",
+          "xp": 15
+        },
+        {
+          "have": false,
+          "hint": "observe your first session",
+          "id": "pet_plant",
+          "name": "Moonleaf Awakened",
+          "progress": 0,
+          "reward": "Moonleaf in the apothecary",
+          "xp": 0
+        },
+        {
+          "have": false,
+          "hint": "100 sessions and 50 tools",
+          "id": "pet_dog",
+          "name": "Twilight Companion",
+          "progress": 0,
+          "reward": "A second interactive familiar",
+          "xp": 30
+        },
+        {
+          "have": false,
+          "hint": "25 browse tools",
+          "id": "pet_fish",
+          "name": "Scrying Pool",
+          "progress": 0,
+          "reward": "A scrying pool in the lounge",
+          "xp": 20
+        },
+        {
+          "have": false,
+          "hint": "500 tool calls",
+          "id": "workhorse",
+          "name": "Steadfast Hand",
+          "progress": 0,
+          "reward": "Focus alcove with task-board access",
+          "xp": 50
+        },
+        {
+          "have": false,
+          "hint": "10,000 tool calls",
+          "id": "marathon",
+          "name": "The Long Operation",
+          "progress": 0,
+          "reward": null,
+          "xp": 80
+        },
+        {
+          "have": false,
+          "hint": "observe a Codex session",
+          "id": "codex_desk",
+          "name": "The Brass Golem",
+          "progress": 0,
+          "reward": null,
+          "xp": 25
+        },
+        {
+          "have": false,
+          "hint": "100 observed tool calls",
+          "id": "arcade_break",
+          "name": "The Crystal Cabinet",
+          "progress": 0,
+          "reward": "An enchanted crystal cabinet",
+          "xp": 0
+        },
+        {
+          "have": false,
+          "hint": "5 recorded sessions",
+          "id": "listening_room",
+          "name": "Reliquary Keeper",
+          "progress": 0,
+          "reward": "A spirit reliquary",
+          "xp": 0
+        },
+        {
+          "have": false,
+          "hint": "observe a subagent start",
+          "id": "helping_hand",
+          "name": "Homunculus Helper",
+          "progress": 0,
+          "reward": "A homunculus assistant",
+          "xp": 0
+        },
+        {
+          "have": false,
+          "hint": "25 read or search tool calls",
+          "id": "green_thumb",
+          "name": "Living Terrarium",
+          "progress": 0,
+          "reward": "Fireflies in the living terrarium",
+          "xp": 0
+        },
+        {
+          "have": false,
+          "hint": "receive a runtime usage report",
+          "id": "measured_work",
+          "name": "Measured Working",
+          "progress": 0,
+          "reward": null,
+          "xp": 10
+        },
+        {
+          "have": false,
+          "hint": "Collect 1 distinct spirits",
+          "id": "first_binding",
+          "name": "First Binding",
+          "progress": 0,
+          "reward": null,
+          "xp": 5
+        },
+        {
+          "have": false,
+          "hint": "Collect 6 distinct spirits",
+          "id": "spirit_circle",
+          "name": "Circle Keeper",
+          "progress": 0,
+          "reward": null,
+          "xp": 30
+        },
+        {
+          "have": false,
+          "hint": "Collect 12 distinct spirits",
+          "id": "grimoire",
+          "name": "Keeper of the Grimoire",
+          "progress": 0,
+          "reward": null,
+          "xp": 60
+        },
+        {
+          "have": false,
+          "hint": "Collect 164 distinct spirits",
+          "id": "complete_codex",
+          "name": "The Complete Codex",
+          "progress": 0,
+          "reward": null,
+          "xp": 820
+        }
+      ],
+      "cosmetics": [],
+      "last_spirit": null,
+      "next": {
+        "need": 40,
+        "rank": "junior"
+      },
+      "rank": "intern",
+      "recent": [],
+      "seals": 0,
+      "spirit_log": [],
+      "spirits": [
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Ophanim",
+          "rare": false,
+          "sprite": 0
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Dawn Cub",
+          "rare": false,
+          "sprite": 1
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Crystal Seraph",
+          "rare": false,
+          "sprite": 2
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Owl Herald",
+          "rare": false,
+          "sprite": 3
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Eye Throne",
+          "rare": false,
+          "sprite": 4
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Sun Swan",
+          "rare": false,
+          "sprite": 5
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Brass Guardian",
+          "rare": false,
+          "sprite": 6
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Comet Cherub",
+          "rare": false,
+          "sprite": 7
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Paimon",
+          "rare": false,
+          "sprite": 8
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Buer",
+          "rare": false,
+          "sprite": 9
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Astaroth",
+          "rare": false,
+          "sprite": 10
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Orobas",
+          "rare": false,
+          "sprite": 11
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Eclipse Wheel",
+          "rare": true,
+          "sprite": 12
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Aurora Lion",
+          "rare": true,
+          "sprite": 13
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Obsidian Seraph",
+          "rare": true,
+          "sprite": 14
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Midnight Oracle",
+          "rare": true,
+          "sprite": 15
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Violet Dominion",
+          "rare": true,
+          "sprite": 16
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Lunar Swan",
+          "rare": true,
+          "sprite": 17
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Jade Sentinel",
+          "rare": true,
+          "sprite": 18
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Nova Cherub",
+          "rare": true,
+          "sprite": 19
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Ashen Paimon",
+          "rare": true,
+          "sprite": 20
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Verdant Buer",
+          "rare": true,
+          "sprite": 21
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Crowned Astaroth",
+          "rare": true,
+          "sprite": 22
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Ember Orobas",
+          "rare": true,
+          "sprite": 23
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Bael",
+          "rare": false,
+          "sprite": 24
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Agares",
+          "rare": false,
+          "sprite": 25
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Vassago",
+          "rare": false,
+          "sprite": 26
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Samigina",
+          "rare": true,
+          "sprite": 27
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Marbas",
+          "rare": false,
+          "sprite": 28
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Valefor",
+          "rare": false,
+          "sprite": 29
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Amon",
+          "rare": false,
+          "sprite": 30
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Barbatos",
+          "rare": true,
+          "sprite": 31
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Gusion",
+          "rare": false,
+          "sprite": 32
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Sitri",
+          "rare": true,
+          "sprite": 33
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Beleth",
+          "rare": false,
+          "sprite": 34
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Leraje",
+          "rare": false,
+          "sprite": 35
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Eligos",
+          "rare": false,
+          "sprite": 36
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Zepar",
+          "rare": true,
+          "sprite": 37
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Botis",
+          "rare": false,
+          "sprite": 38
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Bathin",
+          "rare": false,
+          "sprite": 39
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Sallos",
+          "rare": false,
+          "sprite": 40
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Purson",
+          "rare": true,
+          "sprite": 41
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Marax",
+          "rare": false,
+          "sprite": 42
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Ipos",
+          "rare": false,
+          "sprite": 43
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Aim",
+          "rare": false,
+          "sprite": 44
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Naberius",
+          "rare": true,
+          "sprite": 45
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Glasya-Labolas",
+          "rare": false,
+          "sprite": 46
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Bune",
+          "rare": false,
+          "sprite": 47
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Ronove",
+          "rare": false,
+          "sprite": 48
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Berith",
+          "rare": true,
+          "sprite": 49
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Forneus",
+          "rare": false,
+          "sprite": 50
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Foras",
+          "rare": false,
+          "sprite": 51
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Asmoday",
+          "rare": true,
+          "sprite": 52
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Gaap",
+          "rare": false,
+          "sprite": 53
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Furfur",
+          "rare": false,
+          "sprite": 54
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Marchosias",
+          "rare": false,
+          "sprite": 55
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Stolas",
+          "rare": true,
+          "sprite": 56
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Phenex",
+          "rare": false,
+          "sprite": 57
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Halphas",
+          "rare": false,
+          "sprite": 58
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Malphas",
+          "rare": false,
+          "sprite": 59
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Raum",
+          "rare": true,
+          "sprite": 60
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Focalor",
+          "rare": false,
+          "sprite": 61
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Vepar",
+          "rare": false,
+          "sprite": 62
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Sabnock",
+          "rare": false,
+          "sprite": 63
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Shax",
+          "rare": true,
+          "sprite": 64
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Vine",
+          "rare": false,
+          "sprite": 65
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Bifrons",
+          "rare": false,
+          "sprite": 66
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Uvall",
+          "rare": false,
+          "sprite": 67
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Haagenti",
+          "rare": true,
+          "sprite": 68
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Crocell",
+          "rare": false,
+          "sprite": 69
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Furcas",
+          "rare": false,
+          "sprite": 70
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Balam",
+          "rare": false,
+          "sprite": 71
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Alloces",
+          "rare": true,
+          "sprite": 72
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Caim",
+          "rare": false,
+          "sprite": 73
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Murmur",
+          "rare": false,
+          "sprite": 74
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Gremory",
+          "rare": true,
+          "sprite": 75
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Ose",
+          "rare": false,
+          "sprite": 76
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Amy",
+          "rare": false,
+          "sprite": 77
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Orias",
+          "rare": false,
+          "sprite": 78
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Vapula",
+          "rare": true,
+          "sprite": 79
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Zagan",
+          "rare": false,
+          "sprite": 80
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Valac",
+          "rare": false,
+          "sprite": 81
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Andras",
+          "rare": false,
+          "sprite": 82
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Haures",
+          "rare": true,
+          "sprite": 83
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Andrealphus",
+          "rare": false,
+          "sprite": 84
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Cimejes",
+          "rare": false,
+          "sprite": 85
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Amdusias",
+          "rare": false,
+          "sprite": 86
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Belial",
+          "rare": true,
+          "sprite": 87
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Decarabia",
+          "rare": false,
+          "sprite": 88
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Seere",
+          "rare": false,
+          "sprite": 89
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Dantalion",
+          "rare": false,
+          "sprite": 90
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Andromalius",
+          "rare": true,
+          "sprite": 91
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Pearl Kite",
+          "rare": false,
+          "sprite": 92
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Cinder Kite",
+          "rare": false,
+          "sprite": 93
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Tide Kite",
+          "rare": false,
+          "sprite": 94
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Thorn Kite",
+          "rare": false,
+          "sprite": 95
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Frost Kite",
+          "rare": false,
+          "sprite": 96
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Amber Kite",
+          "rare": false,
+          "sprite": 97
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Dusk Kite",
+          "rare": true,
+          "sprite": 98
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Star Kite",
+          "rare": true,
+          "sprite": 99
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Pearl Vigil",
+          "rare": false,
+          "sprite": 100
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Cinder Vigil",
+          "rare": false,
+          "sprite": 101
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Tide Vigil",
+          "rare": false,
+          "sprite": 102
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Thorn Vigil",
+          "rare": false,
+          "sprite": 103
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Frost Vigil",
+          "rare": false,
+          "sprite": 104
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Amber Vigil",
+          "rare": false,
+          "sprite": 105
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Dusk Vigil",
+          "rare": true,
+          "sprite": 106
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Star Vigil",
+          "rare": true,
+          "sprite": 107
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Pearl Chalice",
+          "rare": false,
+          "sprite": 108
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Cinder Chalice",
+          "rare": false,
+          "sprite": 109
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Tide Chalice",
+          "rare": false,
+          "sprite": 110
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Thorn Chalice",
+          "rare": false,
+          "sprite": 111
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Frost Chalice",
+          "rare": false,
+          "sprite": 112
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Amber Chalice",
+          "rare": false,
+          "sprite": 113
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Dusk Chalice",
+          "rare": true,
+          "sprite": 114
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Star Chalice",
+          "rare": true,
+          "sprite": 115
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Pearl Moth",
+          "rare": false,
+          "sprite": 116
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Cinder Moth",
+          "rare": false,
+          "sprite": 117
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Tide Moth",
+          "rare": false,
+          "sprite": 118
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Thorn Moth",
+          "rare": false,
+          "sprite": 119
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Frost Moth",
+          "rare": false,
+          "sprite": 120
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Amber Moth",
+          "rare": false,
+          "sprite": 121
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Dusk Moth",
+          "rare": true,
+          "sprite": 122
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Star Moth",
+          "rare": true,
+          "sprite": 123
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Pearl Hart",
+          "rare": false,
+          "sprite": 124
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Cinder Hart",
+          "rare": false,
+          "sprite": 125
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Tide Hart",
+          "rare": false,
+          "sprite": 126
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Thorn Hart",
+          "rare": false,
+          "sprite": 127
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Frost Hart",
+          "rare": false,
+          "sprite": 128
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Amber Hart",
+          "rare": false,
+          "sprite": 129
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Dusk Hart",
+          "rare": true,
+          "sprite": 130
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Star Hart",
+          "rare": true,
+          "sprite": 131
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Pearl Heron",
+          "rare": false,
+          "sprite": 132
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Cinder Heron",
+          "rare": false,
+          "sprite": 133
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Tide Heron",
+          "rare": false,
+          "sprite": 134
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Thorn Heron",
+          "rare": false,
+          "sprite": 135
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Frost Heron",
+          "rare": false,
+          "sprite": 136
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Amber Heron",
+          "rare": false,
+          "sprite": 137
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Dusk Heron",
+          "rare": true,
+          "sprite": 138
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Star Heron",
+          "rare": true,
+          "sprite": 139
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Pearl Throne",
+          "rare": false,
+          "sprite": 140
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Cinder Throne",
+          "rare": false,
+          "sprite": 141
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Tide Throne",
+          "rare": false,
+          "sprite": 142
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Thorn Throne",
+          "rare": false,
+          "sprite": 143
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Frost Throne",
+          "rare": false,
+          "sprite": 144
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Amber Throne",
+          "rare": false,
+          "sprite": 145
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Dusk Throne",
+          "rare": true,
+          "sprite": 146
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Star Throne",
+          "rare": true,
+          "sprite": 147
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Pearl Cantor",
+          "rare": false,
+          "sprite": 148
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Cinder Cantor",
+          "rare": false,
+          "sprite": 149
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Tide Cantor",
+          "rare": false,
+          "sprite": 150
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Thorn Cantor",
+          "rare": false,
+          "sprite": 151
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Frost Cantor",
+          "rare": false,
+          "sprite": 152
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Amber Cantor",
+          "rare": false,
+          "sprite": 153
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Dusk Cantor",
+          "rare": true,
+          "sprite": 154
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Star Cantor",
+          "rare": true,
+          "sprite": 155
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Pearl Drake",
+          "rare": false,
+          "sprite": 156
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Cinder Drake",
+          "rare": false,
+          "sprite": 157
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Tide Drake",
+          "rare": false,
+          "sprite": 158
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Thorn Drake",
+          "rare": false,
+          "sprite": 159
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Frost Drake",
+          "rare": false,
+          "sprite": 160
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Amber Drake",
+          "rare": false,
+          "sprite": 161
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Dusk Drake",
+          "rare": true,
+          "sprite": 162
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Star Drake",
+          "rare": true,
+          "sprite": 163
+        }
+      ],
+      "stats": {
+        "approvals": 0,
+        "browses": 0,
+        "by_platform": {},
+        "by_tool": {},
+        "errors": 0,
+        "max_concurrent": 0,
+        "platforms": [],
+        "reads": 0,
+        "sessions": 0,
+        "shells": 0,
+        "subagents": 0,
+        "tools": 0,
+        "usage_reports": 0,
+        "writes": 0
+      },
+      "unlocks": [],
+      "xp": 0
+    },
+    "synthetic": true,
+    "tasks": [],
+    "tracking": {
+      "backlog": 0,
+      "backlog_bytes": 0,
+      "cleanup_pending": 0,
+      "cleanup_pending_bytes": 0,
+      "inbox_bytes": 0,
+      "inbox_files": 0,
+      "invalid_records": 0,
+      "legacy_log": false,
+      "legacy_log_bytes": 0,
+      "measurement_errors": [],
+      "received": 0,
+      "retained": 0,
+      "retained_bytes": 0,
+      "retention_suspended": false,
+      "retrying_files": 0,
+      "storage": "browser-demo",
+      "temporary_bytes": 0,
+      "temporary_files": 0,
+      "usage_units": 0
+    },
+    "ts": 1791374400.0,
+    "usage": {
+      "by_model": [],
+      "by_platform": [],
+      "by_session": [],
+      "cost_basis": "runtime_estimate",
+      "currency": "USD",
+      "session_scope": "visible_agents",
+      "synthetic": true,
+      "totals": {
+        "cache_write_tokens": null,
+        "cached_input_tokens": null,
+        "cost_sources": [],
+        "cost_usd": null,
+        "coverage": {
+          "cache_write_tokens": 0,
+          "cached_input_tokens": 0,
+          "cost_usd": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 0
+        },
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_output_tokens": null,
+        "reports": 0,
+        "total_tokens": null
+      }
+    }
+  },
+  "history": [
+    {
+      "command": "Demo request: run the sample test suite?",
+      "event": "approval_request",
+      "id": 94,
+      "platform": "claude",
+      "received_at": 1791374384.0,
+      "request_id": "demo-approval",
+      "session_id": "demo-claude",
+      "synthetic": true,
+      "tool_name": "Bash",
+      "ts": 1791374384.0
+    },
+    {
+      "event": "tasks_update",
+      "id": 93,
+      "platform": "codex",
+      "received_at": 1791374382.0,
+      "session_id": "demo-codex",
+      "synthetic": true,
+      "task_source": "codex.exec.todo_list",
+      "tasks": [
+        {
+          "content": "Demo \u00b7 Read the test failures",
+          "id": "row-1",
+          "status": "completed"
+        },
+        {
+          "content": "Demo \u00b7 Run the revised checks",
+          "id": "row-2",
+          "status": "pending"
+        }
+      ],
+      "ts": 1791374382.0
+    },
+    {
+      "event": "session_busy",
+      "id": 92,
+      "platform": "codex",
+      "received_at": 1791374380.0,
+      "session_id": "demo-codex",
+      "synthetic": true,
+      "ts": 1791374380.0
+    },
+    {
+      "activity": "reading",
+      "call_id": "demo-plan",
+      "event": "tool_start",
+      "id": 91,
+      "platform": "hermes",
+      "preview": "sample/release-checklist.md",
+      "received_at": 1791374376.0,
+      "session_id": "demo-hermes",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374376.0
+    },
+    {
+      "activity": "writing",
+      "call_id": "demo-edit",
+      "event": "tool_start",
+      "id": 90,
+      "platform": "opencode",
+      "preview": "sample/WelcomeCard.tsx",
+      "received_at": 1791374372.0,
+      "session_id": "demo-opencode",
+      "synthetic": true,
+      "tool_name": "edit",
+      "ts": 1791374372.0
+    },
+    {
+      "event": "tasks_update",
+      "id": 89,
+      "platform": "opencode",
+      "received_at": 1791374370.0,
+      "session_id": "demo-review",
+      "synthetic": true,
+      "task_source": "opencode.todo.updated",
+      "tasks": [
+        {
+          "content": "Demo \u00b7 Check keyboard access",
+          "id": "row-1",
+          "priority": "high",
+          "status": "completed"
+        }
+      ],
+      "ts": 1791374370.0
+    },
+    {
+      "child_session_id": "demo-review",
+      "event": "subagent_stop",
+      "id": 88,
+      "parent_session_id": "demo-opencode",
+      "platform": "opencode",
+      "received_at": 1791374368.0,
+      "session_id": "demo-opencode",
+      "synthetic": true,
+      "ts": 1791374368.0
+    },
+    {
+      "event": "usage",
+      "id": 87,
+      "model": "Demo model \u00b7 reviewer",
+      "output_tokens": 1100,
+      "platform": "codex",
+      "provider": "synthetic-example",
+      "received_at": 1791374362.0,
+      "session_id": "demo-codex",
+      "synthetic": true,
+      "ts": 1791374362.0,
+      "usage_id": "demo-test-turn"
+    },
+    {
+      "event": "tasks_update",
+      "id": 86,
+      "platform": "opencode",
+      "received_at": 1791374360.0,
+      "session_id": "demo-opencode",
+      "synthetic": true,
+      "task_source": "opencode.todo.updated",
+      "tasks": [
+        {
+          "content": "Demo \u00b7 Review the welcome screen",
+          "id": "row-1",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Demo \u00b7 Build the shared controls",
+          "id": "row-2",
+          "priority": "high",
+          "status": "in_progress"
+        },
+        {
+          "content": "Demo \u00b7 Check the mobile layout",
+          "id": "row-3",
+          "priority": "medium",
+          "status": "pending"
+        }
+      ],
+      "ts": 1791374360.0
+    },
+    {
+      "cached_input_tokens": 3200,
+      "event": "usage",
+      "id": 85,
+      "input_tokens": 9600,
+      "model": "Demo model \u00b7 planner",
+      "output_tokens": 1900,
+      "platform": "hermes",
+      "provider": "synthetic-example",
+      "reasoning_output_tokens": 400,
+      "received_at": 1791374358.0,
+      "session_id": "demo-hermes",
+      "synthetic": true,
+      "total_tokens": 11500,
+      "ts": 1791374358.0,
+      "usage_id": "demo-plan-request"
+    },
+    {
+      "cached_input_tokens": 8000,
+      "cost_source": "Synthetic preview example \u2014 not a real charge",
+      "cost_usd": 0.0184,
+      "event": "usage",
+      "id": 84,
+      "input_tokens": 12400,
+      "model": "Demo model \u00b7 interface",
+      "output_tokens": 2800,
+      "platform": "opencode",
+      "provider": "synthetic-example",
+      "reasoning_output_tokens": 600,
+      "received_at": 1791374348.0,
+      "session_id": "demo-opencode",
+      "synthetic": true,
+      "total_tokens": 15200,
+      "ts": 1791374348.0,
+      "usage_id": "demo-ui-message"
+    },
+    {
+      "call_id": "demo-child-read",
+      "event": "tool_end",
+      "id": 83,
+      "parent_session_id": "demo-opencode",
+      "platform": "opencode",
+      "received_at": 1791374340.0,
+      "session_id": "demo-review",
+      "status": "ok",
+      "synthetic": true,
+      "tool_name": "read",
+      "ts": 1791374340.0
+    },
+    {
+      "activity": "reading",
+      "call_id": "demo-child-read",
+      "event": "tool_start",
+      "id": 82,
+      "parent_session_id": "demo-opencode",
+      "platform": "opencode",
+      "preview": "sample/Button.tsx",
+      "received_at": 1791374330.0,
+      "session_id": "demo-review",
+      "synthetic": true,
+      "tool_name": "read",
+      "ts": 1791374330.0
+    },
+    {
+      "child_goal": "Demo \u00b7 Review accessibility",
+      "child_session_id": "demo-review",
+      "event": "subagent_start",
+      "id": 81,
+      "parent_session_id": "demo-opencode",
+      "platform": "opencode",
+      "received_at": 1791374324.0,
+      "session_id": "demo-opencode",
+      "synthetic": true,
+      "ts": 1791374324.0
+    },
+    {
+      "call_id": "demo-read-27",
+      "event": "tool_end",
+      "id": 80,
+      "platform": "hermes",
+      "received_at": 1791374312.0,
+      "session_id": "demo-hermes",
+      "status": "ok",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374312.0
+    },
+    {
+      "activity": "reading",
+      "call_id": "demo-read-27",
+      "event": "tool_start",
+      "id": 79,
+      "platform": "hermes",
+      "preview": "sample/docs/chapter-28.md",
+      "received_at": 1791374311.0,
+      "session_id": "demo-hermes",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374311.0
+    },
+    {
+      "call_id": "demo-read-26",
+      "event": "tool_end",
+      "id": 78,
+      "platform": "hermes",
+      "received_at": 1791374309.0,
+      "session_id": "demo-hermes",
+      "status": "ok",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374309.0
+    },
+    {
+      "activity": "reading",
+      "call_id": "demo-read-26",
+      "event": "tool_start",
+      "id": 77,
+      "platform": "hermes",
+      "preview": "sample/docs/chapter-27.md",
+      "received_at": 1791374308.0,
+      "session_id": "demo-hermes",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374308.0
+    },
+    {
+      "call_id": "demo-read-25",
+      "event": "tool_end",
+      "id": 76,
+      "platform": "hermes",
+      "received_at": 1791374306.0,
+      "session_id": "demo-hermes",
+      "status": "ok",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374306.0
+    },
+    {
+      "activity": "reading",
+      "call_id": "demo-read-25",
+      "event": "tool_start",
+      "id": 75,
+      "platform": "hermes",
+      "preview": "sample/docs/chapter-26.md",
+      "received_at": 1791374305.0,
+      "session_id": "demo-hermes",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374305.0
+    },
+    {
+      "call_id": "demo-read-24",
+      "event": "tool_end",
+      "id": 74,
+      "platform": "hermes",
+      "received_at": 1791374303.0,
+      "session_id": "demo-hermes",
+      "status": "ok",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374303.0
+    },
+    {
+      "activity": "reading",
+      "call_id": "demo-read-24",
+      "event": "tool_start",
+      "id": 73,
+      "platform": "hermes",
+      "preview": "sample/docs/chapter-25.md",
+      "received_at": 1791374302.0,
+      "session_id": "demo-hermes",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374302.0
+    },
+    {
+      "call_id": "demo-read-23",
+      "event": "tool_end",
+      "id": 72,
+      "platform": "hermes",
+      "received_at": 1791374300.0,
+      "session_id": "demo-hermes",
+      "status": "ok",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374300.0
+    },
+    {
+      "activity": "reading",
+      "call_id": "demo-read-23",
+      "event": "tool_start",
+      "id": 71,
+      "platform": "hermes",
+      "preview": "sample/docs/chapter-24.md",
+      "received_at": 1791374299.0,
+      "session_id": "demo-hermes",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374299.0
+    },
+    {
+      "call_id": "demo-read-22",
+      "event": "tool_end",
+      "id": 70,
+      "platform": "hermes",
+      "received_at": 1791374297.0,
+      "session_id": "demo-hermes",
+      "status": "ok",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374297.0
+    },
+    {
+      "activity": "reading",
+      "call_id": "demo-read-22",
+      "event": "tool_start",
+      "id": 69,
+      "platform": "hermes",
+      "preview": "sample/docs/chapter-23.md",
+      "received_at": 1791374296.0,
+      "session_id": "demo-hermes",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374296.0
+    },
+    {
+      "call_id": "demo-read-21",
+      "event": "tool_end",
+      "id": 68,
+      "platform": "hermes",
+      "received_at": 1791374294.0,
+      "session_id": "demo-hermes",
+      "status": "ok",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374294.0
+    },
+    {
+      "activity": "reading",
+      "call_id": "demo-read-21",
+      "event": "tool_start",
+      "id": 67,
+      "platform": "hermes",
+      "preview": "sample/docs/chapter-22.md",
+      "received_at": 1791374293.0,
+      "session_id": "demo-hermes",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374293.0
+    },
+    {
+      "call_id": "demo-read-20",
+      "event": "tool_end",
+      "id": 66,
+      "platform": "hermes",
+      "received_at": 1791374291.0,
+      "session_id": "demo-hermes",
+      "status": "ok",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374291.0
+    },
+    {
+      "activity": "reading",
+      "call_id": "demo-read-20",
+      "event": "tool_start",
+      "id": 65,
+      "platform": "hermes",
+      "preview": "sample/docs/chapter-21.md",
+      "received_at": 1791374290.0,
+      "session_id": "demo-hermes",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374290.0
+    },
+    {
+      "call_id": "demo-read-19",
+      "event": "tool_end",
+      "id": 64,
+      "platform": "hermes",
+      "received_at": 1791374288.0,
+      "session_id": "demo-hermes",
+      "status": "ok",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374288.0
+    },
+    {
+      "activity": "reading",
+      "call_id": "demo-read-19",
+      "event": "tool_start",
+      "id": 63,
+      "platform": "hermes",
+      "preview": "sample/docs/chapter-20.md",
+      "received_at": 1791374287.0,
+      "session_id": "demo-hermes",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374287.0
+    },
+    {
+      "call_id": "demo-read-18",
+      "event": "tool_end",
+      "id": 62,
+      "platform": "hermes",
+      "received_at": 1791374285.0,
+      "session_id": "demo-hermes",
+      "status": "ok",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374285.0
+    },
+    {
+      "activity": "reading",
+      "call_id": "demo-read-18",
+      "event": "tool_start",
+      "id": 61,
+      "platform": "hermes",
+      "preview": "sample/docs/chapter-19.md",
+      "received_at": 1791374284.0,
+      "session_id": "demo-hermes",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374284.0
+    },
+    {
+      "call_id": "demo-read-17",
+      "event": "tool_end",
+      "id": 60,
+      "platform": "hermes",
+      "received_at": 1791374282.0,
+      "session_id": "demo-hermes",
+      "status": "ok",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374282.0
+    },
+    {
+      "activity": "reading",
+      "call_id": "demo-read-17",
+      "event": "tool_start",
+      "id": 59,
+      "platform": "hermes",
+      "preview": "sample/docs/chapter-18.md",
+      "received_at": 1791374281.0,
+      "session_id": "demo-hermes",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374281.0
+    },
+    {
+      "call_id": "demo-read-16",
+      "event": "tool_end",
+      "id": 58,
+      "platform": "hermes",
+      "received_at": 1791374279.0,
+      "session_id": "demo-hermes",
+      "status": "ok",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374279.0
+    },
+    {
+      "activity": "reading",
+      "call_id": "demo-read-16",
+      "event": "tool_start",
+      "id": 57,
+      "platform": "hermes",
+      "preview": "sample/docs/chapter-17.md",
+      "received_at": 1791374278.0,
+      "session_id": "demo-hermes",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374278.0
+    },
+    {
+      "call_id": "demo-read-15",
+      "event": "tool_end",
+      "id": 56,
+      "platform": "hermes",
+      "received_at": 1791374276.0,
+      "session_id": "demo-hermes",
+      "status": "ok",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374276.0
+    },
+    {
+      "activity": "reading",
+      "call_id": "demo-read-15",
+      "event": "tool_start",
+      "id": 55,
+      "platform": "hermes",
+      "preview": "sample/docs/chapter-16.md",
+      "received_at": 1791374275.0,
+      "session_id": "demo-hermes",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374275.0
+    },
+    {
+      "call_id": "demo-read-14",
+      "event": "tool_end",
+      "id": 54,
+      "platform": "hermes",
+      "received_at": 1791374273.0,
+      "session_id": "demo-hermes",
+      "status": "ok",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374273.0
+    },
+    {
+      "activity": "reading",
+      "call_id": "demo-read-14",
+      "event": "tool_start",
+      "id": 53,
+      "platform": "hermes",
+      "preview": "sample/docs/chapter-15.md",
+      "received_at": 1791374272.0,
+      "session_id": "demo-hermes",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374272.0
+    },
+    {
+      "call_id": "demo-read-13",
+      "event": "tool_end",
+      "id": 52,
+      "platform": "hermes",
+      "received_at": 1791374270.0,
+      "session_id": "demo-hermes",
+      "status": "ok",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374270.0
+    },
+    {
+      "activity": "reading",
+      "call_id": "demo-read-13",
+      "event": "tool_start",
+      "id": 51,
+      "platform": "hermes",
+      "preview": "sample/docs/chapter-14.md",
+      "received_at": 1791374269.0,
+      "session_id": "demo-hermes",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374269.0
+    },
+    {
+      "call_id": "demo-read-12",
+      "event": "tool_end",
+      "id": 50,
+      "platform": "hermes",
+      "received_at": 1791374267.0,
+      "session_id": "demo-hermes",
+      "status": "ok",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374267.0
+    },
+    {
+      "activity": "reading",
+      "call_id": "demo-read-12",
+      "event": "tool_start",
+      "id": 49,
+      "platform": "hermes",
+      "preview": "sample/docs/chapter-13.md",
+      "received_at": 1791374266.0,
+      "session_id": "demo-hermes",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374266.0
+    },
+    {
+      "call_id": "demo-read-11",
+      "event": "tool_end",
+      "id": 48,
+      "platform": "hermes",
+      "received_at": 1791374264.0,
+      "session_id": "demo-hermes",
+      "status": "ok",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374264.0
+    },
+    {
+      "activity": "reading",
+      "call_id": "demo-read-11",
+      "event": "tool_start",
+      "id": 47,
+      "platform": "hermes",
+      "preview": "sample/docs/chapter-12.md",
+      "received_at": 1791374263.0,
+      "session_id": "demo-hermes",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374263.0
+    },
+    {
+      "call_id": "demo-read-10",
+      "event": "tool_end",
+      "id": 46,
+      "platform": "hermes",
+      "received_at": 1791374261.0,
+      "session_id": "demo-hermes",
+      "status": "ok",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374261.0
+    },
+    {
+      "activity": "reading",
+      "call_id": "demo-read-10",
+      "event": "tool_start",
+      "id": 45,
+      "platform": "hermes",
+      "preview": "sample/docs/chapter-11.md",
+      "received_at": 1791374260.0,
+      "session_id": "demo-hermes",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374260.0
+    },
+    {
+      "call_id": "demo-read-9",
+      "event": "tool_end",
+      "id": 44,
+      "platform": "hermes",
+      "received_at": 1791374258.0,
+      "session_id": "demo-hermes",
+      "status": "ok",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374258.0
+    },
+    {
+      "activity": "reading",
+      "call_id": "demo-read-9",
+      "event": "tool_start",
+      "id": 43,
+      "platform": "hermes",
+      "preview": "sample/docs/chapter-10.md",
+      "received_at": 1791374257.0,
+      "session_id": "demo-hermes",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374257.0
+    },
+    {
+      "call_id": "demo-read-8",
+      "event": "tool_end",
+      "id": 42,
+      "platform": "hermes",
+      "received_at": 1791374255.0,
+      "session_id": "demo-hermes",
+      "status": "ok",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374255.0
+    },
+    {
+      "activity": "reading",
+      "call_id": "demo-read-8",
+      "event": "tool_start",
+      "id": 41,
+      "platform": "hermes",
+      "preview": "sample/docs/chapter-9.md",
+      "received_at": 1791374254.0,
+      "session_id": "demo-hermes",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374254.0
+    },
+    {
+      "call_id": "demo-read-7",
+      "event": "tool_end",
+      "id": 40,
+      "platform": "hermes",
+      "received_at": 1791374252.0,
+      "session_id": "demo-hermes",
+      "status": "ok",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374252.0
+    },
+    {
+      "activity": "reading",
+      "call_id": "demo-read-7",
+      "event": "tool_start",
+      "id": 39,
+      "platform": "hermes",
+      "preview": "sample/docs/chapter-8.md",
+      "received_at": 1791374251.0,
+      "session_id": "demo-hermes",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374251.0
+    },
+    {
+      "call_id": "demo-read-6",
+      "event": "tool_end",
+      "id": 38,
+      "platform": "hermes",
+      "received_at": 1791374249.0,
+      "session_id": "demo-hermes",
+      "status": "ok",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374249.0
+    },
+    {
+      "activity": "reading",
+      "call_id": "demo-read-6",
+      "event": "tool_start",
+      "id": 37,
+      "platform": "hermes",
+      "preview": "sample/docs/chapter-7.md",
+      "received_at": 1791374248.0,
+      "session_id": "demo-hermes",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374248.0
+    },
+    {
+      "call_id": "demo-read-5",
+      "event": "tool_end",
+      "id": 36,
+      "platform": "hermes",
+      "received_at": 1791374246.0,
+      "session_id": "demo-hermes",
+      "status": "ok",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374246.0
+    },
+    {
+      "activity": "reading",
+      "call_id": "demo-read-5",
+      "event": "tool_start",
+      "id": 35,
+      "platform": "hermes",
+      "preview": "sample/docs/chapter-6.md",
+      "received_at": 1791374245.0,
+      "session_id": "demo-hermes",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374245.0
+    },
+    {
+      "call_id": "demo-read-4",
+      "event": "tool_end",
+      "id": 34,
+      "platform": "hermes",
+      "received_at": 1791374243.0,
+      "session_id": "demo-hermes",
+      "status": "ok",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374243.0
+    },
+    {
+      "activity": "reading",
+      "call_id": "demo-read-4",
+      "event": "tool_start",
+      "id": 33,
+      "platform": "hermes",
+      "preview": "sample/docs/chapter-5.md",
+      "received_at": 1791374242.0,
+      "session_id": "demo-hermes",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374242.0
+    },
+    {
+      "call_id": "demo-read-3",
+      "event": "tool_end",
+      "id": 32,
+      "platform": "hermes",
+      "received_at": 1791374240.0,
+      "session_id": "demo-hermes",
+      "status": "ok",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374240.0
+    },
+    {
+      "activity": "reading",
+      "call_id": "demo-read-3",
+      "event": "tool_start",
+      "id": 31,
+      "platform": "hermes",
+      "preview": "sample/docs/chapter-4.md",
+      "received_at": 1791374239.0,
+      "session_id": "demo-hermes",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374239.0
+    },
+    {
+      "call_id": "demo-read-2",
+      "event": "tool_end",
+      "id": 30,
+      "platform": "hermes",
+      "received_at": 1791374237.0,
+      "session_id": "demo-hermes",
+      "status": "ok",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374237.0
+    },
+    {
+      "activity": "reading",
+      "call_id": "demo-read-2",
+      "event": "tool_start",
+      "id": 29,
+      "platform": "hermes",
+      "preview": "sample/docs/chapter-3.md",
+      "received_at": 1791374236.0,
+      "session_id": "demo-hermes",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374236.0
+    },
+    {
+      "call_id": "demo-read-1",
+      "event": "tool_end",
+      "id": 28,
+      "platform": "hermes",
+      "received_at": 1791374234.0,
+      "session_id": "demo-hermes",
+      "status": "ok",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374234.0
+    },
+    {
+      "activity": "reading",
+      "call_id": "demo-read-1",
+      "event": "tool_start",
+      "id": 27,
+      "platform": "hermes",
+      "preview": "sample/docs/chapter-2.md",
+      "received_at": 1791374233.0,
+      "session_id": "demo-hermes",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374233.0
+    },
+    {
+      "call_id": "demo-read-0",
+      "event": "tool_end",
+      "id": 26,
+      "platform": "hermes",
+      "received_at": 1791374231.0,
+      "session_id": "demo-hermes",
+      "status": "ok",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374231.0
+    },
+    {
+      "activity": "reading",
+      "call_id": "demo-read-0",
+      "event": "tool_start",
+      "id": 25,
+      "platform": "hermes",
+      "preview": "sample/docs/chapter-1.md",
+      "received_at": 1791374230.0,
+      "session_id": "demo-hermes",
+      "synthetic": true,
+      "tool_name": "Read",
+      "ts": 1791374230.0
+    },
+    {
+      "event": "session_start",
+      "id": 24,
+      "platform": "codex",
+      "received_at": 1791374220.0,
+      "session_id": "demo-codex",
+      "synthetic": true,
+      "title": "Demo \u00b7 Check the tests",
+      "ts": 1791374220.0
+    },
+    {
+      "event": "session_start",
+      "id": 23,
+      "platform": "opencode",
+      "received_at": 1791374200.0,
+      "session_id": "demo-opencode",
+      "synthetic": true,
+      "title": "Demo \u00b7 Build the interface",
+      "ts": 1791374200.0
+    },
+    {
+      "event": "session_start",
+      "id": 22,
+      "platform": "claude",
+      "received_at": 1791374180.0,
+      "session_id": "demo-claude",
+      "synthetic": true,
+      "title": "Demo \u00b7 Review the API",
+      "ts": 1791374180.0
+    },
+    {
+      "event": "session_start",
+      "id": 21,
+      "platform": "hermes",
+      "received_at": 1791374160.0,
+      "session_id": "demo-hermes",
+      "synthetic": true,
+      "title": "Demo \u00b7 Plan the release",
+      "ts": 1791374160.0
+    },
+    {
+      "event": "session_end",
+      "id": 20,
+      "platform": "hermes",
+      "received_at": 1791371180.0,
+      "session_id": "demo-earlier-10",
+      "synthetic": true,
+      "ts": 1791371180.0
+    },
+    {
+      "event": "session_start",
+      "id": 19,
+      "platform": "hermes",
+      "received_at": 1791371160.0,
+      "session_id": "demo-earlier-10",
+      "synthetic": true,
+      "title": "Demo \u00b7 Earlier sample session",
+      "ts": 1791371160.0
+    },
+    {
+      "event": "session_end",
+      "id": 18,
+      "platform": "hermes",
+      "received_at": 1791371140.0,
+      "session_id": "demo-earlier-09",
+      "synthetic": true,
+      "ts": 1791371140.0
+    },
+    {
+      "event": "session_start",
+      "id": 17,
+      "platform": "hermes",
+      "received_at": 1791371120.0,
+      "session_id": "demo-earlier-09",
+      "synthetic": true,
+      "title": "Demo \u00b7 Earlier sample session",
+      "ts": 1791371120.0
+    },
+    {
+      "event": "session_end",
+      "id": 16,
+      "platform": "hermes",
+      "received_at": 1791371100.0,
+      "session_id": "demo-earlier-08",
+      "synthetic": true,
+      "ts": 1791371100.0
+    },
+    {
+      "event": "session_start",
+      "id": 15,
+      "platform": "hermes",
+      "received_at": 1791371080.0,
+      "session_id": "demo-earlier-08",
+      "synthetic": true,
+      "title": "Demo \u00b7 Earlier sample session",
+      "ts": 1791371080.0
+    },
+    {
+      "event": "session_end",
+      "id": 14,
+      "platform": "hermes",
+      "received_at": 1791371060.0,
+      "session_id": "demo-earlier-07",
+      "synthetic": true,
+      "ts": 1791371060.0
+    },
+    {
+      "event": "session_start",
+      "id": 13,
+      "platform": "hermes",
+      "received_at": 1791371040.0,
+      "session_id": "demo-earlier-07",
+      "synthetic": true,
+      "title": "Demo \u00b7 Earlier sample session",
+      "ts": 1791371040.0
+    },
+    {
+      "event": "session_end",
+      "id": 12,
+      "platform": "hermes",
+      "received_at": 1791371020.0,
+      "session_id": "demo-earlier-06",
+      "synthetic": true,
+      "ts": 1791371020.0
+    },
+    {
+      "event": "session_start",
+      "id": 11,
+      "platform": "hermes",
+      "received_at": 1791371000.0,
+      "session_id": "demo-earlier-06",
+      "synthetic": true,
+      "title": "Demo \u00b7 Earlier sample session",
+      "ts": 1791371000.0
+    },
+    {
+      "event": "session_end",
+      "id": 10,
+      "platform": "hermes",
+      "received_at": 1791370980.0,
+      "session_id": "demo-earlier-05",
+      "synthetic": true,
+      "ts": 1791370980.0
+    },
+    {
+      "event": "session_start",
+      "id": 9,
+      "platform": "hermes",
+      "received_at": 1791370960.0,
+      "session_id": "demo-earlier-05",
+      "synthetic": true,
+      "title": "Demo \u00b7 Earlier sample session",
+      "ts": 1791370960.0
+    },
+    {
+      "event": "session_end",
+      "id": 8,
+      "platform": "hermes",
+      "received_at": 1791370940.0,
+      "session_id": "demo-earlier-04",
+      "synthetic": true,
+      "ts": 1791370940.0
+    },
+    {
+      "event": "session_start",
+      "id": 7,
+      "platform": "hermes",
+      "received_at": 1791370920.0,
+      "session_id": "demo-earlier-04",
+      "synthetic": true,
+      "title": "Demo \u00b7 Earlier sample session",
+      "ts": 1791370920.0
+    },
+    {
+      "event": "session_end",
+      "id": 6,
+      "platform": "hermes",
+      "received_at": 1791370900.0,
+      "session_id": "demo-earlier-03",
+      "synthetic": true,
+      "ts": 1791370900.0
+    },
+    {
+      "event": "session_start",
+      "id": 5,
+      "platform": "hermes",
+      "received_at": 1791370880.0,
+      "session_id": "demo-earlier-03",
+      "synthetic": true,
+      "title": "Demo \u00b7 Earlier sample session",
+      "ts": 1791370880.0
+    },
+    {
+      "event": "session_end",
+      "id": 4,
+      "platform": "hermes",
+      "received_at": 1791370860.0,
+      "session_id": "demo-earlier-02",
+      "synthetic": true,
+      "ts": 1791370860.0
+    },
+    {
+      "event": "session_start",
+      "id": 3,
+      "platform": "hermes",
+      "received_at": 1791370840.0,
+      "session_id": "demo-earlier-02",
+      "synthetic": true,
+      "title": "Demo \u00b7 Earlier sample session",
+      "ts": 1791370840.0
+    },
+    {
+      "event": "session_end",
+      "id": 2,
+      "platform": "hermes",
+      "received_at": 1791370820.0,
+      "session_id": "demo-earlier-01",
+      "synthetic": true,
+      "ts": 1791370820.0
+    },
+    {
+      "event": "session_start",
+      "id": 1,
+      "platform": "hermes",
+      "received_at": 1791370800.0,
+      "session_id": "demo-earlier-01",
+      "synthetic": true,
+      "title": "Demo \u00b7 Earlier sample session",
+      "ts": 1791370800.0
+    }
+  ],
+  "product_version": "0.5.0",
+  "settings": {
+    "aquarium_species": [
+      "ember",
+      "mint",
+      "violet",
+      "pearl"
+    ],
+    "max_chars": 6,
+    "room_name": "The demo studio"
+  },
+  "state": {
+    "agents": [
+      {
+        "activity": "reading",
+        "detail": "sample/release-checklist.md",
+        "duration_s": 240,
+        "first_received_at": 1791374160.0,
+        "first_seen": 1791374160.0,
+        "id": "demo-hermes",
+        "idle_s": 24,
+        "kind": "main",
+        "label": "Demo \u00b7 Plan the release",
+        "observed_at": 1791374376.0,
+        "observed_label": "Demo \u00b7 Plan the release",
+        "platform": "hermes",
+        "status": "working",
+        "tool": "Read",
+        "updated_at": 1791374376.0
+      },
+      {
+        "activity": "",
+        "detail": "Demo request: run the sample test suite?",
+        "duration_s": 220,
+        "first_received_at": 1791374180.0,
+        "first_seen": 1791374180.0,
+        "id": "demo-claude",
+        "idle_s": 16,
+        "kind": "main",
+        "label": "Demo \u00b7 Review the API",
+        "observed_at": 1791374384.0,
+        "observed_label": "Demo \u00b7 Review the API",
+        "platform": "claude",
+        "status": "waiting",
+        "tool": "",
+        "updated_at": 1791374384.0
+      },
+      {
+        "activity": "writing",
+        "detail": "sample/WelcomeCard.tsx",
+        "duration_s": 200,
+        "first_received_at": 1791374200.0,
+        "first_seen": 1791374200.0,
+        "id": "demo-opencode",
+        "idle_s": 28,
+        "kind": "main",
+        "label": "Demo \u00b7 Build the interface",
+        "observed_at": 1791374372.0,
+        "observed_label": "Demo \u00b7 Build the interface",
+        "platform": "opencode",
+        "status": "working",
+        "tool": "edit",
+        "updated_at": 1791374372.0
+      },
+      {
+        "activity": "",
+        "detail": "",
+        "duration_s": 180,
+        "first_received_at": 1791374220.0,
+        "first_seen": 1791374220.0,
+        "id": "demo-codex",
+        "idle_s": 20,
+        "kind": "main",
+        "label": "Demo \u00b7 Check the tests",
+        "observed_at": 1791374380.0,
+        "observed_label": "Demo \u00b7 Check the tests",
+        "platform": "codex",
+        "status": "thinking",
+        "tool": "",
+        "updated_at": 1791374380.0
+      },
+      {
+        "activity": "",
+        "detail": "",
+        "duration_s": 44,
+        "first_received_at": 1791374324.0,
+        "first_seen": 1791374324.0,
+        "id": "demo-review",
+        "idle_s": 32,
+        "kind": "subagent",
+        "label": "Demo \u00b7 Review accessibility",
+        "observed_at": 1791374368.0,
+        "observed_label": "Demo \u00b7 Review accessibility",
+        "parent": "demo-opencode",
+        "platform": "opencode",
+        "status": "done",
+        "tool": "",
+        "updated_at": 1791374368.0
+      }
+    ],
+    "events": [
+      {
+        "activity": "reading",
+        "call_id": "demo-read-20",
+        "event": "tool_start",
+        "platform": "hermes",
+        "preview": "sample/docs/chapter-21.md",
+        "session_id": "demo-hermes",
+        "synthetic": true,
+        "tool_name": "Read",
+        "ts": 1791374290.0
+      },
+      {
+        "call_id": "demo-read-20",
+        "event": "tool_end",
+        "platform": "hermes",
+        "session_id": "demo-hermes",
+        "status": "ok",
+        "synthetic": true,
+        "tool_name": "Read",
+        "ts": 1791374291.0
+      },
+      {
+        "activity": "reading",
+        "call_id": "demo-read-21",
+        "event": "tool_start",
+        "platform": "hermes",
+        "preview": "sample/docs/chapter-22.md",
+        "session_id": "demo-hermes",
+        "synthetic": true,
+        "tool_name": "Read",
+        "ts": 1791374293.0
+      },
+      {
+        "call_id": "demo-read-21",
+        "event": "tool_end",
+        "platform": "hermes",
+        "session_id": "demo-hermes",
+        "status": "ok",
+        "synthetic": true,
+        "tool_name": "Read",
+        "ts": 1791374294.0
+      },
+      {
+        "activity": "reading",
+        "call_id": "demo-read-22",
+        "event": "tool_start",
+        "platform": "hermes",
+        "preview": "sample/docs/chapter-23.md",
+        "session_id": "demo-hermes",
+        "synthetic": true,
+        "tool_name": "Read",
+        "ts": 1791374296.0
+      },
+      {
+        "call_id": "demo-read-22",
+        "event": "tool_end",
+        "platform": "hermes",
+        "session_id": "demo-hermes",
+        "status": "ok",
+        "synthetic": true,
+        "tool_name": "Read",
+        "ts": 1791374297.0
+      },
+      {
+        "activity": "reading",
+        "call_id": "demo-read-23",
+        "event": "tool_start",
+        "platform": "hermes",
+        "preview": "sample/docs/chapter-24.md",
+        "session_id": "demo-hermes",
+        "synthetic": true,
+        "tool_name": "Read",
+        "ts": 1791374299.0
+      },
+      {
+        "call_id": "demo-read-23",
+        "event": "tool_end",
+        "platform": "hermes",
+        "session_id": "demo-hermes",
+        "status": "ok",
+        "synthetic": true,
+        "tool_name": "Read",
+        "ts": 1791374300.0
+      },
+      {
+        "activity": "reading",
+        "call_id": "demo-read-24",
+        "event": "tool_start",
+        "platform": "hermes",
+        "preview": "sample/docs/chapter-25.md",
+        "session_id": "demo-hermes",
+        "synthetic": true,
+        "tool_name": "Read",
+        "ts": 1791374302.0
+      },
+      {
+        "call_id": "demo-read-24",
+        "event": "tool_end",
+        "platform": "hermes",
+        "session_id": "demo-hermes",
+        "status": "ok",
+        "synthetic": true,
+        "tool_name": "Read",
+        "ts": 1791374303.0
+      },
+      {
+        "activity": "reading",
+        "call_id": "demo-read-25",
+        "event": "tool_start",
+        "platform": "hermes",
+        "preview": "sample/docs/chapter-26.md",
+        "session_id": "demo-hermes",
+        "synthetic": true,
+        "tool_name": "Read",
+        "ts": 1791374305.0
+      },
+      {
+        "call_id": "demo-read-25",
+        "event": "tool_end",
+        "platform": "hermes",
+        "session_id": "demo-hermes",
+        "status": "ok",
+        "synthetic": true,
+        "tool_name": "Read",
+        "ts": 1791374306.0
+      },
+      {
+        "activity": "reading",
+        "call_id": "demo-read-26",
+        "event": "tool_start",
+        "platform": "hermes",
+        "preview": "sample/docs/chapter-27.md",
+        "session_id": "demo-hermes",
+        "synthetic": true,
+        "tool_name": "Read",
+        "ts": 1791374308.0
+      },
+      {
+        "call_id": "demo-read-26",
+        "event": "tool_end",
+        "platform": "hermes",
+        "session_id": "demo-hermes",
+        "status": "ok",
+        "synthetic": true,
+        "tool_name": "Read",
+        "ts": 1791374309.0
+      },
+      {
+        "activity": "reading",
+        "call_id": "demo-read-27",
+        "event": "tool_start",
+        "platform": "hermes",
+        "preview": "sample/docs/chapter-28.md",
+        "session_id": "demo-hermes",
+        "synthetic": true,
+        "tool_name": "Read",
+        "ts": 1791374311.0
+      },
+      {
+        "call_id": "demo-read-27",
+        "event": "tool_end",
+        "platform": "hermes",
+        "session_id": "demo-hermes",
+        "status": "ok",
+        "synthetic": true,
+        "tool_name": "Read",
+        "ts": 1791374312.0
+      },
+      {
+        "child_goal": "Demo \u00b7 Review accessibility",
+        "child_session_id": "demo-review",
+        "event": "subagent_start",
+        "parent_session_id": "demo-opencode",
+        "platform": "opencode",
+        "session_id": "demo-opencode",
+        "synthetic": true,
+        "ts": 1791374324.0
+      },
+      {
+        "activity": "reading",
+        "call_id": "demo-child-read",
+        "event": "tool_start",
+        "parent_session_id": "demo-opencode",
+        "platform": "opencode",
+        "preview": "sample/Button.tsx",
+        "session_id": "demo-review",
+        "synthetic": true,
+        "tool_name": "read",
+        "ts": 1791374330.0
+      },
+      {
+        "call_id": "demo-child-read",
+        "event": "tool_end",
+        "parent_session_id": "demo-opencode",
+        "platform": "opencode",
+        "session_id": "demo-review",
+        "status": "ok",
+        "synthetic": true,
+        "tool_name": "read",
+        "ts": 1791374340.0
+      },
+      {
+        "cached_input_tokens": 8000,
+        "cost_source": "Synthetic preview example \u2014 not a real charge",
+        "cost_usd": 0.0184,
+        "event": "usage",
+        "input_tokens": 12400,
+        "model": "Demo model \u00b7 interface",
+        "output_tokens": 2800,
+        "platform": "opencode",
+        "provider": "synthetic-example",
+        "reasoning_output_tokens": 600,
+        "session_id": "demo-opencode",
+        "synthetic": true,
+        "total_tokens": 15200,
+        "ts": 1791374348.0,
+        "usage_id": "demo-ui-message"
+      },
+      {
+        "cached_input_tokens": 3200,
+        "event": "usage",
+        "input_tokens": 9600,
+        "model": "Demo model \u00b7 planner",
+        "output_tokens": 1900,
+        "platform": "hermes",
+        "provider": "synthetic-example",
+        "reasoning_output_tokens": 400,
+        "session_id": "demo-hermes",
+        "synthetic": true,
+        "total_tokens": 11500,
+        "ts": 1791374358.0,
+        "usage_id": "demo-plan-request"
+      },
+      {
+        "event": "tasks_update",
+        "platform": "opencode",
+        "session_id": "demo-opencode",
+        "synthetic": true,
+        "task_source": "opencode.todo.updated",
+        "tasks": [
+          {
+            "content": "Demo \u00b7 Review the welcome screen",
+            "id": "row-1",
+            "priority": "high",
+            "status": "completed"
+          },
+          {
+            "content": "Demo \u00b7 Build the shared controls",
+            "id": "row-2",
+            "priority": "high",
+            "status": "in_progress"
+          },
+          {
+            "content": "Demo \u00b7 Check the mobile layout",
+            "id": "row-3",
+            "priority": "medium",
+            "status": "pending"
+          }
+        ],
+        "ts": 1791374360.0
+      },
+      {
+        "event": "usage",
+        "model": "Demo model \u00b7 reviewer",
+        "output_tokens": 1100,
+        "platform": "codex",
+        "provider": "synthetic-example",
+        "session_id": "demo-codex",
+        "synthetic": true,
+        "ts": 1791374362.0,
+        "usage_id": "demo-test-turn"
+      },
+      {
+        "child_session_id": "demo-review",
+        "event": "subagent_stop",
+        "parent_session_id": "demo-opencode",
+        "platform": "opencode",
+        "session_id": "demo-opencode",
+        "synthetic": true,
+        "ts": 1791374368.0
+      },
+      {
+        "event": "tasks_update",
+        "platform": "opencode",
+        "session_id": "demo-review",
+        "synthetic": true,
+        "task_source": "opencode.todo.updated",
+        "tasks": [
+          {
+            "content": "Demo \u00b7 Check keyboard access",
+            "id": "row-1",
+            "priority": "high",
+            "status": "completed"
+          }
+        ],
+        "ts": 1791374370.0
+      },
+      {
+        "activity": "writing",
+        "call_id": "demo-edit",
+        "event": "tool_start",
+        "platform": "opencode",
+        "preview": "sample/WelcomeCard.tsx",
+        "session_id": "demo-opencode",
+        "synthetic": true,
+        "tool_name": "edit",
+        "ts": 1791374372.0
+      },
+      {
+        "activity": "reading",
+        "call_id": "demo-plan",
+        "event": "tool_start",
+        "platform": "hermes",
+        "preview": "sample/release-checklist.md",
+        "session_id": "demo-hermes",
+        "synthetic": true,
+        "tool_name": "Read",
+        "ts": 1791374376.0
+      },
+      {
+        "event": "session_busy",
+        "platform": "codex",
+        "session_id": "demo-codex",
+        "synthetic": true,
+        "ts": 1791374380.0
+      },
+      {
+        "event": "tasks_update",
+        "platform": "codex",
+        "session_id": "demo-codex",
+        "synthetic": true,
+        "task_source": "codex.exec.todo_list",
+        "tasks": [
+          {
+            "content": "Demo \u00b7 Read the test failures",
+            "id": "row-1",
+            "status": "completed"
+          },
+          {
+            "content": "Demo \u00b7 Run the revised checks",
+            "id": "row-2",
+            "status": "pending"
+          }
+        ],
+        "ts": 1791374382.0
+      },
+      {
+        "command": "Demo request: run the sample test suite?",
+        "event": "approval_request",
+        "platform": "claude",
+        "request_id": "demo-approval",
+        "session_id": "demo-claude",
+        "synthetic": true,
+        "tool_name": "Bash",
+        "ts": 1791374384.0
+      }
+    ],
+    "mode": "demo",
+    "progress": {
+      "catalog": [
+        {
+          "have": true,
+          "hint": "observe a session begin",
+          "id": "first_shift",
+          "name": "First Conjuration",
+          "progress": 100,
+          "reward": null,
+          "xp": 10
+        },
+        {
+          "have": true,
+          "hint": "observe an OpenCode session",
+          "id": "open_floor",
+          "name": "The Spore Brewer",
+          "progress": 100,
+          "reward": null,
+          "xp": 25
+        },
+        {
+          "have": false,
+          "hint": "observe a Telegram session",
+          "id": "telegram_desk",
+          "name": "Messenger Familiar",
+          "progress": 0,
+          "reward": null,
+          "xp": 15
+        },
+        {
+          "have": true,
+          "hint": "observe a Claude Code session",
+          "id": "claude_desk",
+          "name": "The Ink Warden",
+          "progress": 100,
+          "reward": null,
+          "xp": 25
+        },
+        {
+          "have": true,
+          "hint": "observe Hermes and OpenCode activity",
+          "id": "two_houses",
+          "name": "Twin Paths",
+          "progress": 100,
+          "reward": null,
+          "xp": 40
+        },
+        {
+          "have": true,
+          "hint": "observe Hermes, OpenCode and Claude Code activity",
+          "id": "three_houses",
+          "name": "Threefold Working",
+          "progress": 100,
+          "reward": null,
+          "xp": 60
+        },
+        {
+          "have": true,
+          "hint": "observe 3 distinct runtimes",
+          "id": "polyglot",
+          "name": "Many Tongues",
+          "progress": 100,
+          "reward": null,
+          "xp": 35
+        },
+        {
+          "have": true,
+          "hint": "2 agents active at once",
+          "id": "pair_programming",
+          "name": "Paired Adepts",
+          "progress": 100,
+          "reward": null,
+          "xp": 15
+        },
+        {
+          "have": true,
+          "hint": "5 agents active at once",
+          "id": "full_floor",
+          "name": "Full Conclave",
+          "progress": 100,
+          "reward": null,
+          "xp": 30
+        },
+        {
+          "have": true,
+          "hint": "observe a subagent start",
+          "id": "gold_collar",
+          "name": "Familiar Summoned",
+          "progress": 100,
+          "reward": null,
+          "xp": 20
+        },
+        {
+          "have": false,
+          "hint": "10 subagents over a lifetime",
+          "id": "swarm",
+          "name": "Circle of Ten",
+          "progress": 10,
+          "reward": null,
+          "xp": 40
+        },
+        {
+          "have": false,
+          "hint": "50 observed tool calls",
+          "id": "coffee_break",
+          "name": "First Fifty Sigils",
+          "progress": 62,
+          "reward": "Warmth from the athanor",
+          "xp": 20
+        },
+        {
+          "have": false,
+          "hint": "100 tool calls",
+          "id": "centurion",
+          "name": "Hundredfold Invocation",
+          "progress": 31,
+          "reward": null,
+          "xp": 30
+        },
+        {
+          "have": false,
+          "hint": "1000 tool calls",
+          "id": "thousand_cuts",
+          "name": "A Thousand Runes",
+          "progress": 3,
+          "reward": null,
+          "xp": 80
+        },
+        {
+          "have": false,
+          "hint": "5000 tool calls",
+          "id": "five_k",
+          "name": "Five Thousand Runes",
+          "progress": 0,
+          "reward": null,
+          "xp": 120
+        },
+        {
+          "have": true,
+          "hint": "25 read or search tools",
+          "id": "reader",
+          "name": "The Scribe's Eye",
+          "progress": 100,
+          "reward": null,
+          "xp": 15
+        },
+        {
+          "have": false,
+          "hint": "25 write or edit tools",
+          "id": "typer",
+          "name": "Runes Inscribed",
+          "progress": 4,
+          "reward": null,
+          "xp": 15
+        },
+        {
+          "have": false,
+          "hint": "15 browse tools",
+          "id": "browser_tab",
+          "name": "Far-Seeking Mirror",
+          "progress": 0,
+          "reward": null,
+          "xp": 15
+        },
+        {
+          "have": false,
+          "hint": "25 terminal or bash tools",
+          "id": "shell_jockey",
+          "name": "The Brazen Vessel",
+          "progress": 0,
+          "reward": null,
+          "xp": 15
+        },
+        {
+          "have": false,
+          "hint": "use 10 distinct tools",
+          "id": "toolkit",
+          "name": "Ten Instruments",
+          "progress": 20,
+          "reward": "A cabinet of instruments and saved history",
+          "xp": 25
+        },
+        {
+          "have": false,
+          "hint": "use one tool 50 times",
+          "id": "specialist",
+          "name": "Master of One",
+          "progress": 60,
+          "reward": null,
+          "xp": 25
+        },
+        {
+          "have": true,
+          "hint": "observe an approval request",
+          "id": "red_alert",
+          "name": "Ward at the Threshold",
+          "progress": 100,
+          "reward": null,
+          "xp": 10
+        },
+        {
+          "have": true,
+          "hint": "reach Magister rank",
+          "id": "fashion",
+          "name": "Gilded Regalia",
+          "progress": 100,
+          "reward": "Gilded ritual vessels",
+          "xp": 0
+        },
+        {
+          "have": true,
+          "hint": "reach Hierophant rank",
+          "id": "corner_office",
+          "name": "Inner Sanctum",
+          "progress": 100,
+          "reward": "Gold leaf sanctuary trim",
+          "xp": 0
+        },
+        {
+          "have": true,
+          "hint": "observe 10 sessions",
+          "id": "layout_bullpen",
+          "name": "Ten Gatherings",
+          "progress": 100,
+          "reward": "Expanded summoning chamber",
+          "xp": 25
+        },
+        {
+          "have": false,
+          "hint": "observe 50 sessions",
+          "id": "pet_cat",
+          "name": "The Familiar's Trust",
+          "progress": 28,
+          "reward": "A familiar asleep by the hearth",
+          "xp": 15
+        },
+        {
+          "have": true,
+          "hint": "observe your first session",
+          "id": "pet_plant",
+          "name": "Moonleaf Awakened",
+          "progress": 100,
+          "reward": "Moonleaf in the apothecary",
+          "xp": 0
+        },
+        {
+          "have": false,
+          "hint": "100 sessions and 50 tools",
+          "id": "pet_dog",
+          "name": "Twilight Companion",
+          "progress": 14,
+          "reward": "A second interactive familiar",
+          "xp": 30
+        },
+        {
+          "have": false,
+          "hint": "25 browse tools",
+          "id": "pet_fish",
+          "name": "Scrying Pool",
+          "progress": 0,
+          "reward": "A scrying pool in the lounge",
+          "xp": 20
+        },
+        {
+          "have": false,
+          "hint": "500 tool calls",
+          "id": "workhorse",
+          "name": "Steadfast Hand",
+          "progress": 6,
+          "reward": "Focus alcove with task-board access",
+          "xp": 50
+        },
+        {
+          "have": false,
+          "hint": "10,000 tool calls",
+          "id": "marathon",
+          "name": "The Long Operation",
+          "progress": 0,
+          "reward": null,
+          "xp": 80
+        },
+        {
+          "have": true,
+          "hint": "observe a Codex session",
+          "id": "codex_desk",
+          "name": "The Brass Golem",
+          "progress": 100,
+          "reward": null,
+          "xp": 25
+        },
+        {
+          "have": false,
+          "hint": "100 observed tool calls",
+          "id": "arcade_break",
+          "name": "The Crystal Cabinet",
+          "progress": 31,
+          "reward": "An enchanted crystal cabinet",
+          "xp": 0
+        },
+        {
+          "have": true,
+          "hint": "5 recorded sessions",
+          "id": "listening_room",
+          "name": "Reliquary Keeper",
+          "progress": 100,
+          "reward": "A spirit reliquary",
+          "xp": 0
+        },
+        {
+          "have": true,
+          "hint": "observe a subagent start",
+          "id": "helping_hand",
+          "name": "Homunculus Helper",
+          "progress": 100,
+          "reward": "A homunculus assistant",
+          "xp": 0
+        },
+        {
+          "have": true,
+          "hint": "25 read or search tool calls",
+          "id": "green_thumb",
+          "name": "Living Terrarium",
+          "progress": 100,
+          "reward": "Fireflies in the living terrarium",
+          "xp": 0
+        },
+        {
+          "have": true,
+          "hint": "receive a runtime usage report",
+          "id": "measured_work",
+          "name": "Measured Working",
+          "progress": 100,
+          "reward": null,
+          "xp": 10
+        },
+        {
+          "have": true,
+          "hint": "Collect 1 distinct spirits",
+          "id": "first_binding",
+          "name": "First Binding",
+          "progress": 100,
+          "reward": null,
+          "xp": 5
+        },
+        {
+          "have": false,
+          "hint": "Collect 6 distinct spirits",
+          "id": "spirit_circle",
+          "name": "Circle Keeper",
+          "progress": 33,
+          "reward": null,
+          "xp": 30
+        },
+        {
+          "have": false,
+          "hint": "Collect 12 distinct spirits",
+          "id": "grimoire",
+          "name": "Keeper of the Grimoire",
+          "progress": 16,
+          "reward": null,
+          "xp": 60
+        },
+        {
+          "have": false,
+          "hint": "Collect 164 distinct spirits",
+          "id": "complete_codex",
+          "name": "The Complete Codex",
+          "progress": 1,
+          "reward": null,
+          "xp": 820
+        }
+      ],
+      "cosmetics": [
+        "mug",
+        "gold_monitor",
+        "fern",
+        "vinyl_spin",
+        "robot_wave",
+        "terrarium_glow"
+      ],
+      "last_spirit": 155,
+      "next": {
+        "need": 1200,
+        "rank": "distinguished"
+      },
+      "rank": "principal",
+      "recent": [
+        {
+          "at": 1791374400.0,
+          "hint": "25 read or search tools",
+          "id": "reader",
+          "name": "The Scribe's Eye"
+        },
+        {
+          "at": 1791374400.0,
+          "hint": "25 read or search tool calls",
+          "id": "green_thumb",
+          "name": "Living Terrarium"
+        },
+        {
+          "at": 1791374400.0,
+          "hint": "observe a subagent start",
+          "id": "gold_collar",
+          "name": "Familiar Summoned"
+        },
+        {
+          "at": 1791374400.0,
+          "hint": "reach Hierophant rank",
+          "id": "corner_office",
+          "name": "Inner Sanctum"
+        },
+        {
+          "at": 1791374400.0,
+          "hint": "observe a subagent start",
+          "id": "helping_hand",
+          "name": "Homunculus Helper"
+        },
+        {
+          "at": 1791374400.0,
+          "hint": "5 agents active at once",
+          "id": "full_floor",
+          "name": "Full Conclave"
+        },
+        {
+          "at": 1791374400.0,
+          "hint": "receive a runtime usage report",
+          "id": "measured_work",
+          "name": "Measured Working"
+        },
+        {
+          "at": 1791374400.0,
+          "hint": "observe an approval request",
+          "id": "red_alert",
+          "name": "Ward at the Threshold"
+        }
+      ],
+      "seals": 1,
+      "spirit_log": [
+        {
+          "at": 1791374372.0,
+          "platform": "opencode",
+          "rare": true,
+          "seal": true,
+          "spirit": 155,
+          "tool": "edit"
+        },
+        {
+          "at": 1791374330.0,
+          "platform": "opencode",
+          "rare": true,
+          "seal": true,
+          "spirit": 79,
+          "tool": "read"
+        },
+        {
+          "at": 1791374230.0,
+          "platform": "hermes",
+          "rare": true,
+          "seal": true,
+          "spirit": 155,
+          "tool": "Read"
+        }
+      ],
+      "spirits": [
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Ophanim",
+          "rare": false,
+          "sprite": 0
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Dawn Cub",
+          "rare": false,
+          "sprite": 1
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Crystal Seraph",
+          "rare": false,
+          "sprite": 2
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Owl Herald",
+          "rare": false,
+          "sprite": 3
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Eye Throne",
+          "rare": false,
+          "sprite": 4
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Sun Swan",
+          "rare": false,
+          "sprite": 5
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Brass Guardian",
+          "rare": false,
+          "sprite": 6
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Comet Cherub",
+          "rare": false,
+          "sprite": 7
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Paimon",
+          "rare": false,
+          "sprite": 8
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Buer",
+          "rare": false,
+          "sprite": 9
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Astaroth",
+          "rare": false,
+          "sprite": 10
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Orobas",
+          "rare": false,
+          "sprite": 11
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Eclipse Wheel",
+          "rare": true,
+          "sprite": 12
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Aurora Lion",
+          "rare": true,
+          "sprite": 13
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Obsidian Seraph",
+          "rare": true,
+          "sprite": 14
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Midnight Oracle",
+          "rare": true,
+          "sprite": 15
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Violet Dominion",
+          "rare": true,
+          "sprite": 16
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Lunar Swan",
+          "rare": true,
+          "sprite": 17
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Jade Sentinel",
+          "rare": true,
+          "sprite": 18
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Nova Cherub",
+          "rare": true,
+          "sprite": 19
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Ashen Paimon",
+          "rare": true,
+          "sprite": 20
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Verdant Buer",
+          "rare": true,
+          "sprite": 21
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Crowned Astaroth",
+          "rare": true,
+          "sprite": 22
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Ember Orobas",
+          "rare": true,
+          "sprite": 23
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Bael",
+          "rare": false,
+          "sprite": 24
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Agares",
+          "rare": false,
+          "sprite": 25
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Vassago",
+          "rare": false,
+          "sprite": 26
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Samigina",
+          "rare": true,
+          "sprite": 27
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Marbas",
+          "rare": false,
+          "sprite": 28
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Valefor",
+          "rare": false,
+          "sprite": 29
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Amon",
+          "rare": false,
+          "sprite": 30
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Barbatos",
+          "rare": true,
+          "sprite": 31
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Gusion",
+          "rare": false,
+          "sprite": 32
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Sitri",
+          "rare": true,
+          "sprite": 33
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Beleth",
+          "rare": false,
+          "sprite": 34
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Leraje",
+          "rare": false,
+          "sprite": 35
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Eligos",
+          "rare": false,
+          "sprite": 36
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Zepar",
+          "rare": true,
+          "sprite": 37
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Botis",
+          "rare": false,
+          "sprite": 38
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Bathin",
+          "rare": false,
+          "sprite": 39
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Sallos",
+          "rare": false,
+          "sprite": 40
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Purson",
+          "rare": true,
+          "sprite": 41
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Marax",
+          "rare": false,
+          "sprite": 42
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Ipos",
+          "rare": false,
+          "sprite": 43
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Aim",
+          "rare": false,
+          "sprite": 44
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Naberius",
+          "rare": true,
+          "sprite": 45
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Glasya-Labolas",
+          "rare": false,
+          "sprite": 46
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Bune",
+          "rare": false,
+          "sprite": 47
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Ronove",
+          "rare": false,
+          "sprite": 48
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Berith",
+          "rare": true,
+          "sprite": 49
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Forneus",
+          "rare": false,
+          "sprite": 50
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Foras",
+          "rare": false,
+          "sprite": 51
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Asmoday",
+          "rare": true,
+          "sprite": 52
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Gaap",
+          "rare": false,
+          "sprite": 53
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Furfur",
+          "rare": false,
+          "sprite": 54
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Marchosias",
+          "rare": false,
+          "sprite": 55
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Stolas",
+          "rare": true,
+          "sprite": 56
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Phenex",
+          "rare": false,
+          "sprite": 57
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Halphas",
+          "rare": false,
+          "sprite": 58
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Malphas",
+          "rare": false,
+          "sprite": 59
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Raum",
+          "rare": true,
+          "sprite": 60
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Focalor",
+          "rare": false,
+          "sprite": 61
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Vepar",
+          "rare": false,
+          "sprite": 62
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Sabnock",
+          "rare": false,
+          "sprite": 63
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Shax",
+          "rare": true,
+          "sprite": 64
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Vine",
+          "rare": false,
+          "sprite": 65
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Bifrons",
+          "rare": false,
+          "sprite": 66
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Uvall",
+          "rare": false,
+          "sprite": 67
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Haagenti",
+          "rare": true,
+          "sprite": 68
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Crocell",
+          "rare": false,
+          "sprite": 69
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Furcas",
+          "rare": false,
+          "sprite": 70
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Balam",
+          "rare": false,
+          "sprite": 71
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Alloces",
+          "rare": true,
+          "sprite": 72
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Caim",
+          "rare": false,
+          "sprite": 73
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Murmur",
+          "rare": false,
+          "sprite": 74
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Gremory",
+          "rare": true,
+          "sprite": 75
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Ose",
+          "rare": false,
+          "sprite": 76
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Amy",
+          "rare": false,
+          "sprite": 77
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Orias",
+          "rare": false,
+          "sprite": 78
+        },
+        {
+          "count": 1,
+          "first": 1791374330.0,
+          "house": "Infernal",
+          "last": 1791374330.0,
+          "name": "Vapula",
+          "rare": true,
+          "sprite": 79
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Zagan",
+          "rare": false,
+          "sprite": 80
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Valac",
+          "rare": false,
+          "sprite": 81
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Andras",
+          "rare": false,
+          "sprite": 82
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Haures",
+          "rare": true,
+          "sprite": 83
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Andrealphus",
+          "rare": false,
+          "sprite": 84
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Cimejes",
+          "rare": false,
+          "sprite": 85
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Amdusias",
+          "rare": false,
+          "sprite": 86
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Belial",
+          "rare": true,
+          "sprite": 87
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Decarabia",
+          "rare": false,
+          "sprite": 88
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Seere",
+          "rare": false,
+          "sprite": 89
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Dantalion",
+          "rare": false,
+          "sprite": 90
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Infernal",
+          "last": null,
+          "name": "Andromalius",
+          "rare": true,
+          "sprite": 91
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Pearl Kite",
+          "rare": false,
+          "sprite": 92
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Cinder Kite",
+          "rare": false,
+          "sprite": 93
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Tide Kite",
+          "rare": false,
+          "sprite": 94
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Thorn Kite",
+          "rare": false,
+          "sprite": 95
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Frost Kite",
+          "rare": false,
+          "sprite": 96
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Amber Kite",
+          "rare": false,
+          "sprite": 97
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Dusk Kite",
+          "rare": true,
+          "sprite": 98
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Star Kite",
+          "rare": true,
+          "sprite": 99
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Pearl Vigil",
+          "rare": false,
+          "sprite": 100
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Cinder Vigil",
+          "rare": false,
+          "sprite": 101
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Tide Vigil",
+          "rare": false,
+          "sprite": 102
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Thorn Vigil",
+          "rare": false,
+          "sprite": 103
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Frost Vigil",
+          "rare": false,
+          "sprite": 104
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Amber Vigil",
+          "rare": false,
+          "sprite": 105
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Dusk Vigil",
+          "rare": true,
+          "sprite": 106
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Star Vigil",
+          "rare": true,
+          "sprite": 107
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Pearl Chalice",
+          "rare": false,
+          "sprite": 108
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Cinder Chalice",
+          "rare": false,
+          "sprite": 109
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Tide Chalice",
+          "rare": false,
+          "sprite": 110
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Thorn Chalice",
+          "rare": false,
+          "sprite": 111
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Frost Chalice",
+          "rare": false,
+          "sprite": 112
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Amber Chalice",
+          "rare": false,
+          "sprite": 113
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Dusk Chalice",
+          "rare": true,
+          "sprite": 114
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Star Chalice",
+          "rare": true,
+          "sprite": 115
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Pearl Moth",
+          "rare": false,
+          "sprite": 116
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Cinder Moth",
+          "rare": false,
+          "sprite": 117
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Tide Moth",
+          "rare": false,
+          "sprite": 118
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Thorn Moth",
+          "rare": false,
+          "sprite": 119
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Frost Moth",
+          "rare": false,
+          "sprite": 120
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Amber Moth",
+          "rare": false,
+          "sprite": 121
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Dusk Moth",
+          "rare": true,
+          "sprite": 122
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Star Moth",
+          "rare": true,
+          "sprite": 123
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Pearl Hart",
+          "rare": false,
+          "sprite": 124
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Cinder Hart",
+          "rare": false,
+          "sprite": 125
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Tide Hart",
+          "rare": false,
+          "sprite": 126
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Thorn Hart",
+          "rare": false,
+          "sprite": 127
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Frost Hart",
+          "rare": false,
+          "sprite": 128
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Amber Hart",
+          "rare": false,
+          "sprite": 129
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Dusk Hart",
+          "rare": true,
+          "sprite": 130
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Star Hart",
+          "rare": true,
+          "sprite": 131
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Pearl Heron",
+          "rare": false,
+          "sprite": 132
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Cinder Heron",
+          "rare": false,
+          "sprite": 133
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Tide Heron",
+          "rare": false,
+          "sprite": 134
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Thorn Heron",
+          "rare": false,
+          "sprite": 135
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Frost Heron",
+          "rare": false,
+          "sprite": 136
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Amber Heron",
+          "rare": false,
+          "sprite": 137
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Dusk Heron",
+          "rare": true,
+          "sprite": 138
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Star Heron",
+          "rare": true,
+          "sprite": 139
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Pearl Throne",
+          "rare": false,
+          "sprite": 140
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Cinder Throne",
+          "rare": false,
+          "sprite": 141
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Tide Throne",
+          "rare": false,
+          "sprite": 142
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Thorn Throne",
+          "rare": false,
+          "sprite": 143
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Frost Throne",
+          "rare": false,
+          "sprite": 144
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Amber Throne",
+          "rare": false,
+          "sprite": 145
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Dusk Throne",
+          "rare": true,
+          "sprite": 146
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Star Throne",
+          "rare": true,
+          "sprite": 147
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Pearl Cantor",
+          "rare": false,
+          "sprite": 148
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Cinder Cantor",
+          "rare": false,
+          "sprite": 149
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Tide Cantor",
+          "rare": false,
+          "sprite": 150
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Thorn Cantor",
+          "rare": false,
+          "sprite": 151
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Frost Cantor",
+          "rare": false,
+          "sprite": 152
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Amber Cantor",
+          "rare": false,
+          "sprite": 153
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Dusk Cantor",
+          "rare": true,
+          "sprite": 154
+        },
+        {
+          "count": 2,
+          "first": 1791374230.0,
+          "house": "Angelic",
+          "last": 1791374372.0,
+          "name": "Star Cantor",
+          "rare": true,
+          "sprite": 155
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Pearl Drake",
+          "rare": false,
+          "sprite": 156
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Cinder Drake",
+          "rare": false,
+          "sprite": 157
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Tide Drake",
+          "rare": false,
+          "sprite": 158
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Thorn Drake",
+          "rare": false,
+          "sprite": 159
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Frost Drake",
+          "rare": false,
+          "sprite": 160
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Amber Drake",
+          "rare": false,
+          "sprite": 161
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Dusk Drake",
+          "rare": true,
+          "sprite": 162
+        },
+        {
+          "count": 0,
+          "first": null,
+          "house": "Angelic",
+          "last": null,
+          "name": "Star Drake",
+          "rare": true,
+          "sprite": 163
+        }
+      ],
+      "stats": {
+        "approvals": 1,
+        "browses": 0,
+        "by_platform": {
+          "claude": 2,
+          "codex": 3,
+          "hermes": 79,
+          "opencode": 7
+        },
+        "by_tool": {
+          "edit": 1,
+          "read": 30
+        },
+        "errors": 0,
+        "max_concurrent": 5,
+        "platforms": [
+          "claude",
+          "codex",
+          "hermes",
+          "opencode"
+        ],
+        "reads": 30,
+        "sessions": 14,
+        "shells": 0,
+        "subagents": 1,
+        "tools": 31,
+        "usage_reports": 3,
+        "writes": 1
+      },
+      "unlocks": [
+        {
+          "at": 1791374400.0,
+          "id": "first_shift",
+          "name": "First Conjuration"
+        },
+        {
+          "at": 1791374400.0,
+          "id": "pet_plant",
+          "name": "Moonleaf Awakened"
+        },
+        {
+          "at": 1791374400.0,
+          "id": "listening_room",
+          "name": "Reliquary Keeper"
+        },
+        {
+          "at": 1791374400.0,
+          "id": "layout_bullpen",
+          "name": "Ten Gatherings"
+        },
+        {
+          "at": 1791374400.0,
+          "id": "claude_desk",
+          "name": "The Ink Warden"
+        },
+        {
+          "at": 1791374400.0,
+          "id": "pair_programming",
+          "name": "Paired Adepts"
+        },
+        {
+          "at": 1791374400.0,
+          "id": "open_floor",
+          "name": "The Spore Brewer"
+        },
+        {
+          "at": 1791374400.0,
+          "id": "two_houses",
+          "name": "Twin Paths"
+        },
+        {
+          "at": 1791374400.0,
+          "id": "three_houses",
+          "name": "Threefold Working"
+        },
+        {
+          "at": 1791374400.0,
+          "id": "polyglot",
+          "name": "Many Tongues"
+        },
+        {
+          "at": 1791374400.0,
+          "id": "fashion",
+          "name": "Gilded Regalia"
+        },
+        {
+          "at": 1791374400.0,
+          "id": "codex_desk",
+          "name": "The Brass Golem"
+        },
+        {
+          "at": 1791374400.0,
+          "id": "first_binding",
+          "name": "First Binding"
+        },
+        {
+          "at": 1791374400.0,
+          "id": "reader",
+          "name": "The Scribe's Eye"
+        },
+        {
+          "at": 1791374400.0,
+          "id": "green_thumb",
+          "name": "Living Terrarium"
+        },
+        {
+          "at": 1791374400.0,
+          "id": "gold_collar",
+          "name": "Familiar Summoned"
+        },
+        {
+          "at": 1791374400.0,
+          "id": "corner_office",
+          "name": "Inner Sanctum"
+        },
+        {
+          "at": 1791374400.0,
+          "id": "helping_hand",
+          "name": "Homunculus Helper"
+        },
+        {
+          "at": 1791374400.0,
+          "id": "full_floor",
+          "name": "Full Conclave"
+        },
+        {
+          "at": 1791374400.0,
+          "id": "measured_work",
+          "name": "Measured Working"
+        },
+        {
+          "at": 1791374400.0,
+          "id": "red_alert",
+          "name": "Ward at the Threshold"
+        }
+      ],
+      "xp": 462
+    },
+    "synthetic": true,
+    "tasks": [
+      {
+        "age_s": 18,
+        "historical": false,
+        "observed_at": 1791374382.0,
+        "runtime": "codex",
+        "session_id": "demo-codex",
+        "session_status": "thinking",
+        "source": "codex.exec.todo_list",
+        "source_updated_at": null,
+        "tasks": [
+          {
+            "content": "Demo \u00b7 Read the test failures",
+            "id": "row-1",
+            "status": "completed"
+          },
+          {
+            "content": "Demo \u00b7 Run the revised checks",
+            "id": "row-2",
+            "status": "pending"
+          }
+        ]
+      },
+      {
+        "age_s": 30,
+        "historical": true,
+        "observed_at": 1791374370.0,
+        "runtime": "opencode",
+        "session_id": "demo-review",
+        "session_status": "done",
+        "source": "opencode.todo.updated",
+        "source_updated_at": null,
+        "tasks": [
+          {
+            "content": "Demo \u00b7 Check keyboard access",
+            "id": "row-1",
+            "priority": "high",
+            "status": "completed"
+          }
+        ]
+      },
+      {
+        "age_s": 40,
+        "historical": false,
+        "observed_at": 1791374360.0,
+        "runtime": "opencode",
+        "session_id": "demo-opencode",
+        "session_status": "working",
+        "source": "opencode.todo.updated",
+        "source_updated_at": null,
+        "tasks": [
+          {
+            "content": "Demo \u00b7 Review the welcome screen",
+            "id": "row-1",
+            "priority": "high",
+            "status": "completed"
+          },
+          {
+            "content": "Demo \u00b7 Build the shared controls",
+            "id": "row-2",
+            "priority": "high",
+            "status": "in_progress"
+          },
+          {
+            "content": "Demo \u00b7 Check the mobile layout",
+            "id": "row-3",
+            "priority": "medium",
+            "status": "pending"
+          }
+        ]
+      }
+    ],
+    "tracking": {
+      "backlog": 0,
+      "backlog_bytes": 0,
+      "cleanup_pending": 0,
+      "cleanup_pending_bytes": 0,
+      "inbox_bytes": 0,
+      "inbox_files": 0,
+      "invalid_records": 0,
+      "legacy_log": false,
+      "legacy_log_bytes": 0,
+      "measurement_errors": [],
+      "received": 94,
+      "retained": 94,
+      "retained_bytes": 16937,
+      "retention_suspended": false,
+      "retrying_files": 0,
+      "storage": "browser-demo",
+      "temporary_bytes": 0,
+      "temporary_files": 0,
+      "usage_units": 3
+    },
+    "ts": 1791374400.0,
+    "usage": {
+      "by_model": [
+        {
+          "cache_write_tokens": null,
+          "cached_input_tokens": null,
+          "cost_sources": [],
+          "cost_usd": null,
+          "coverage": {
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 0,
+            "cost_usd": 0,
+            "input_tokens": 0,
+            "output_tokens": 1,
+            "reasoning_output_tokens": 0,
+            "total_tokens": 0
+          },
+          "input_tokens": null,
+          "model": "Demo model \u00b7 reviewer",
+          "output_tokens": 1100,
+          "platform": "codex",
+          "provider": "synthetic-example",
+          "reasoning_output_tokens": null,
+          "reports": 1,
+          "total_tokens": null
+        },
+        {
+          "cache_write_tokens": null,
+          "cached_input_tokens": 3200,
+          "cost_sources": [],
+          "cost_usd": null,
+          "coverage": {
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 1,
+            "cost_usd": 0,
+            "input_tokens": 1,
+            "output_tokens": 1,
+            "reasoning_output_tokens": 1,
+            "total_tokens": 1
+          },
+          "input_tokens": 9600,
+          "model": "Demo model \u00b7 planner",
+          "output_tokens": 1900,
+          "platform": "hermes",
+          "provider": "synthetic-example",
+          "reasoning_output_tokens": 400,
+          "reports": 1,
+          "total_tokens": 11500
+        },
+        {
+          "cache_write_tokens": null,
+          "cached_input_tokens": 8000,
+          "cost_sources": [
+            {
+              "cost_usd": 0.0184,
+              "reports": 1,
+              "source": "Synthetic preview example \u2014 not a real charge"
+            }
+          ],
+          "cost_usd": 0.0184,
+          "coverage": {
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 1,
+            "cost_usd": 1,
+            "input_tokens": 1,
+            "output_tokens": 1,
+            "reasoning_output_tokens": 1,
+            "total_tokens": 1
+          },
+          "input_tokens": 12400,
+          "model": "Demo model \u00b7 interface",
+          "output_tokens": 2800,
+          "platform": "opencode",
+          "provider": "synthetic-example",
+          "reasoning_output_tokens": 600,
+          "reports": 1,
+          "total_tokens": 15200
+        }
+      ],
+      "by_platform": [
+        {
+          "cache_write_tokens": null,
+          "cached_input_tokens": null,
+          "cost_sources": [],
+          "cost_usd": null,
+          "coverage": {
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 0,
+            "cost_usd": 0,
+            "input_tokens": 0,
+            "output_tokens": 1,
+            "reasoning_output_tokens": 0,
+            "total_tokens": 0
+          },
+          "input_tokens": null,
+          "output_tokens": 1100,
+          "platform": "codex",
+          "reasoning_output_tokens": null,
+          "reports": 1,
+          "total_tokens": null
+        },
+        {
+          "cache_write_tokens": null,
+          "cached_input_tokens": 3200,
+          "cost_sources": [],
+          "cost_usd": null,
+          "coverage": {
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 1,
+            "cost_usd": 0,
+            "input_tokens": 1,
+            "output_tokens": 1,
+            "reasoning_output_tokens": 1,
+            "total_tokens": 1
+          },
+          "input_tokens": 9600,
+          "output_tokens": 1900,
+          "platform": "hermes",
+          "reasoning_output_tokens": 400,
+          "reports": 1,
+          "total_tokens": 11500
+        },
+        {
+          "cache_write_tokens": null,
+          "cached_input_tokens": 8000,
+          "cost_sources": [
+            {
+              "cost_usd": 0.0184,
+              "reports": 1,
+              "source": "Synthetic preview example \u2014 not a real charge"
+            }
+          ],
+          "cost_usd": 0.0184,
+          "coverage": {
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 1,
+            "cost_usd": 1,
+            "input_tokens": 1,
+            "output_tokens": 1,
+            "reasoning_output_tokens": 1,
+            "total_tokens": 1
+          },
+          "input_tokens": 12400,
+          "output_tokens": 2800,
+          "platform": "opencode",
+          "reasoning_output_tokens": 600,
+          "reports": 1,
+          "total_tokens": 15200
+        }
+      ],
+      "by_session": [
+        {
+          "cache_write_tokens": null,
+          "cached_input_tokens": null,
+          "cost_sources": [],
+          "cost_usd": null,
+          "coverage": {
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 0,
+            "cost_usd": 0,
+            "input_tokens": 0,
+            "output_tokens": 1,
+            "reasoning_output_tokens": 0,
+            "total_tokens": 0
+          },
+          "input_tokens": null,
+          "output_tokens": 1100,
+          "platform": "codex",
+          "reasoning_output_tokens": null,
+          "reports": 1,
+          "session_id": "demo-codex",
+          "total_tokens": null
+        },
+        {
+          "cache_write_tokens": null,
+          "cached_input_tokens": 3200,
+          "cost_sources": [],
+          "cost_usd": null,
+          "coverage": {
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 1,
+            "cost_usd": 0,
+            "input_tokens": 1,
+            "output_tokens": 1,
+            "reasoning_output_tokens": 1,
+            "total_tokens": 1
+          },
+          "input_tokens": 9600,
+          "output_tokens": 1900,
+          "platform": "hermes",
+          "reasoning_output_tokens": 400,
+          "reports": 1,
+          "session_id": "demo-hermes",
+          "total_tokens": 11500
+        },
+        {
+          "cache_write_tokens": null,
+          "cached_input_tokens": 8000,
+          "cost_sources": [
+            {
+              "cost_usd": 0.0184,
+              "reports": 1,
+              "source": "Synthetic preview example \u2014 not a real charge"
+            }
+          ],
+          "cost_usd": 0.0184,
+          "coverage": {
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 1,
+            "cost_usd": 1,
+            "input_tokens": 1,
+            "output_tokens": 1,
+            "reasoning_output_tokens": 1,
+            "total_tokens": 1
+          },
+          "input_tokens": 12400,
+          "output_tokens": 2800,
+          "platform": "opencode",
+          "reasoning_output_tokens": 600,
+          "reports": 1,
+          "session_id": "demo-opencode",
+          "total_tokens": 15200
+        }
+      ],
+      "cost_basis": "runtime_estimate",
+      "currency": "USD",
+      "session_scope": "visible_agents",
+      "synthetic": true,
+      "totals": {
+        "cache_write_tokens": null,
+        "cached_input_tokens": 11200,
+        "cost_sources": [
+          {
+            "cost_usd": 0.0184,
+            "reports": 1,
+            "source": "Synthetic preview example \u2014 not a real charge"
+          }
+        ],
+        "cost_usd": 0.0184,
+        "coverage": {
+          "cache_write_tokens": 0,
+          "cached_input_tokens": 2,
+          "cost_usd": 1,
+          "input_tokens": 2,
+          "output_tokens": 3,
+          "reasoning_output_tokens": 2,
+          "total_tokens": 2
+        },
+        "input_tokens": 22000,
+        "output_tokens": 5800,
+        "reasoning_output_tokens": 1000,
+        "reports": 3,
+        "total_tokens": 26700
+      }
+    }
+  },
+  "synthetic": true,
+  "version": 1
+}

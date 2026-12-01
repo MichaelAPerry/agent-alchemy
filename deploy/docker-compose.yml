@@ -1,0 +1,27 @@
+# Agent Alchemy. Stock Python image, no build and no dependencies.
+# Host networking keeps the server's loopback-only bind and Host checks intact,
+# so nothing is exposed to the LAN.
+services:
+  agent-office:
+    image: python:3.12-alpine
+    container_name: agent-office
+    restart: unless-stopped
+    network_mode: host
+    user: "1000:1000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      HERMES_HOME: /state
+      PYTHONDONTWRITEBYTECODE: "1"
+    tmpfs: [/tmp]
+    volumes:
+      - ..:/app:ro
+      - ${HOME}/.hermes:/state
+    working_dir: /app
+    command: ["python3", "run.py", "--port", "8113"]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8113/state"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

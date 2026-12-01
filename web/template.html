@@ -1,0 +1,1723 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Agent Alchemy — Local agent status and usage</title>
+    <meta
+      name="description"
+      content="A local dashboard for Hermes, OpenCode, Claude Code, and Codex. Inspect observed agent activity, reported usage, and saved history in a customizable pixel office."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#171e28" />
+    <meta
+      property="og:title"
+      content="Agent Alchemy — Local agent status and usage"
+    />
+    <meta
+      property="og:description"
+      content="An open-source pixel office for real coding sessions. Runs locally. No account or build step."
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/geist-latin-variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/aquarium.css" />
+    <link rel="stylesheet" href="css/arcade.css" />
+    <link rel="stylesheet" href="css/task-runner.css" />
+    <link rel="stylesheet" href="css/handoff.css" />
+    <link rel="stylesheet" href="css/quick-nav.css" />
+    <link rel="stylesheet" href="css/prompt-library.css" />
+    <link rel="stylesheet" href="css/studio.css" />
+    <link rel="stylesheet" href="css/studio-tools.css" />
+    <link rel="icon" href="assets/office.svg" />
+  </head>
+  <body>
+    <div id="wrap">
+      <header id="hdr">
+        <div class="brand">
+          <img id="workspace-mark" src="assets/office.svg" alt="" width="40" height="40" />
+          <div>
+            <h1><span id="workspace-name">Agent Alchemy</span><span class="edition">LOCAL WORKSPACE</span></h1>
+            <span class="tagline">Agent status, usage, and activity.</span>
+          </div>
+        </div>
+        <div class="connection">
+          <span id="connection-dot"></span
+          ><span id="connection">Connecting</span
+          ><span id="mode" hidden>DEMO</span>
+        </div>
+        <div class="rankbox">
+          <span id="rank">Intern · 0 XP</span
+          ><span id="xpbar"><span id="xpfill"></span></span>
+        </div>
+        <a
+          class="repo-link"
+          href="https://github.com/MichaelAPerry/agent-alchemy"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Agent Alchemy on GitHub"
+          >GitHub ↗</a
+        >
+      </header>
+      <nav id="toolbar" aria-label="Office controls">
+        <div class="cluster">
+          <button
+            class="btn"
+            id="floorbtn"
+            data-sheet="sheet-floor"
+            aria-expanded="false"
+          >
+            Agents <span id="agent-total">0</span>
+          </button>
+          <button
+            class="btn"
+            id="tasksbtn"
+            data-sheet="sheet-tasks"
+            aria-expanded="false"
+          >
+            Tasks
+          </button>
+          <button
+            class="btn"
+            id="eventsbtn"
+            data-sheet="sheet-events"
+            aria-expanded="false"
+          >
+            Activity
+          </button>
+          <button
+            class="btn"
+            id="achbtn"
+            data-sheet="sheet-unlocks"
+            aria-expanded="false"
+          >
+            The Great Work
+          </button>
+          <button
+            class="btn"
+            id="settingsbtn"
+            data-sheet="sheet-settings"
+            aria-expanded="false"
+          >
+            Customize
+          </button>
+        </div>
+        <div class="cluster secondary">
+          <label class="sr-only" for="filterbtn">Floor runtime</label
+          ><select
+            id="filterbtn"
+            class="btn"
+            aria-label="Floor runtime"
+            title="Filter the office floor. Agents has separate filters; Tasks includes all runtimes."
+          >
+            <option value="every">All runtimes</option>
+            <option value="hermes">Hermes</option>
+            <option value="claude">Claude Code</option>
+            <option value="codex">Codex</option>
+            <option value="gemini">Gemini CLI</option>
+            <option value="opencode">OpenCode</option>
+            <option value="telegram">Telegram</option>
+            <option value="cli">CLI</option>
+          </select>
+          <button class="btn" id="themeNextbtn" title="Change theme (T)">
+            Plum
+          </button>
+          <button
+            class="btn"
+            id="sound"
+            aria-pressed="false"
+            title="Notification sounds"
+          >
+            Sound off
+          </button>
+          <button
+            class="btn"
+            id="helpbtn"
+            data-sheet="sheet-legend"
+            aria-expanded="false"
+            aria-label="Help and shortcuts"
+          >
+            ?
+          </button>
+        </div>
+      </nav>
+      <aside
+        id="attention"
+        class="attention"
+        role="status"
+        aria-live="polite"
+        hidden
+      >
+        <div class="attention-copy">
+          <strong id="attention-title"></strong>
+          <p id="attention-detail"></p>
+        </div>
+        <div class="cluster">
+          <button class="btn" id="attention-inspect">Inspect agent</button
+          ><button
+            class="btn"
+            id="attention-dismiss"
+            aria-label="Dismiss attention notice"
+          >
+            Dismiss
+          </button>
+        </div>
+      </aside>
+      <div id="notice-slot"></div>
+      <main id="workspace">
+        <div class="scene-heading">
+          <div>
+            <span class="eyebrow" id="room-eyebrow">THE WORKSPACE</span>
+            <h2 id="room-name">The studio</h2>
+          </div>
+          <div id="summary">
+            <span id="count">Connecting…</span
+            ><button class="btn" id="waiting-count" hidden></button>
+            <button class="btn" id="quick-nav-open" aria-haspopup="dialog">
+              Find…
+            </button>
+            <button class="btn" id="budget-alert" hidden>Usage alert</button>
+            <button class="btn" id="guard-alert" hidden>Guard rail</button>
+            <button class="btn" id="health-alert" hidden>Check observer</button>
+          </div>
+        </div>
+        <div id="stage">
+          <canvas
+            id="c"
+            tabindex="0"
+            aria-label="Live pixel office. Select an agent to inspect its activity. Use the Agents button for a keyboard-accessible list."
+            >Use the Agents menu for an accessible list of every session and its
+            activity.</canvas
+          >
+        </div>
+        <div id="empty-state" hidden>
+          <h3>The office is ready.</h3>
+          <p>Start a connected agent to bring the room to life.</p>
+          <button class="btn" id="empty-connect" data-sheet="sheet-setup">
+            Connect your first agent
+          </button>
+          <button class="btn" id="empty-show-all" hidden>
+            Show all runtimes
+          </button>
+        </div>
+        <p id="furniture-status" class="h" role="status" hidden></p>
+        <div id="edit-hint" hidden>
+          <span id="edit-message" role="status">Choose free floor space.</span>
+          <button class="btn" id="arrange-furniture">Move</button>
+          <label id="furniture-picker-label">
+            Custom prop
+            <select class="txt" id="furniture-picker">
+              <option value="">Choose a prop…</option>
+            </select>
+          </label>
+          <button class="btn" id="delete-furniture" disabled>Remove</button>
+          <button class="btn" id="undo-furniture" disabled>Undo</button>
+          <button class="btn" id="redo-furniture" disabled>Redo</button>
+          <button class="btn" id="catalog-furniture">Props</button>
+          <button class="btn" id="finish-furniture">Done</button>
+        </div>
+        <div class="scene-controls">
+          <span class="hint" id="scene-hint"
+            >Click an agent to see what’s happening.</span
+          >
+          <div class="cluster">
+            <button
+              class="btn"
+              id="room-view-toggle"
+              aria-pressed="false"
+              title="Expand the room and simplify the HUD (V)"
+            >
+              Room view
+            </button>
+            <button class="btn" id="arcade-open">Arcade</button>
+            <button class="btn" id="room-lights" aria-pressed="true">
+              Lights on
+            </button>
+            <button class="btn" id="zoom-out" aria-label="Zoom out">−</button
+            ><button class="btn" id="zoom-fit">Fit</button
+            ><button class="btn" id="zoom-in" aria-label="Zoom in">+</button
+            ><button class="btn" id="pausebtn" aria-pressed="false">
+              Pause motion</button
+            ><button class="btn" id="capturebtn">Snapshot ↓</button>
+          </div>
+        </div>
+      </main>
+      <footer>
+        <span class="live-label">● ACTIVITY</span
+        ><span id="latest-event">Waiting for a session…</span
+        ><span class="footer-note" id="footer-mode">Local · Observer only</span>
+      </footer>
+    </div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <p
+      id="settings-save-notice"
+      class="settings-warning"
+      role="status"
+      hidden
+    ></p>
+    <div id="backdrop" hidden></div>
+    <section
+      class="sheet"
+      id="sheet-floor"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Agents"
+      hidden
+    >
+      <h2>On the floor</h2>
+      <p class="h" id="roster-description">
+        Needs input first. Select a session.
+      </p>
+      <input
+        class="txt"
+        id="trackSearch"
+        type="search"
+        placeholder="Find an agent, tool or status…"
+        aria-label="Filter agents"
+      />
+      <div class="roster-toolbar">
+        <label class="sr-only" for="roster-runtime">Agent runtime</label>
+        <select
+          id="roster-runtime"
+          class="txt"
+          aria-label="Agent runtime"
+        ></select>
+        <button id="roster-reset" class="btn" type="button" disabled>
+          Clear filters
+        </button>
+      </div>
+      <div
+        id="roster-filters"
+        class="seg"
+        role="group"
+        aria-label="Agent status"
+      >
+        <button type="button" data-roster-status="all" aria-pressed="true">
+          All
+        </button>
+        <button type="button" data-roster-status="waiting" aria-pressed="false">
+          Needs input
+        </button>
+        <button type="button" data-roster-status="active" aria-pressed="false">
+          Active
+        </button>
+        <button type="button" data-roster-status="idle" aria-pressed="false">
+          Idle
+        </button>
+        <button type="button" data-roster-status="ended" aria-pressed="false">
+          Ended
+        </button>
+      </div>
+      <p id="roster-summary" class="h" role="status"></p>
+      <div id="roster"></div>
+      <div class="panel-heading">
+        <h3>Reported usage</h3>
+        <span class="eyebrow">FROM YOUR RUNTIMES</span>
+      </div>
+      <p class="h usage-scope">
+        All recorded runtimes; not narrowed by the agent filters.
+      </p>
+      <div id="usagebox"></div>
+      <p class="waiting-note" id="budget-warning" role="status" hidden></p>
+      <details class="usage-breakdown">
+        <summary>Usage by model and runtime</summary>
+        <div id="usage-breakdown"></div>
+      </details>
+      <h3>Observed activity</h3>
+      <div id="statbox"></div>
+      <button class="btn" id="exportTrack">Export CSV ↓</button>
+    </section>
+    <section
+      class="sheet"
+      id="sheet-tasks"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Tasks"
+      hidden
+    >
+      <h2>Work in progress</h2>
+      <p class="h" id="task-description">
+        Observed session activity. Assign and approve work in your agent’s own
+        terminal.
+      </p>
+      <div id="task-tabs" class="seg" role="group" aria-label="Task view">
+        <button data-task-view="activity" aria-pressed="true">
+          Session activity
+        </button>
+        <button data-task-view="reported" aria-pressed="false">
+          Reported tasks
+        </button>
+        <button data-task-view="draft" aria-pressed="false">
+          Draft prompt
+        </button>
+        <button data-task-view="local-runs" aria-pressed="false">
+          Local runs
+        </button>
+        <button data-task-view="handoff" aria-pressed="false">
+          Session handoff
+        </button>
+      </div>
+      <div id="taskboard"></div>
+      <div id="reported-taskboard" hidden></div>
+      <section
+        id="task-draft"
+        class="task-draft"
+        aria-labelledby="task-draft-heading"
+        hidden
+      >
+        <h3 id="task-draft-heading">Prepare the next handoff</h3>
+        <p class="h">
+          Write a task brief here, then copy it into your chosen agent. This
+          panel does not run commands, submit prompts, or grant approvals.
+        </p>
+        <label for="task-draft-runtime" class="setting-label"
+          >Draft destination</label
+        >
+        <select id="task-draft-runtime" class="txt">
+          <option value="opencode">OpenCode</option>
+          <option value="claude">Claude Code</option>
+          <option value="codex">Codex</option>
+          <option value="hermes">Hermes</option>
+          <option value="gemini">Gemini CLI</option>
+          <option value="openclaw">OpenClaw</option>
+          <option value="other">another runtime</option>
+        </select>
+        <p id="task-draft-destination" class="h"></p>
+        <label for="task-draft-text" class="setting-label">Task brief</label>
+        <textarea
+          id="task-draft-text"
+          class="txt"
+          rows="12"
+          maxlength="8192"
+          spellcheck="true"
+          placeholder="Describe the goal, constraints, and how the result should be verified."
+          aria-describedby="task-draft-count task-draft-privacy"
+        ></textarea>
+        <p id="task-draft-count" class="h"></p>
+        <div class="cluster task-draft-actions">
+          <button type="button" id="task-draft-template" class="btn">
+            Append task template
+          </button>
+          <button type="button" id="task-draft-copy" class="btn" disabled>
+            Copy for OpenCode
+          </button>
+          <button type="button" id="task-draft-export" class="btn" disabled>
+            Export text
+          </button>
+          <button type="button" id="task-draft-run" class="btn" disabled>
+            Use for local run
+          </button>
+        </div>
+        <label class="task-draft-remember"
+          ><input type="checkbox" id="task-draft-remember" /> Remember this
+          draft in this tab</label
+        >
+        <p id="task-draft-privacy" class="h">
+          Off by default. Remembered text stays in this tab's browser storage,
+          separate from XP, usage and event history. Do not put secrets in a
+          task brief.
+        </p>
+        <p
+          id="task-draft-status"
+          class="h"
+          role="status"
+          aria-live="polite"
+        ></p>
+      </section>
+      <section
+        id="task-runs"
+        class="task-runner"
+        aria-labelledby="task-run-heading"
+        hidden
+      >
+        <h3 id="task-run-heading">Run a task in a local CLI</h3>
+        <p
+          id="task-run-capability"
+          class="h"
+          role="status"
+          aria-live="polite"
+        ></p>
+        <div class="task-run-tools">
+          <button id="task-run-refresh" class="btn" type="button" disabled>
+            Refresh CLIs
+          </button>
+          <span class="h"
+            >Check for CLIs installed or removed since startup.</span
+          >
+        </div>
+        <div id="task-run-enable" class="task-run-enable" hidden>
+          <strong>Enable local runs when starting Agent Alchemy</strong>
+          <code
+            >python3 run.py --enable-task-runner --workspace
+            /absolute/path/to/project</code
+          >
+        </div>
+        <div class="task-runner-grid">
+          <form id="task-run-form" class="task-run-form">
+            <label for="task-run-workspace" class="setting-label">Project</label
+            ><select id="task-run-workspace" class="txt"></select>
+            <label for="task-run-runtime" class="setting-label">CLI</label
+            ><select id="task-run-runtime" class="txt"></select>
+            <label for="task-run-mode" class="setting-label">Mode</label
+            ><select id="task-run-mode" class="txt"></select>
+            <label for="task-run-prompt" class="setting-label"
+              >Exact prompt</label
+            ><textarea
+              id="task-run-prompt"
+              class="txt"
+              rows="10"
+              spellcheck="true"
+              placeholder="Describe one concrete task and how the CLI should verify it."
+              aria-describedby="task-run-count task-run-disclosure task-run-form-status"
+            ></textarea>
+            <output
+              id="task-run-count"
+              class="h"
+              for="task-run-prompt"
+            ></output>
+            <label class="task-run-check">
+              <input id="task-run-remember" type="checkbox" />
+              Keep this draft in this tab
+            </label>
+            <p id="task-run-draft-status" class="h" role="status">
+              Optional. Retains the exact prompt across reloads until cleared;
+              never starts a run automatically.
+            </p>
+            <button id="task-run-clear-draft" class="btn" type="button">
+              Clear draft
+            </button>
+            <button id="task-run-new-draft" class="btn" type="button" hidden>
+              Review as a new run
+            </button>
+            <button id="task-run-submit" class="btn" type="submit" disabled>
+              Run task
+            </button>
+            <p
+              id="task-run-form-status"
+              class="h"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </form>
+          <section
+            class="task-run-history"
+            aria-labelledby="task-run-history-heading"
+          >
+            <h3 id="task-run-history-heading">This server session</h3>
+            <p class="h">
+              Runs are held in memory and disappear when the server restarts.
+            </p>
+            <div class="task-run-filters">
+              <label for="task-run-search" class="setting-label"
+                >Search local runs</label
+              >
+              <input
+                id="task-run-search"
+                class="txt"
+                type="search"
+                placeholder="Project, CLI, or prompt"
+              />
+              <label for="task-run-filter" class="setting-label"
+                >Run status</label
+              >
+              <select id="task-run-filter" class="txt">
+                <option value="all">All statuses</option>
+                <option value="running">Running</option>
+                <option value="succeeded">Finished</option>
+                <option value="failed">Failed</option>
+                <option value="cancelled">Cancelled</option>
+                <option value="interrupted">Interrupted</option>
+              </select>
+              <button id="task-run-clear" class="btn" type="button">
+                Clear filters
+              </button>
+            </div>
+            <p
+              id="task-run-results"
+              class="h"
+              role="status"
+              aria-live="polite"
+            ></p>
+            <div id="task-run-list" class="task-run-list"></div>
+          </section>
+        </div>
+        <p id="task-run-disclosure" class="h">
+          Uses the selected CLI’s own account, configuration, and existing
+          permissions; requests needing new approval are denied. Agent Alchemy
+          provides no models or APIs.
+        </p>
+        <section id="task-run-detail" class="task-run-detail" hidden>
+          <h3 id="task-run-detail-title">Run output</h3>
+          <p id="task-run-detail-meta" class="h"></p>
+          <div
+            class="task-run-reading"
+            role="group"
+            aria-label="Output display"
+          >
+            <label for="task-run-output-size" class="setting-label"
+              >Text size</label
+            >
+            <select id="task-run-output-size" class="txt">
+              <option value="small">Small</option>
+              <option value="medium" selected>Medium</option>
+              <option value="large">Large</option>
+            </select>
+            <label class="task-run-check">
+              <input id="task-run-wrap" type="checkbox" checked /> Wrap lines
+            </label>
+          </div>
+          <p id="task-run-reading-status" class="h" role="status" hidden></p>
+          <pre id="task-run-output" class="task-run-output" tabindex="0"></pre>
+          <div class="cluster">
+            <button id="task-run-cancel" class="btn" type="button">
+              Cancel run
+            </button>
+            <button id="task-run-copy" class="btn" type="button">
+              Copy output
+            </button>
+            <button id="task-run-reuse" class="btn" type="button">
+              Reuse prompt
+            </button>
+            <button id="task-run-download" class="btn" type="button" disabled>
+              Download run
+            </button>
+          </div>
+          <p
+            id="task-run-detail-status"
+            class="h"
+            role="status"
+            aria-live="polite"
+          ></p>
+        </section>
+      </section>
+      <section
+        id="session-handoff"
+        class="handoff"
+        aria-labelledby="handoff-heading"
+        hidden
+      >
+        <h3 id="handoff-heading">
+          Send a prompt to an existing OpenCode session
+        </h3>
+        <p
+          id="handoff-capability"
+          class="h"
+          role="status"
+          aria-live="polite"
+        ></p>
+        <div id="handoff-enable" class="handoff-enable" hidden>
+          <strong>Enable session handoff when starting Agent Alchemy</strong>
+          <code>python3 run.py --enable-opencode-handoff</code>
+        </div>
+
+        <div id="handoff-paired" class="handoff-card" hidden>
+          <h4>Paired destination</h4>
+          <p class="h">
+            Reviewed loopback OpenCode server. Before every send the adapter
+            re-checks that this exact server, runtime version, session and
+            project still match.
+          </p>
+          <dl class="handoff-pairing-fields">
+            <dt>Server</dt>
+            <dd id="handoff-pair-server"></dd>
+            <dt>Session</dt>
+            <dd id="handoff-pair-session"></dd>
+            <dt>Project</dt>
+            <dd id="handoff-pair-project"></dd>
+            <dt>Runtime version</dt>
+            <dd id="handoff-pair-version"></dd>
+            <dt>Paired</dt>
+            <dd id="handoff-pair-at"></dd>
+          </dl>
+          <div class="cluster">
+            <button id="handoff-change" class="btn" type="button">
+              Change destination
+            </button>
+            <button id="handoff-unpair" class="btn" type="button">
+              Unpair
+            </button>
+          </div>
+        </div>
+
+        <form id="handoff-form" class="handoff-form" hidden>
+          <h4>Review and pair a destination</h4>
+          <p class="h">
+            Only an explicit paste of your reviewed server, session and project
+            pairs a destination. The adapter verifies the runtime is healthy and
+            the session really belongs to that project before it allows any
+            send.
+          </p>
+          <label for="handoff-server-url" class="setting-label"
+            >OpenCode server</label
+          >
+          <input
+            id="handoff-server-url"
+            class="txt"
+            type="url"
+            inputmode="url"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="http://127.0.0.1:4096"
+          />
+          <label for="handoff-session-id" class="setting-label"
+            >Session ID</label
+          >
+          <input
+            id="handoff-session-id"
+            class="txt"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="ses_… from your running OpenCode session"
+          />
+          <label for="handoff-project" class="setting-label"
+            >Project directory you reviewed</label
+          >
+          <input
+            id="handoff-project"
+            class="txt"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="C:/absolute/path/to/project"
+          />
+          <div class="cluster">
+            <button id="handoff-pair-submit" class="btn" type="submit">
+              Review &amp; pair
+            </button>
+            <button id="handoff-pair-cancel" class="btn" type="button" hidden>
+              Cancel
+            </button>
+          </div>
+          <p
+            id="handoff-pair-status"
+            class="h"
+            role="status"
+            aria-live="polite"
+          ></p>
+        </form>
+
+        <form id="handoff-send" class="handoff-send" hidden>
+          <h4>Exact prompt for the paired session</h4>
+          <p class="h" id="handoff-send-disclosure">
+            Only the Send button dispatches the exact text below. Furniture
+            clicks, labels, logs and model output never submit a prompt, and the
+            office never answers permission or question requests.
+          </p>
+          <label for="handoff-prompt" class="setting-label">Exact prompt</label>
+          <textarea
+            id="handoff-prompt"
+            class="txt"
+            rows="10"
+            spellcheck="true"
+            aria-describedby="handoff-count handoff-send-status"
+            placeholder="Describe one concrete task and how its result should be verified."
+          ></textarea>
+          <output id="handoff-count" class="h" for="handoff-prompt"></output>
+          <label class="handoff-remember">
+            <input id="handoff-remember" type="checkbox" />
+            Keep this draft and destination in this tab
+          </label>
+          <p id="handoff-draft-status" class="h" role="status">
+            Optional. Retains the exact prompt across reloads until cleared;
+            never starts a send automatically.
+          </p>
+          <div class="cluster">
+            <button id="handoff-clear-draft" class="btn" type="button">
+              Clear draft
+            </button>
+            <button id="handoff-send-submit" class="btn" type="submit" disabled>
+              Send to paired session
+            </button>
+          </div>
+          <p
+            id="handoff-send-status"
+            class="h"
+            role="status"
+            aria-live="polite"
+          ></p>
+        </form>
+
+        <section
+          class="handoff-history"
+          aria-labelledby="handoff-history-heading"
+        >
+          <h3 id="handoff-history-heading">Durable receipts</h3>
+          <p class="h">
+            Receipts are written before dispatch and survive office restarts.
+            Refresh reconciles one receipt against the runtime's history; Cancel
+            requests an acknowledged abort.
+          </p>
+          <div class="handoff-history-tools">
+            <label for="handoff-search" class="setting-label"
+              >Search receipts</label
+            >
+            <input
+              id="handoff-search"
+              class="txt"
+              type="search"
+              placeholder="Prompt, session, or project"
+            />
+            <label for="handoff-filter" class="setting-label">State</label>
+            <select id="handoff-filter" class="txt">
+              <option value="all">All states</option>
+            </select>
+            <button id="handoff-clear" class="btn" type="button">
+              Clear filters
+            </button>
+          </div>
+          <p
+            id="handoff-results"
+            class="h"
+            role="status"
+            aria-live="polite"
+          ></p>
+          <div id="handoff-list" class="handoff-list"></div>
+        </section>
+      </section>
+    </section>
+    <section
+      class="sheet"
+      id="sheet-events"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Activity"
+      hidden
+    >
+      <h2>Activity stream</h2>
+      <p class="h">
+        Follow the live stream or search the event history kept on this
+        computer.
+      </p>
+      <div class="seg" id="event-tabs" role="group" aria-label="Activity view">
+        <button data-event-view="latest" aria-pressed="true">
+          Live · latest 30</button
+        ><button data-event-view="history" aria-pressed="false">
+          Saved history
+        </button>
+      </div>
+      <div class="history-tools">
+        <label for="event-runtime" class="sr-only"
+          >Filter activity runtime</label
+        ><select id="event-runtime" class="txt">
+          <option value="every">All runtimes</option>
+          <option value="hermes">Hermes</option>
+          <option value="claude">Claude Code</option>
+          <option value="codex">Codex</option>
+          <option value="gemini">Gemini CLI</option>
+          <option value="opencode">OpenCode</option>
+          <option value="telegram">Telegram</option>
+          <option value="cli">CLI</option></select
+        ><button class="btn" id="refresh-history">Refresh history</button>
+      </div>
+      <input
+        class="txt"
+        id="eventSearch"
+        type="search"
+        placeholder="Search events…"
+        aria-label="Search events"
+      />
+      <p id="history-status" class="h" role="status"></p>
+      <button class="btn" id="clear-session-filter" hidden>
+        Show all activity
+      </button>
+      <div id="eventbox"></div>
+      <button class="btn" id="history-more" hidden>Show 100 more</button>
+      <div class="cluster history-export-actions">
+        <button
+          class="btn"
+          id="export-filtered-history"
+          type="button"
+          hidden
+          title="Download all saved events matching the current search, runtime, and session filters, including additional pages"
+        >
+          Export matching ↓
+        </button>
+        <button
+          class="btn"
+          id="export-history"
+          type="button"
+          title="Download all loaded saved events, including sessions hidden by the current filters"
+        >
+          Export all saved ↓
+        </button>
+      </div>
+    </section>
+    <section
+      class="sheet"
+      id="sheet-unlocks"
+      role="dialog"
+      aria-modal="true"
+      aria-label="The Great Work"
+      hidden
+    >
+      <h2>The Great Work</h2>
+      <details>
+        <summary id="spirit-summary">Spirit collection</summary>
+        <p class="h">
+          The first tool of each working draws one spirit. Rare aspects have a 1
+          in 5 chance, or a guaranteed draw with a seal. Repeat encounters count
+          toward your collection.
+        </p>
+        <ul id="spirit-list"></ul>
+        <button
+          class="btn"
+          id="open-bestiary"
+          type="button"
+          data-sheet="sheet-bestiary"
+        >
+          Open Bestiary
+        </button>
+      </details>
+      <p class="h" id="badge-summary"></p>
+      <input
+        class="txt"
+        id="badgeSearch"
+        type="search"
+        placeholder="Find a working or chamber reward…"
+        aria-label="Search workings"
+      />
+      <div class="seg" id="badge-tabs">
+        <button data-filter="all" aria-pressed="true">All</button
+        ><button data-filter="earned" aria-pressed="false">Earned</button
+        ><button data-filter="next" aria-pressed="false">Up next</button>
+        <button data-filter="rewards" aria-pressed="false">Room rewards</button>
+      </div>
+      <div class="grid" id="achgrid"></div>
+    </section>
+    <section
+      class="sheet"
+      id="sheet-bestiary"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Bestiary"
+      hidden
+    >
+      <h2>Bestiary</h2>
+      <p class="h" id="bestiary-summary" role="status"></p>
+      <p class="h" id="bestiary-stats"></p>
+      <div
+        class="progress-track"
+        id="bestiary-progress-track"
+        role="progressbar"
+        aria-label="Bestiary progress"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+      >
+        <i id="bestiary-progress-fill"></i>
+      </div>
+      <h3>Recent bindings</h3>
+      <p class="h" id="bestiary-log-empty" hidden>No bindings recorded yet.</p>
+      <ol class="bestiary-log" id="bestiary-log"></ol>
+      <h3>Collection</h3>
+      <input
+        class="txt"
+        id="bestiary-search"
+        type="search"
+        placeholder="Find a spirit by name…"
+        aria-label="Search spirits"
+      />
+      <div
+        class="seg"
+        id="bestiary-filters"
+        role="group"
+        aria-label="Bestiary filters"
+      >
+        <button type="button" data-bestiary-filter="all" aria-pressed="true">
+          All</button
+        ><button
+          type="button"
+          data-bestiary-filter="found"
+          aria-pressed="false"
+        >
+          Found</button
+        ><button
+          type="button"
+          data-bestiary-filter="missing"
+          aria-pressed="false"
+        >
+          Missing</button
+        ><button type="button" data-bestiary-filter="rare" aria-pressed="false">
+          Rare</button
+        ><button
+          type="button"
+          data-bestiary-filter="Angelic"
+          aria-pressed="false"
+        >
+          Angelic</button
+        ><button
+          type="button"
+          data-bestiary-filter="Infernal"
+          aria-pressed="false"
+        >
+          Infernal
+        </button>
+      </div>
+      <p class="h" id="bestiary-filter-status" role="status"></p>
+      <div class="bestiary-grid" id="bestiary-grid"></div>
+    </section>
+    <section
+      class="sheet"
+      id="sheet-settings"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Customize"
+      hidden
+    >
+      <h2>Make yourself at home</h2>
+      <p class="h">
+        Name your office, arrange the room, and decide how much activity to
+        keep.
+      </p>
+      <section class="settings-section" aria-labelledby="identity-heading">
+        <h3 id="identity-heading">Office name</h3>
+        <form id="room-name-form" class="name-form">
+          <label class="sr-only" for="room-name-input">Office name</label
+          ><input
+            class="txt"
+            id="room-name-input"
+            maxlength="48"
+            placeholder="Use the layout name"
+            autocomplete="off"
+          /><button class="btn" id="room-name-save" type="submit">
+            Save name
+          </button>
+        </form>
+        <p class="h">Leave blank to use the selected layout’s name.</p>
+      </section>
+      <h3>Layout &amp; atmosphere</h3>
+      <label class="room-view-setting"
+        ><input type="checkbox" id="room-view-choice" /> Use room view</label
+      >
+      <p class="h">
+        Expand the room with a compact HUD. Saved in this browser. V toggles it;
+        Escape exits after closing panels or finishing furniture edits.
+      </p>
+      <div id="layoutbox"></div>
+      <div id="settingsbox"></div>
+      <section class="settings-section" aria-labelledby="saved-choices-heading">
+        <h3 id="saved-choices-heading">Saved desk &amp; character choices</h3>
+        <p class="h" id="agent-preferences-count"></p>
+        <p class="h">
+          Release choices for sessions that have left the office. Active
+          sessions keep their preferences, including sessions outside the
+          current runtime view.
+        </p>
+        <button class="btn" id="clear-inactive-preferences" type="button">
+          Clear inactive choices
+        </button>
+        <p class="h" id="agent-preferences-reset-status" role="status"></p>
+      </section>
+      <h3>Place furniture</h3>
+      <p class="h">
+        Choose a prop, then click a free area on the floor. Up to 24 custom
+        props.
+      </p>
+      <div class="furniture-filters">
+        <label>
+          Find a prop
+          <input
+            class="txt"
+            id="furniture-search"
+            type="search"
+            maxlength="100"
+            placeholder="Name or prop ID"
+            aria-controls="furniture-tools"
+          />
+        </label>
+        <label>
+          Show
+          <select
+            class="txt"
+            id="furniture-availability"
+            aria-controls="furniture-tools"
+          >
+            <option value="all">All props</option>
+            <option value="available">Available now</option>
+          </select>
+        </label>
+        <button class="btn" id="clear-furniture-filters" hidden>
+          Clear filters
+        </button>
+      </div>
+      <p class="h" id="furniture-results" role="status"></p>
+      <div id="furniture-tools" aria-label="Furniture catalog"></div>
+      <button class="btn" id="edit-furniture">Arrange custom furniture</button>
+      <button class="btn" id="clear-furniture">Clear custom furniture</button>
+      <h3>Room interactions</h3>
+      <div
+        id="room-actions"
+        class="cluster"
+        aria-label="Room interactions"
+      ></div>
+      <form id="pet-name-form" class="settings-section">
+        <h3>Pet names</h3>
+        <label for="pet-cat1-name" class="setting-label">Orange cat</label
+        ><input
+          id="pet-cat1-name"
+          class="txt"
+          maxlength="32"
+          placeholder="Claudio"
+          autocomplete="off"
+        /><label for="pet-cat2-name" class="setting-label">Black cat</label
+        ><input
+          id="pet-cat2-name"
+          class="txt"
+          maxlength="32"
+          placeholder="Gitcat"
+          autocomplete="off"
+        /><button class="btn" type="submit">Save pet names</button>
+        <p class="h">Names appear when you pet a cat.</p>
+      </form>
+      <form id="sound-prefs-form" class="settings-section">
+        <h3 id="sound-prefs-heading">Notification sounds</h3>
+        <p class="h">
+          The Sound button in the header mutes every office sound. Leave it on
+          and pick which kinds still chime below.
+        </p>
+        <label class="setting-label">
+          <input
+            type="checkbox"
+            id="sound-needs-input"
+            data-sound-pref="sound_needs_input"
+          />
+          Needs input
+        </label>
+        <label class="setting-label">
+          <input
+            type="checkbox"
+            id="sound-error"
+            data-sound-pref="sound_error"
+          />
+          Errors
+        </label>
+        <label class="setting-label">
+          <input
+            type="checkbox"
+            id="sound-reward"
+            data-sound-pref="sound_reward"
+          />
+          Workings and chamber rewards
+        </label>
+      </form>
+      <section class="settings-section" aria-labelledby="recap-heading">
+        <h3 id="recap-heading">Activity recap</h3>
+        <p class="h" id="recap-scope">
+          Filters the latest 30 events, not the full saved history. Older events
+          are in Activity. Requests here may already be answered; use Needs
+          input for requests waiting now.
+        </p>
+        <fieldset id="recap-controls" class="recap-controls">
+          <legend class="sr">Recap range</legend>
+          <label class="setting-label">
+            <input type="radio" name="recap-range" value="today" />
+            Today
+          </label>
+          <label class="setting-label">
+            <input type="radio" name="recap-range" value="since_review" />
+            Since last review
+          </label>
+        </fieldset>
+        <button class="btn" id="recap-mark-reviewed" type="button">
+          Mark reviewed
+        </button>
+        <button
+          class="btn"
+          id="recap-open-activity"
+          data-sheet="sheet-events"
+          type="button"
+        >
+          View activity
+        </button>
+        <p class="h" id="recap-last-reviewed" role="status"></p>
+        <p class="h" id="recap-status" role="status"></p>
+        <dl id="recap-summary" class="recap-summary" aria-live="polite"></dl>
+        <ol id="recap-events" class="recap-events"></ol>
+      </section>
+      <section class="settings-section" aria-labelledby="retention-heading">
+        <h3 id="retention-heading">History &amp; storage</h3>
+        <p class="h">
+          Keep the most recent events within the size, count and age limits.
+          These limits do not remove XP, reported usage, or unanswered requests.
+        </p>
+        <div id="history-settings"></div>
+        <p class="h" id="tracking-status"></p>
+        <p class="h">
+          The database also stores live sessions and usage totals, outside the
+          event history limit.
+        </p>
+        <details id="storage-diagnostics" class="storage-diagnostics">
+          <summary>Observer storage details</summary>
+          <p class="h" id="retention-paused" role="status" hidden>
+            Automatic history pruning is paused until settings can be read.
+          </p>
+          <dl id="storage-measurements"></dl>
+          <p class="h" id="storage-measurement-errors" role="status" hidden></p>
+          <p class="h">
+            Retention limits apply to raw event history. The database also keeps
+            usage correction records and live state. Inbox totals already
+            include processed files awaiting cleanup and temporary publications;
+            these rows are not additive.
+          </p>
+          <p class="h">
+            Unprocessed events and temporary publications are kept for safe
+            retry. Legacy logs are read without truncation. A settings change
+            does not remove those files.
+          </p>
+        </details>
+        <button class="btn danger" id="clear-history">
+          Clear saved history
+        </button>
+        <p id="storage-status" class="h" role="status"></p>
+      </section>
+      <h3>Your setup</h3>
+      <form id="budget-form" class="settings-section">
+        <h3>Usage alert</h3>
+        <label for="budget-input" class="setting-label"
+          >Runtime cost threshold · USD</label
+        >
+        <div class="name-form">
+          <input
+            id="budget-input"
+            class="txt"
+            type="number"
+            min="0"
+            max="1000000000"
+            step="0.01"
+            value="0"
+          /><button class="btn" type="submit">Save alert</button>
+        </div>
+        <p class="h">
+          0 turns this off. The alert uses reported runtime cost estimates;
+          missing reports and actual billing may differ.
+        </p>
+      </form>
+      <button class="btn" data-sheet="sheet-setup">Connection guide</button>
+      <div class="cluster">
+        <button class="btn" id="export-settings">Export layout ↓</button
+        ><label class="btn"
+          >Import layout
+          <input
+            id="import-settings"
+            type="file"
+            accept="application/json,.json"
+            class="sr-only"
+        /></label>
+      </div>
+      <p id="save-status" class="h" role="status"></p>
+      <h3>Start fresh</h3>
+      <p class="h">
+        Reset clears XP, earned badges, reported usage and event history. Your
+        room settings stay.
+      </p>
+      <button class="btn danger" id="resetbtn">Reset progress</button>
+    </section>
+    <section
+      class="sheet"
+      id="sheet-inspector"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Agent details"
+      hidden
+    >
+      <h2>At this desk</h2>
+      <div id="inspector-summary" class="inspector-summary"></div>
+      <div class="cluster inspector-actions" id="inspector-actions" hidden>
+        <button class="btn" id="inspector-copy" type="button">
+          Copy summary
+        </button>
+        <button
+          class="btn"
+          id="inspect-history"
+          type="button"
+          aria-label="View saved activity"
+        >
+          Saved activity
+        </button>
+        <button
+          class="btn"
+          id="agent-follow"
+          type="button"
+          aria-pressed="false"
+          hidden
+        >
+          Follow on floor
+        </button>
+        <button class="btn" id="inspector-customize" type="button">
+          Customize agent
+        </button>
+      </div>
+      <p class="h" id="inspector-copy-status" role="status"></p>
+      <div id="inspector-report" hidden>
+        <label class="setting-label" for="inspector-report-text"
+          >Selected session snapshot — review before sharing</label
+        >
+        <textarea
+          id="inspector-report-text"
+          class="txt"
+          rows="8"
+          readonly
+          aria-label="Session report to copy"
+        ></textarea>
+      </div>
+      <div id="inspectorbox"></div>
+      <form id="agent-name-form" class="agent-name-form" hidden>
+        <label for="agent-name-input" class="setting-label"
+          >Local agent name</label
+        >
+        <div class="name-form">
+          <input
+            class="txt"
+            id="agent-name-input"
+            maxlength="48"
+            placeholder="Use the runtime’s name"
+            autocomplete="off"
+          /><button class="btn" id="agent-name-save" type="submit">
+            Save name
+          </button>
+        </div>
+        <button class="btn" id="agent-name-reset" type="button">
+          Use runtime name
+        </button>
+        <p class="h" id="agent-name-status" role="status"></p>
+      </form>
+      <form id="agent-preference-form" class="settings-section" hidden>
+        <h3>Desk &amp; appearance</h3>
+        <p class="h">
+          Preferences belong to this session. Other agents keep their desks,
+          including agents outside the current runtime view.
+        </p>
+        <label for="agent-seat-select" class="setting-label"
+          >Preferred desk</label
+        >
+        <select id="agent-seat-select" class="txt">
+          <option value="auto">Automatic</option>
+        </select>
+        <label for="agent-appearance-select" class="setting-label"
+          >Appearance</label
+        >
+        <select id="agent-appearance-select" class="txt">
+          <option value="default">Default</option>
+        </select>
+        <div class="cluster">
+          <button class="btn" id="agent-preference-save" type="submit">
+            Save preferences
+          </button>
+          <button class="btn" id="agent-preference-reset" type="button">
+            Use defaults
+          </button>
+        </div>
+        <p id="agent-preference-status" class="h" role="status"></p>
+      </form>
+    </section>
+    <section
+      class="sheet"
+      id="sheet-legend"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Help"
+      hidden
+    >
+      <h2>A little orientation</h2>
+      <p>
+        This office observes your coding agents by default. Tasks → Local runs
+        can start a fresh Codex, Claude Code, or OpenCode task only after you
+        enable the local runner. Existing sessions and approvals stay in the
+        original runtime. Room toys do not run agent commands.
+      </p>
+      <h3>Connect a runtime</h3>
+      <p>
+        Open the Connection guide to choose a runtime. Preview setup with
+        <code>python3 install.py --dry-run</code>, then connect only what you
+        use with <code>--only</code>. Restart the runtime and keep
+        <code>python3 run.py</code> open. The installer detects Hermes,
+        OpenCode, Claude Code, Codex, Gemini CLI, and the VS Code view.
+      </p>
+      <p>
+        The demo runs in a temporary directory and is marked <b>DEMO</b>. Its XP
+        and events are separate from your real sessions.
+      </p>
+      <div id="legendbox"></div>
+      <p>
+        <a
+          href="https://github.com/MichaelAPerry/agent-alchemy/blob/main/docs/setup.md#troubleshooting"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Setup and troubleshooting ↗</a
+        >
+      </p>
+    </section>
+    <section
+      class="sheet"
+      id="sheet-setup"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Connection guide"
+      hidden
+    >
+      <span class="eyebrow">GET CONNECTED</span>
+      <h2>Bring your agents to work</h2>
+      <p class="h">
+        One local observer. Your existing tools. Choose a runtime to see its
+        connection steps.
+      </p>
+      <label class="setup-label" for="setup-runtime">Your runtime</label>
+      <select id="setup-runtime" class="txt">
+        <option value="hermes">Hermes</option>
+        <option value="telegram">Telegram via Hermes</option>
+        <option value="opencode">OpenCode</option>
+        <option value="claude">Claude Code</option>
+        <option value="codex">Codex</option>
+        <option value="gemini">Gemini CLI</option>
+        <option value="vscode">VS Code</option>
+      </select>
+      <div id="setup-brand" class="runtime-badge"></div>
+      <div class="setup-status">
+        <span class="eyebrow">CONNECTION CHECK</span>
+        <p id="setup-observed" role="status"></p>
+      </div>
+      <ol class="setup-steps">
+        <li>
+          <h3>Start the observer</h3>
+          <p class="h">
+            In your Agent Alchemy checkout, run this and keep the terminal open.
+          </p>
+          <div class="setup-command">
+            <code id="command-observer">python3 run.py</code
+            ><button
+              class="btn"
+              data-copy-command="command-observer"
+              aria-label="Copy observer command"
+            >
+              Copy
+            </button>
+          </div>
+        </li>
+        <li>
+          <h3>Connect your runtime</h3>
+          <p class="h">
+            In a second terminal, connect only the runtime selected above.
+            Review its output, then restart that runtime. Add --dry-run to
+            inspect the plan without changing configuration.
+          </p>
+          <div class="setup-command">
+            <code id="command-install">python3 install.py</code
+            ><button
+              class="btn"
+              data-copy-command="command-install"
+              aria-label="Copy installer command"
+            >
+              Copy
+            </button>
+          </div>
+          <p id="setup-detail"></p>
+        </li>
+        <li>
+          <h3>Start a session and use a tool</h3>
+          <p class="h">
+            Your agent appears after its first recorded event. Select its desk
+            or open Agents to inspect the current tool and recent activity.
+          </p>
+        </li>
+      </ol>
+      <section id="setup-codex-usage" class="settings-section" hidden>
+        <h3>Optional Codex usage reports</h3>
+        <p class="h">
+          From the repository root, import an existing complete
+          <code>codex exec --json</code> capture. Hooks handle lifecycle
+          activity; this importer adds reported token counts.
+        </p>
+        <div class="setup-command">
+          <code id="command-codex-usage"
+            >python3 codex/stream.py --stream-id build-check-01 &lt;
+            build-check-01.jsonl</code
+          >
+          <button
+            class="btn"
+            data-copy-command="command-codex-usage"
+            aria-label="Copy Codex usage import command"
+          >
+            Copy
+          </button>
+        </div>
+        <p class="h">
+          Use one unique name per captured invocation, and reuse it only for the
+          same capture. Include thread and turn boundaries. Interactive
+          transcript usage and cost are not reported by this adapter.
+        </p>
+      </section>
+      <p id="setup-copy-status" class="h" role="status"></p>
+      <details class="setup-help">
+        <summary>No activity yet?</summary>
+        <p>
+          Check the installer output and restart the runtime. The server and
+          runtime must share the same <code>HERMES_HOME</code>. Without it, both
+          use <code>~/.hermes</code>.
+        </p>
+        <p>
+          Connected means the observer is reachable. It does not confirm that a
+          runtime is installed. Quiet sessions eventually leave the room; they
+          are not persistent employees.
+        </p>
+      </details>
+      <details class="setup-help">
+        <summary>Approvals, questions and demo mode</summary>
+        <p>
+          When an agent needs input, select the button above the floor to
+          inspect it. Respond in the original runtime. This office never
+          approves a command.
+        </p>
+        <p>
+          Try <code>python3 demo_feed.py</code> for a separate, clearly labeled
+          demo at port 8114. Its activity and XP stay separate from your real
+          sessions.
+        </p>
+      </details>
+      <button class="btn" id="setup-done">Got it · back to the office</button>
+    </section>
+    <section
+      class="sheet"
+      id="sheet-aquarium"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="aquarium-heading"
+      hidden
+    >
+      <span class="eyebrow">THE AQUARIUM</span>
+      <h2 id="aquarium-heading">A little quiet water</h2>
+      <p class="h aquarium-intro">Feed and collect fish as your agents work.</p>
+      <div class="aquarium-window">
+        <canvas
+          id="aquarium-canvas"
+          width="360"
+          height="210"
+          tabindex="0"
+          role="button"
+          aria-label="Aquarium. Tap or click to select a fish, or choose open water to feed. Press Enter or Space to feed the fish."
+          >Use Feed fish and the collection below to interact with your
+          aquarium.</canvas
+        >
+        <div class="aquarium-tank-label">
+          <span id="aquarium-summary"></span><span id="aquarium-snacks"></span>
+        </div>
+      </div>
+      <div class="aquarium-controls">
+        <button class="btn" id="aquarium-feed">Feed fish</button
+        ><button class="btn" id="aquarium-motion" aria-pressed="false">
+          Pause fish</button
+        ><button class="btn" id="aquarium-light" aria-pressed="true">
+          Tank light on
+        </button>
+      </div>
+      <p id="aquarium-motion-note" class="h"></p>
+      <p id="aquarium-status" role="status" aria-live="polite"></p>
+      <p id="aquarium-art-source" class="aquarium-art-source">
+        Artwork: loading…
+      </p>
+      <p id="aquarium-art-status" class="h" role="status" hidden></p>
+      <button class="btn" id="aquarium-retry-art" hidden>
+        Retry fish artwork
+      </button>
+      <h3>Your collection</h3>
+      <p class="h">
+        Choose one to four discovered fish. Every unlock comes from observed
+        runtime activity.
+      </p>
+      <div
+        id="aquarium-collection"
+        role="group"
+        aria-label="Aquarium residents"
+      ></div>
+      <form id="aquarium-name-form" class="aquarium-name">
+        <label for="aquarium-name-input">Name your aquarium</label>
+        <div class="name-form">
+          <input
+            class="txt"
+            id="aquarium-name-input"
+            maxlength="48"
+            placeholder="My aquarium"
+            autocomplete="off"
+          /><button class="btn" id="aquarium-name-save" type="submit">
+            Save name
+          </button>
+        </div>
+      </form>
+      <p class="h aquarium-care-note">
+        Feeding is just for fun: it earns no XP and never changes agent activity
+        or usage. Snacks stay in this browser visit. Your fish need no care
+        while you are away.
+      </p>
+    </section>
+    <section
+      class="sheet"
+      id="sheet-arcade"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="arcade-heading"
+      data-game="picker"
+      hidden
+    >
+      <span class="eyebrow">THE BREAK ROOM</span>
+      <h2 id="arcade-heading">Arcade cabinet</h2>
+      <p class="h arcade-intro">
+        Pick a game for your next break. Breakout and Snake best scores stay in
+        this browser.
+      </p>
+      <div class="arcade-picker" role="group" aria-label="Arcade games">
+        <button
+          class="arcade-choice"
+          id="arcade-game-breakout"
+          type="button"
+          data-arcade-game="breakout"
+          aria-pressed="false"
+        >
+          <strong>Breakout</strong>
+          <span>Five brick patterns · mouse, touch, or arrow keys</span>
+        </button>
+      </div>
+      <div class="arcade-play">
+        <div class="arcade-hud" aria-label="Breakout score">
+          <div class="arcade-stat">
+            <small>Score</small><output id="arcade-score">0</output>
+          </div>
+          <div class="arcade-stat">
+            <small>Best</small><output id="arcade-best">0</output>
+          </div>
+          <div class="arcade-stat">
+            <small>Level</small><output id="arcade-level">1</output>
+          </div>
+          <div class="arcade-stat">
+            <small>Lives</small><output id="arcade-lives">●●●</output>
+          </div>
+        </div>
+        <div class="arcade-stage" id="arcade-breakout-stage">
+          <canvas
+            id="arcade-canvas"
+            width="480"
+            height="360"
+            tabindex="0"
+            aria-label="Breakout playfield. Drag to move the paddle, or focus the canvas and use Left and Right arrow keys."
+            >Use the controls below to play Breakout.</canvas
+          >
+        </div>
+      </div>
+      <div class="arcade-controls">
+        <button class="btn" id="arcade-start" type="button">
+          Start Breakout
+        </button>
+        <button class="btn" id="arcade-pause" type="button" disabled>
+          Resume
+        </button>
+        <button class="btn" id="arcade-restart" type="button" disabled>
+          Restart
+        </button>
+        <button class="btn" id="arcade-exit" type="button" disabled>
+          Choose another game
+        </button>
+      </div>
+      <p id="arcade-status" role="status" aria-live="polite">
+        Choose a game. Nothing starts automatically.
+      </p>
+      <p id="arcade-motion-note" class="h"></p>
+      <p class="h arcade-attribution">
+        Breakout and Snake by
+        <a
+          href="https://github.com/mazipan/mini-games/tree/a9421318e6f4644c5f144df78576114db60de8a6"
+          target="_blank"
+          rel="noreferrer"
+          >mazipan/mini-games</a
+        >
+        (MIT), adapted for Agent Office.
+        <a
+          href="https://github.com/MichaelAPerry/agent-alchemy/blob/main/docs/arcade.md"
+          target="_blank"
+          rel="noreferrer"
+          >Game credits and controls ↗</a
+        >
+      The Unwritten Atlas by
+        <a
+          href="https://github.com/NobleStripes/Alchemy-Game"
+          target="_blank"
+          rel="noreferrer"
+          >NobleStripes</a
+        >
+        (MIT). Agent Alchemy is a retheme of
+        <a
+          href="https://github.com/NosytLabs/agent-office"
+          target="_blank"
+          rel="noreferrer"
+          >Agent Office</a
+        >
+        by Nosyt Labs.
+      </p>
+    </section>
+    <section
+      class="sheet"
+      id="sheet-jukebox"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="jukebox-heading"
+      hidden
+    >
+      <span class="eyebrow">OFFICE MUSIC</span>
+      <h2 id="jukebox-heading">Jukebox</h2>
+      <div class="jukebox-art" aria-hidden="true">
+        <div id="jukebox-disc"><span></span></div>
+      </div>
+      <p class="h">
+        Three original, quiet loops. Music plays locally in your browser and
+        stops when you leave this tab.
+      </p>
+      <label class="setting-label" for="jukebox-tracks">Track</label>
+      <select id="jukebox-tracks" class="txt"></select>
+      <div class="jukebox-volume-row">
+        <label for="jukebox-volume">Volume</label
+        ><output id="jukebox-volume-label" for="jukebox-volume">12%</output>
+      </div>
+      <input
+        id="jukebox-volume"
+        type="range"
+        min="0"
+        max="50"
+        step="1"
+        value="12"
+      />
+      <button class="btn" id="jukebox-play" aria-pressed="false">
+        Play music
+      </button>
+      <p id="jukebox-status" class="h" role="status" aria-live="polite"></p>
+      <p class="h">
+        Play enables office sound. The header sound button mutes both music and
+        notifications. Music never starts automatically.
+      </p>
+    </section>
+    <script src="js/data.js"></script>
+    <script src="js/pets.js"></script>
+    <script src="js/icons.js"></script>
+    <script src="js/alchemy.js"></script>
+    <script src="js/ceremony-model.js"></script>
+    <script src="js/ceremony.js"></script>
+    <script src="js/ritual.js"></script>
+    <script src="js/bestiary.js"></script>
+    <script src="js/scene.js"></script>
+    <script src="js/view-state.js"></script>
+    <script src="js/tasks-view.js"></script>
+    <script src="js/task-runner.js"></script>
+    <script src="js/handoff.js"></script>
+    <script src="js/attention.js"></script>
+    <script src="js/guardrails.js"></script>
+    <script src="js/office.js"></script>
+    <script src="js/task-desk.js"></script>
+    <script src="js/prompt-library.js"></script>
+    <script src="js/editor.js"></script>
+    <script src="js/aquarium.js"></script>
+    <script src="js/jukebox.js"></script>
+    <script src="js/arcade-panels.js"></script>
+    <script src="js/arcade.js"></script>
+    <script src="js/room.js"></script>
+  </body>
+</html>

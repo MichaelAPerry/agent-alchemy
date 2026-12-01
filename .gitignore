@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage/
+htmlcov/
+.venv/
+
+# Local Agent Office state
+.hermes/
+pixel-office/
+/settings.json
+/opencode-handoff.json
+progress.json
+events.jsonl
+office.sqlite3*
+event-epoch
+inbox/
+
+# JavaScript, builds, and test output
+.ci/
+node_modules/
+dist/
+site-dist/
+reports/
+playwright-report/
+test-results/
+shots/
+*.vsix
+
+# Temporary and OS files
+*.tmp
+*.bak
+*.log
+*.log.[0-9]*
+*.log.gz
+*.log.bz2
+*.log.xz
+*.log.zst
+logs/
+.DS_Store
+
+# Local credentials; tracked templates must contain placeholders only
+.env
+.env.*
+!.env.example
+!.env.sample
+.vercel/

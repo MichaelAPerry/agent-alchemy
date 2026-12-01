@@ -1,0 +1,40 @@
+.ritual-music {
+  margin-top: 1rem;
+  border-top: 1px solid var(--line);
+  padding-top: 0.75rem;
+}
+.ritual-music summary {
+  color: var(--gold);
+  cursor: pointer;
+  font-weight: 650;
+}
+.ritual-music section {
+  margin-top: 1rem;
+}
+.ritual-music h3 {
+  margin: 0;
+}
+.ritual-music-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+#ritual-spotify-host iframe,
+#ritual-audio {
+  display: block;
+  width: 100%;
+  margin: 0.6rem 0;
+}
+#ritual-spotify-host iframe {
+  height: 10rem;
+  border: 0;
+  border-radius: 0.65rem;
+}
+#ritual-spotify-input {
+  min-width: min(100%, 13rem);
+  flex: 1 1 auto;
+}
+#ritual-tempo {
+  width: 5.5rem;
+}

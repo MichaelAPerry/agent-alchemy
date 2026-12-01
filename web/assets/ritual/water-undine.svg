@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 120" role="img" aria-labelledby="title">
+  <title id="title">Water undine dancing with a crescent and a silver basin</title>
+  <defs>
+    <linearGradient id="silk" x2="1" y2="1">
+      <stop stop-color="#c9e2e8"/><stop offset=".46" stop-color="#5e8ea1"/><stop offset="1" stop-color="#334d71"/>
+    </linearGradient>
+    <linearGradient id="veil" x2="1" y2="1">
+      <stop stop-color="#e0f1e2" stop-opacity=".91"/><stop offset="1" stop-color="#5b95a8" stop-opacity=".65"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="#a4cddd" stroke-linecap="round" opacity=".75">
+    <path d="M12 88C5 81 9 68 20 65c-5 5-4 10 1 13m50 26c7 4 15-1 17-6m-6-56c4-3 9 0 8 3"/>
+    <circle cx="77" cy="25" r="2"/><circle cx="17" cy="34" r="1.4"/><circle cx="68" cy="14" r="1.2"/>
+  </g>
+  <path d="M59 24c12 11 17 19 12 30-4 10-2 17 8 21-14 3-23-6-24-16-1-9-2-18-13-24Z" fill="#384765" stroke="#252738" stroke-width="2"/>
+  <path d="M27 67c-16 2-23 16-16 26 6 9 22 12 39 9-8-6-12-13-10-20l14-20 10 13c13-3 22-13 23-24-7 6-16 9-24 7Z" fill="url(#veil)" stroke="#8ebdcb" stroke-width="1.7"/>
+  <path d="M36 77 26 97l5 11-7 3 12 2 4-4-4-12 12-13m7-10 11 15 11-4 4 2-2 4-16 5-14-13" fill="#b08b81" stroke="#4b485e" stroke-width="1.9" stroke-linejoin="round"/>
+  <path d="M40 45c-7 7-10 13-7 22l-13 25c7 1 16-1 25-7 2 7 11 13 20 13l-7-22 5-15-8-16Z" fill="url(#silk)" stroke="#333d58" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="m46 59-9 20-9 10m24-26-2 16 7 12m-22-21c10 4 18 2 26-3" stroke="#d5ebdc" stroke-width="1.2" fill="none"/>
+  <path d="m42 47-14 8-11-11-5 3 12 17 15-2m19-12 12 1 11-11 4 4-11 16-14 3" fill="#a9827f" stroke="#484052" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M40 29c1-7 12-10 18-4l4 10-4 11-10 3-8-8-2-7Z" fill="#c6a195" stroke="#4b4459" stroke-width="1.8"/>
+  <path d="M35 36c-4-10 4-19 13-20 7 0 13 3 16 10-6 0-10-2-14-4-2 6-5 10-13 14l3 9-5 2Z" fill="#465473" stroke="#8eb6bf" stroke-width="1.5"/>
+  <path d="M51 14c0-5 3-9 8-10-2 4-1 8 3 9 2 1 4 0 6-1-2 6-10 8-14 5" fill="#dcdfc6" stroke="#7d9aa7" stroke-width="1.2"/>
+  <path d="m47 34 3-1m5 1 3-1m-8 10 5-1" fill="none" stroke="#49445b" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="m44 17 5 3 7-1" fill="none" stroke="#d7d7ac" stroke-width="1.2"/>
+  <path d="M8 42h20l-3 5-7 4-7-3Z" fill="#cbd9d4" stroke="#5c7188" stroke-width="1.6"/>
+  <path d="M10 42c4-3 12-3 16 0m-10 2c2 2 4 2 6 0m26 13 6-11H42Z" fill="none" stroke="#e8f3df" stroke-width="1.2" stroke-linejoin="round"/>
+</svg>

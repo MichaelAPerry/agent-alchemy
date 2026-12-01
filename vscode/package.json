@@ -1,0 +1,89 @@
+{
+  "name": "agent-office",
+  "displayName": "Agent Alchemy",
+  "description": "Watch Hermes, OpenCode, Claude Code, Codex, and Gemini sessions in a local pixel office, with reported usage and earned rewards.",
+  "version": "0.5.0",
+  "publisher": "nosytlabs",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NosytLabs/agent-office"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "main": "./extension.js",
+  "extensionKind": [
+    "workspace"
+  ],
+  "scripts": {
+    "package": "npx --yes @vscode/vsce@4.0.0 package --no-dependencies"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Observes the configured server without running workspace code. Workspace-specific connection and startup settings require trust.",
+      "restrictedConfigurations": [
+        "hermesPixelOffice.stateUrl",
+        "hermesPixelOffice.openOnStartup"
+      ]
+    }
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "hermesPixelOffice.open",
+        "title": "Agent Alchemy: Open Floor"
+      },
+      {
+        "command": "hermesPixelOffice.reload",
+        "title": "Agent Alchemy: Reload Connection"
+      },
+      {
+        "command": "hermesPixelOffice.openInBrowser",
+        "title": "Agent Alchemy: Open in Browser"
+      },
+      {
+        "command": "hermesPixelOffice.settings",
+        "title": "Agent Alchemy: Connection Settings"
+      }
+    ],
+    "configuration": {
+      "title": "Agent Alchemy",
+      "properties": {
+        "hermesPixelOffice.stateUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:8113/state",
+          "description": "HTTP(S) URL of the Agent Alchemy /state endpoint, reachable from this extension host. SSH/WSL/container users should run the observer in that environment. Embedded usernames/passwords are not supported."
+        },
+        "hermesPixelOffice.openOnStartup": {
+          "type": "boolean",
+          "default": false,
+          "description": "Open the floor when VS Code starts. Enabling this setting also opens it now."
+        },
+        "hermesPixelOffice.showStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Agent Alchemy shortcut in the status bar."
+        }
+      }
+    }
+  },
+  "keywords": [
+    "hermes",
+    "opencode",
+    "claude",
+    "codex",
+    "gemini",
+    "agents",
+    "pixel art",
+    "office"
+  ]
+}

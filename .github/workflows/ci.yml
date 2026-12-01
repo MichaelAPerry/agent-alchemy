@@ -1,0 +1,123 @@
+name: CI
+on:
+  pull_request:
+    # Docs/log-only changes cannot affect the code or the browser suites.
+    # The Repository hygiene workflow still runs on them and guards links.
+    paths-ignore:
+      - "**.md"
+      - "**.log"
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**.md"
+      - "**.log"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install development dependencies
+        run: |
+          python -m pip install --disable-pip-version-check -r requirements-dev.txt
+          npm ci --ignore-scripts
+      - name: Python, bridges, and JavaScript checks
+        run: |
+          python -m pytest -q
+          npm run check
+          npm test
+          npm run format:check
+      - name: Use the runner's maintained Chrome
+        run: |
+          chrome_path="$(command -v google-chrome)"
+          "$chrome_path" --version
+          echo "CHROMIUM_PATH=$chrome_path" >> "$GITHUB_ENV"
+      - name: Verify preserved sprite pixels and public builds
+        run: |
+          npm run check:sprites
+          npm run build:preview
+      - name: Keep failure or requested check evidence briefly
+        if: failure() || github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: checks-evidence
+          path: reports
+          if-no-files-found: ignore
+          retention-days: 3
+
+  browser:
+    name: browser (${{ matrix.suite }})
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [original, studio]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install development dependencies
+        run: |
+          python -m pip install --disable-pip-version-check -r requirements-dev.txt
+          npm ci --ignore-scripts
+      - name: Install Playwright's Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Browser user flows and screenshots
+        run: npm run test:browser:${{ matrix.suite }}
+        timeout-minutes: 25
+        env:
+          OFFICE_SCREENSHOTS: reports/screenshots
+          NODE_OPTIONS: --test-reporter=tap
+      - name: Keep failure or requested browser evidence briefly
+        if: failure() || github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: browser-evidence-${{ matrix.suite }}
+          path: reports
+          if-no-files-found: ignore
+          retention-days: 3
+
+  verify:
+    name: verify
+    if: ${{ always() }}
+    needs: [checks, browser]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Require every validation job to pass
+        env:
+          CHECKS_RESULT: ${{ needs.checks.result }}
+          BROWSER_RESULT: ${{ needs.browser.result }}
+        run: |
+          printf 'Checks: %s\nBrowser suites: %s\n' \
+            "$CHECKS_RESULT" "$BROWSER_RESULT"
+          test "$CHECKS_RESULT" = success
+          test "$BROWSER_RESULT" = success
